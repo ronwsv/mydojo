@@ -60,7 +60,7 @@ Não confundir com a modalidade de luta do aluno; renomear quando os planos por 
 
 ## 4. Dívidas herdadas do Bazarof (corrigir aqui)
 
-- **44 testes quebrados** (`backend/tests/known_failures.txt`) e **23 erros de tipo** no frontend (`npx svelte-check`).
+- **23 erros de tipo** no frontend (`npx svelte-check`). Os 44 testes quebrados do backend já foram corrigidos.
 - **Refresh token no `localStorage`** (`frontend/src/lib/stores/auth.ts`): trocar por cookie `httpOnly` + `SameSite`.
 - **Migrações:** DDL na subida da aplicação (`_ADD_COLUMNS` em `database.py`). Migrar para Alembic.
 - **`datetime.utcnow()`** (obsoleto) espalhado: trocar por `datetime.now(UTC)`.
