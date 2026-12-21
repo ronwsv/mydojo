@@ -15,13 +15,13 @@ class TestCrypto(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Garante que a chave de teste está disponível antes do import,
-        # já que crypto._fernet() é cacheado via @lru_cache.
+        # já que crypto._crypto() é cacheado via @lru_cache.
         cls._test_key = Fernet.generate_key().decode()
 
     def setUp(self):
         # Limpa o cache do fernet entre testes para suportar mocks de settings
-        from app.core.crypto import _fernet
-        _fernet.cache_clear()
+        from app.core.crypto import _crypto
+        _crypto.cache_clear()
 
     def test_round_trip(self):
         with patch("app.core.crypto.settings") as mock_settings:
@@ -49,7 +49,7 @@ class TestCrypto(unittest.TestCase):
                 decrypt(tampered)
 
     def test_decrypt_with_wrong_key_fails(self):
-        from app.core.crypto import CryptoError, _fernet
+        from app.core.crypto import CryptoError, _crypto
 
         # Encripta com chave A
         with patch("app.core.crypto.settings") as mock_settings:
@@ -58,7 +58,7 @@ class TestCrypto(unittest.TestCase):
             cipher = encrypt("segredo")
 
         # Tenta descriptografar com chave B
-        _fernet.cache_clear()
+        _crypto.cache_clear()
         with patch("app.core.crypto.settings") as mock_settings:
             mock_settings.ASAAS_ENCRYPTION_KEY = Fernet.generate_key().decode()
             from app.core.crypto import decrypt
@@ -66,8 +66,8 @@ class TestCrypto(unittest.TestCase):
                 decrypt(cipher)
 
     def test_missing_key_raises(self):
-        from app.core.crypto import CryptoError, _fernet
-        _fernet.cache_clear()
+        from app.core.crypto import CryptoError, _crypto
+        _crypto.cache_clear()
 
         with patch("app.core.crypto.settings") as mock_settings:
             mock_settings.ASAAS_ENCRYPTION_KEY = ""

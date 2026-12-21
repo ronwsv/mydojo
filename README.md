@@ -61,8 +61,8 @@ Como funciona e por quê: [docs/plano-rls.md](docs/plano-rls.md).
 cd backend && python -m unittest discover -s tests -t .
 ```
 
-A suíte tem 44 falhas antigas herdadas do Bazarof, listadas em `backend/tests/known_failures.txt`. O CI só
-reprova falha **nova**. Meta: zerar essa lista (ver PLANO-MYDOJO.md).
+A suíte passa inteira. `backend/tests/known_failures.txt` está vazio: qualquer falha reprova o CI.
+Dados de aluno válidos para testes: `backend/tests/payloads.py`.
 
 ## Deploy
 

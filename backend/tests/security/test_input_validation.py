@@ -24,6 +24,7 @@ from tests.security._fixtures import (
     make_tenant,
     make_user,
 )
+from tests.payloads import STUDENT_REQUIRED, student_payload
 
 
 class XSSStorageTests(unittest.TestCase):
@@ -38,7 +39,7 @@ class XSSStorageTests(unittest.TestCase):
         self.headers = auth_headers_staff(self.user, self.tenant.subdomain)
 
     def _create_student(self, payload):
-        return self.client.post("/api/v1/students", json=payload, headers=self.headers)
+        return self.client.post("/api/v1/students", json={**STUDENT_REQUIRED, **payload}, headers=self.headers)
 
     def test_script_tag_in_name_is_stripped(self):
         r = self._create_student({
@@ -87,7 +88,7 @@ class PayloadSizeTests(unittest.TestCase):
     def test_10k_char_name_rejected(self):
         r = self.client.post(
             "/api/v1/students",
-            json={"full_name": "A" * 10_000, "email": "x@example.com"},
+            json=student_payload(full_name="A" * 10_000),
             headers=self.headers,
         )
         # 422 = Pydantic validation error
@@ -104,14 +105,12 @@ class PayloadSizeTests(unittest.TestCase):
     def test_1mb_pedagogical_notes_rejected(self):
         r = self.client.post(
             "/api/v1/students",
-            json={
-                "full_name": "Test",
-                "email": "x@example.com",
-                "pedagogical_notes": "x" * 1_000_000,
-            },
+            json=student_payload(pedagogical_notes="x" * 1_000_000),
             headers=self.headers,
         )
+        # Payload completo: o único motivo do 422 tem que ser o tamanho das notas.
         self.assertEqual(r.status_code, 422)
+        self.assertEqual([e["loc"][-1] for e in r.json()["detail"]], ["pedagogical_notes"])
 
 
 class SqlInjectionTests(unittest.TestCase):

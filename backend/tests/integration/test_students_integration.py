@@ -22,6 +22,7 @@ from sqlmodel import Session
 
 from app.models.student import ContractType, StudentStatus
 from app.models.tenant import SubscriptionStatus, Tenant
+from tests.payloads import STUDENT_REQUIRED
 from tests.integration.conftest_helpers import (
     TEST_PASSWORD,
     TEST_SUBDOMAIN,
@@ -76,7 +77,7 @@ class TestStudentList(unittest.TestCase):
         headers = auth_headers(self.user_id, self.tenant_id)
         resp = self.client.get("/api/v1/students/", headers=headers)
         self.assertEqual(resp.status_code, 200)
-        emails = [s["email"] for s in resp.json()]
+        emails = [s["email"] for s in resp.json()["items"]]
         self.assertIn("a1@t.com", emails)
         self.assertIn("a2@t.com", emails)
 
@@ -87,7 +88,7 @@ class TestStudentList(unittest.TestCase):
         headers = auth_headers(self.user_id, self.tenant_id)
         resp = self.client.get("/api/v1/students/", headers=headers)
         self.assertEqual(resp.status_code, 200)
-        emails = [s["email"] for s in resp.json()]
+        emails = [s["email"] for s in resp.json()["items"]]
         self.assertNotIn("outro@outro.com", emails)
 
     def test_list_status_filter(self):
@@ -99,8 +100,8 @@ class TestStudentList(unittest.TestCase):
         headers = auth_headers(self.user_id, self.tenant_id)
         resp = self.client.get("/api/v1/students/?status=paused", headers=headers)
         self.assertEqual(resp.status_code, 200)
-        statuses = [s["status"] for s in resp.json()]
-        self.assertTrue(all(st == "paused" for st in statuses))
+        statuses = [s["status"] for s in resp.json()["items"]]
+        self.assertEqual(statuses, ["paused"])
 
 
 class TestStudentCRUD(unittest.TestCase):
@@ -121,6 +122,7 @@ class TestStudentCRUD(unittest.TestCase):
 
     def _create_payload(self, email="novo@t.com"):
         return {
+            **STUDENT_REQUIRED,
             "full_name": "Aluno Novo",
             "email": email,
             "modality": "jiu_jitsu",
@@ -241,8 +243,7 @@ class TestStudentEnroll(unittest.TestCase):
         if student_id:
             payload["student_id"] = student_id
         else:
-            payload["full_name"] = "Aluno Matrícula"
-            payload["email"] = email
+            payload.update(STUDENT_REQUIRED, full_name="Aluno Matrícula", email=email)
         return payload
 
     def test_enroll_new_student(self):

@@ -12,8 +12,8 @@ from cryptography.fernet import Fernet
 
 class TestAsaasFactory(unittest.TestCase):
     def setUp(self):
-        from app.core.crypto import _fernet
-        _fernet.cache_clear()
+        from app.core.crypto import _crypto
+        _crypto.cache_clear()
         self._fernet_key = Fernet.generate_key().decode()
 
     def _make_tenant(self, **overrides):
