@@ -1,0 +1,642 @@
+[
+ {
+  "input": {
+   "professor": "",
+   "aluno": "",
+   "horario": "",
+   "modalidade": "pacote",
+   "antecedencia": "24",
+   "limite": "2",
+   "canais": [
+    "whatsapp"
+   ],
+   "foraPrazo": "aula_dada",
+   "parcialPct": 50,
+   "prazo": "30",
+   "acumula": false,
+   "tolerancia": true,
+   "toleranciaMin": 20,
+   "feriados": "incluidas",
+   "ferias": "",
+   "feriasRegra": "sem_cobranca",
+   "excecoes": true,
+   "vigencia": ""
+  },
+  "items": [
+   [
+    "Horário reservado",
+    "O aluno tem um horário fixo reservado, combinado na matrícula. Esse horário não é oferecido a outros alunos enquanto o contrato estiver em vigor."
+   ],
+   [
+    "Remarcação com aviso",
+    "O aluno pode remarcar a aula sem custo desde que avise com pelo menos 24 horas de antecedência, pelo WhatsApp."
+   ],
+   [
+    "Aviso fora do prazo",
+    "Cancelamentos com menos de 24 horas de antecedência contam como aula dada e não geram reposição."
+   ],
+   [
+    "Falta sem aviso",
+    "A ausência sem aviso conta como aula dada e não gera reposição."
+   ],
+   [
+    "Limite de reposições",
+    "O aluno tem direito a até 2 reposições por mês. Reposições não usadas no período não se acumulam."
+   ],
+   [
+    "Prazo da reposição",
+    "A reposição deve acontecer em até 30 dias a partir da aula remarcada, em horário disponível na agenda do professor."
+   ],
+   [
+    "Atrasos",
+    "Em caso de atraso do aluno, a aula termina no horário previsto. Se o aluno não chegar nem avisar em até 20 minutos, a aula conta como falta sem aviso."
+   ],
+   [
+    "Faltas do professor",
+    "Se o professor precisar cancelar ou se atrasar, a aula será reposta integralmente, sem custo e sem contar no limite de reposições."
+   ],
+   [
+    "Situações excepcionais",
+    "Casos de doença comprovada, emergências ou outras situações excepcionais serão analisados individualmente."
+   ],
+   [
+    "Feriados e férias",
+    "As aulas que caírem em feriados nacionais já estão consideradas no valor da mensalidade e não geram reposição."
+   ],
+   [
+    "Vigência e mudanças",
+    "Esta política faz parte do contrato de prestação de serviços e vale durante toda a sua vigência. Qualquer mudança será combinada por escrito, com antecedência, e só valerá para os meses seguintes."
+   ]
+  ],
+  "partes": []
+ },
+ {
+  "input": {
+   "professor": "Ana Souza",
+   "aluno": "Carlos Lima",
+   "horario": "terças e quintas, das 19h às 20h",
+   "modalidade": "pacote",
+   "antecedencia": "24",
+   "limite": "2",
+   "canais": [
+    "whatsapp"
+   ],
+   "foraPrazo": "aula_dada",
+   "parcialPct": 50,
+   "prazo": "30",
+   "acumula": false,
+   "tolerancia": true,
+   "toleranciaMin": 20,
+   "feriados": "incluidas",
+   "ferias": "",
+   "feriasRegra": "sem_cobranca",
+   "excecoes": true,
+   "vigencia": ""
+  },
+  "items": [
+   [
+    "Horário reservado",
+    "O aluno tem um horário fixo reservado: terças e quintas, das 19h às 20h. Esse horário não é oferecido a outros alunos enquanto o contrato estiver em vigor."
+   ],
+   [
+    "Remarcação com aviso",
+    "O aluno pode remarcar a aula sem custo desde que avise com pelo menos 24 horas de antecedência, pelo WhatsApp."
+   ],
+   [
+    "Aviso fora do prazo",
+    "Cancelamentos com menos de 24 horas de antecedência contam como aula dada e não geram reposição."
+   ],
+   [
+    "Falta sem aviso",
+    "A ausência sem aviso conta como aula dada e não gera reposição."
+   ],
+   [
+    "Limite de reposições",
+    "O aluno tem direito a até 2 reposições por mês. Reposições não usadas no período não se acumulam."
+   ],
+   [
+    "Prazo da reposição",
+    "A reposição deve acontecer em até 30 dias a partir da aula remarcada, em horário disponível na agenda do professor."
+   ],
+   [
+    "Atrasos",
+    "Em caso de atraso do aluno, a aula termina no horário previsto. Se o aluno não chegar nem avisar em até 20 minutos, a aula conta como falta sem aviso."
+   ],
+   [
+    "Faltas do professor",
+    "Se o professor precisar cancelar ou se atrasar, a aula será reposta integralmente, sem custo e sem contar no limite de reposições."
+   ],
+   [
+    "Situações excepcionais",
+    "Casos de doença comprovada, emergências ou outras situações excepcionais serão analisados individualmente."
+   ],
+   [
+    "Feriados e férias",
+    "As aulas que caírem em feriados nacionais já estão consideradas no valor da mensalidade e não geram reposição."
+   ],
+   [
+    "Vigência e mudanças",
+    "Esta política faz parte do contrato de prestação de serviços e vale durante toda a sua vigência. Qualquer mudança será combinada por escrito, com antecedência, e só valerá para os meses seguintes."
+   ]
+  ],
+  "partes": [
+   "Professor(a): Ana Souza",
+   "Aluno(a): Carlos Lima"
+  ]
+ },
+ {
+  "input": {
+   "professor": "",
+   "aluno": "",
+   "horario": "",
+   "modalidade": "avulsa",
+   "antecedencia": "24",
+   "limite": "2",
+   "canais": [
+    "whatsapp"
+   ],
+   "foraPrazo": "aula_dada",
+   "parcialPct": 50,
+   "prazo": "30",
+   "acumula": false,
+   "tolerancia": true,
+   "toleranciaMin": 20,
+   "feriados": "incluidas",
+   "ferias": "de 20/12 a 10/01",
+   "feriasRegra": "mantida",
+   "excecoes": true,
+   "vigencia": ""
+  },
+  "items": [
+   [
+    "Horário reservado",
+    "O aluno tem um horário fixo reservado, combinado na matrícula. Esse horário não é oferecido a outros alunos enquanto o contrato estiver em vigor."
+   ],
+   [
+    "Remarcação com aviso",
+    "O aluno pode remarcar a aula sem custo desde que avise com pelo menos 24 horas de antecedência, pelo WhatsApp."
+   ],
+   [
+    "Aviso fora do prazo",
+    "Cancelamentos com menos de 24 horas de antecedência contam como aula dada e não geram reposição."
+   ],
+   [
+    "Falta sem aviso",
+    "A ausência sem aviso conta como aula dada: é cobrada normalmente e não gera reposição."
+   ],
+   [
+    "Limite de reposições",
+    "O aluno tem direito a até 2 reposições por mês. Reposições não usadas no período não se acumulam."
+   ],
+   [
+    "Prazo da reposição",
+    "A reposição deve acontecer em até 30 dias a partir da aula remarcada, em horário disponível na agenda do professor."
+   ],
+   [
+    "Atrasos",
+    "Em caso de atraso do aluno, a aula termina no horário previsto. Se o aluno não chegar nem avisar em até 20 minutos, a aula conta como falta sem aviso."
+   ],
+   [
+    "Faltas do professor",
+    "Se o professor precisar cancelar ou se atrasar, a aula será reposta integralmente, sem custo e sem contar no limite de reposições."
+   ],
+   [
+    "Situações excepcionais",
+    "Casos de doença comprovada, emergências ou outras situações excepcionais serão analisados individualmente."
+   ],
+   [
+    "Feriados e férias",
+    "As aulas que caírem em feriados nacionais não serão cobradas. Durante as férias (de 20/12 a 10/01), não há aulas nem cobrança."
+   ],
+   [
+    "Vigência e mudanças",
+    "Esta política faz parte do contrato de prestação de serviços e vale durante toda a sua vigência. Qualquer mudança será combinada por escrito, com antecedência, e só valerá para os meses seguintes."
+   ]
+  ],
+  "partes": []
+ },
+ {
+  "input": {
+   "professor": "",
+   "aluno": "",
+   "horario": "",
+   "modalidade": "pacote",
+   "antecedencia": "48",
+   "limite": "1",
+   "canais": [],
+   "foraPrazo": "parcial",
+   "parcialPct": 37.5,
+   "prazo": "30",
+   "acumula": false,
+   "tolerancia": true,
+   "toleranciaMin": 20,
+   "feriados": "incluidas",
+   "ferias": "",
+   "feriasRegra": "sem_cobranca",
+   "excecoes": true,
+   "vigencia": ""
+  },
+  "items": [
+   [
+    "Horário reservado",
+    "O aluno tem um horário fixo reservado, combinado na matrícula. Esse horário não é oferecido a outros alunos enquanto o contrato estiver em vigor."
+   ],
+   [
+    "Remarcação com aviso",
+    "O aluno pode remarcar a aula sem custo desde que avise com pelo menos 48 horas de antecedência, pelo canal combinado na matrícula."
+   ],
+   [
+    "Aviso fora do prazo",
+    "Cancelamentos com menos de 48 horas de antecedência geram cobrança de 38% do valor da aula e não geram reposição."
+   ],
+   [
+    "Falta sem aviso",
+    "A ausência sem aviso conta como aula dada e não gera reposição."
+   ],
+   [
+    "Limite de reposições",
+    "O aluno tem direito a até 1 reposição por mês. Reposições não usadas no período não se acumulam."
+   ],
+   [
+    "Prazo da reposição",
+    "A reposição deve acontecer em até 30 dias a partir da aula remarcada, em horário disponível na agenda do professor."
+   ],
+   [
+    "Atrasos",
+    "Em caso de atraso do aluno, a aula termina no horário previsto. Se o aluno não chegar nem avisar em até 20 minutos, a aula conta como falta sem aviso."
+   ],
+   [
+    "Faltas do professor",
+    "Se o professor precisar cancelar ou se atrasar, a aula será reposta integralmente, sem custo e sem contar no limite de reposições."
+   ],
+   [
+    "Situações excepcionais",
+    "Casos de doença comprovada, emergências ou outras situações excepcionais serão analisados individualmente."
+   ],
+   [
+    "Feriados e férias",
+    "As aulas que caírem em feriados nacionais já estão consideradas no valor da mensalidade e não geram reposição."
+   ],
+   [
+    "Vigência e mudanças",
+    "Esta política faz parte do contrato de prestação de serviços e vale durante toda a sua vigência. Qualquer mudança será combinada por escrito, com antecedência, e só valerá para os meses seguintes."
+   ]
+  ],
+  "partes": []
+ },
+ {
+  "input": {
+   "professor": "",
+   "aluno": "",
+   "horario": "",
+   "modalidade": "pacote",
+   "antecedencia": "24",
+   "limite": "1a4",
+   "canais": [
+    "whatsapp"
+   ],
+   "foraPrazo": "parcial",
+   "parcialPct": null,
+   "prazo": "30",
+   "acumula": true,
+   "tolerancia": true,
+   "toleranciaMin": null,
+   "feriados": "incluidas",
+   "ferias": "",
+   "feriasRegra": "sem_cobranca",
+   "excecoes": true,
+   "vigencia": ""
+  },
+  "items": [
+   [
+    "Horário reservado",
+    "O aluno tem um horário fixo reservado, combinado na matrícula. Esse horário não é oferecido a outros alunos enquanto o contrato estiver em vigor."
+   ],
+   [
+    "Remarcação com aviso",
+    "O aluno pode remarcar a aula sem custo desde que avise com pelo menos 24 horas de antecedência, pelo WhatsApp."
+   ],
+   [
+    "Aviso fora do prazo",
+    "Cancelamentos com menos de 24 horas de antecedência geram cobrança de 50% do valor da aula e não geram reposição."
+   ],
+   [
+    "Falta sem aviso",
+    "A ausência sem aviso conta como aula dada e não gera reposição."
+   ],
+   [
+    "Limite de reposições",
+    "O aluno tem direito a 1 reposição a cada 4 aulas. Reposições não usadas podem ser usadas apenas no mês seguinte."
+   ],
+   [
+    "Prazo da reposição",
+    "A reposição deve acontecer em até 30 dias a partir da aula remarcada, em horário disponível na agenda do professor."
+   ],
+   [
+    "Atrasos",
+    "Em caso de atraso do aluno, a aula termina no horário previsto. Se o aluno não chegar nem avisar em até 20 minutos, a aula conta como falta sem aviso."
+   ],
+   [
+    "Faltas do professor",
+    "Se o professor precisar cancelar ou se atrasar, a aula será reposta integralmente, sem custo e sem contar no limite de reposições."
+   ],
+   [
+    "Situações excepcionais",
+    "Casos de doença comprovada, emergências ou outras situações excepcionais serão analisados individualmente."
+   ],
+   [
+    "Feriados e férias",
+    "As aulas que caírem em feriados nacionais já estão consideradas no valor da mensalidade e não geram reposição."
+   ],
+   [
+    "Vigência e mudanças",
+    "Esta política faz parte do contrato de prestação de serviços e vale durante toda a sua vigência. Qualquer mudança será combinada por escrito, com antecedência, e só valerá para os meses seguintes."
+   ]
+  ],
+  "partes": []
+ },
+ {
+  "input": {
+   "professor": "",
+   "aluno": "",
+   "horario": "",
+   "modalidade": "pacote",
+   "antecedencia": "24",
+   "limite": "2",
+   "canais": [
+    "whatsapp",
+    "email",
+    "portal",
+    "telefone"
+   ],
+   "foraPrazo": "parcial",
+   "parcialPct": 250,
+   "prazo": "30",
+   "acumula": false,
+   "tolerancia": true,
+   "toleranciaMin": 2.5,
+   "feriados": "incluidas",
+   "ferias": "",
+   "feriasRegra": "sem_cobranca",
+   "excecoes": true,
+   "vigencia": ""
+  },
+  "items": [
+   [
+    "Horário reservado",
+    "O aluno tem um horário fixo reservado, combinado na matrícula. Esse horário não é oferecido a outros alunos enquanto o contrato estiver em vigor."
+   ],
+   [
+    "Remarcação com aviso",
+    "O aluno pode remarcar a aula sem custo desde que avise com pelo menos 24 horas de antecedência, pelo WhatsApp, por e-mail, pelo portal do aluno ou por telefone."
+   ],
+   [
+    "Aviso fora do prazo",
+    "Cancelamentos com menos de 24 horas de antecedência geram cobrança de 100% do valor da aula e não geram reposição."
+   ],
+   [
+    "Falta sem aviso",
+    "A ausência sem aviso conta como aula dada e não gera reposição."
+   ],
+   [
+    "Limite de reposições",
+    "O aluno tem direito a até 2 reposições por mês. Reposições não usadas no período não se acumulam."
+   ],
+   [
+    "Prazo da reposição",
+    "A reposição deve acontecer em até 30 dias a partir da aula remarcada, em horário disponível na agenda do professor."
+   ],
+   [
+    "Atrasos",
+    "Em caso de atraso do aluno, a aula termina no horário previsto. Se o aluno não chegar nem avisar em até 5 minutos, a aula conta como falta sem aviso."
+   ],
+   [
+    "Faltas do professor",
+    "Se o professor precisar cancelar ou se atrasar, a aula será reposta integralmente, sem custo e sem contar no limite de reposições."
+   ],
+   [
+    "Situações excepcionais",
+    "Casos de doença comprovada, emergências ou outras situações excepcionais serão analisados individualmente."
+   ],
+   [
+    "Feriados e férias",
+    "As aulas que caírem em feriados nacionais já estão consideradas no valor da mensalidade e não geram reposição."
+   ],
+   [
+    "Vigência e mudanças",
+    "Esta política faz parte do contrato de prestação de serviços e vale durante toda a sua vigência. Qualquer mudança será combinada por escrito, com antecedência, e só valerá para os meses seguintes."
+   ]
+  ],
+  "partes": []
+ },
+ {
+  "input": {
+   "professor": "",
+   "aluno": "",
+   "horario": "",
+   "modalidade": "pacote",
+   "antecedencia": "24",
+   "limite": "2",
+   "canais": [
+    "whatsapp"
+   ],
+   "foraPrazo": "reposicao",
+   "parcialPct": 50,
+   "prazo": "7",
+   "acumula": false,
+   "tolerancia": false,
+   "toleranciaMin": 20,
+   "feriados": "repostas",
+   "ferias": "",
+   "feriasRegra": "sem_cobranca",
+   "excecoes": false,
+   "vigencia": "2027-02-01"
+  },
+  "items": [
+   [
+    "Horário reservado",
+    "O aluno tem um horário fixo reservado, combinado na matrícula. Esse horário não é oferecido a outros alunos enquanto o contrato estiver em vigor."
+   ],
+   [
+    "Remarcação com aviso",
+    "O aluno pode remarcar a aula sem custo desde que avise com pelo menos 24 horas de antecedência, pelo WhatsApp."
+   ],
+   [
+    "Aviso fora do prazo",
+    "Cancelamentos com menos de 24 horas de antecedência só são repostos se ainda houver reposição disponível no mês. Caso contrário, contam como aula dada."
+   ],
+   [
+    "Falta sem aviso",
+    "A ausência sem aviso conta como aula dada e não gera reposição."
+   ],
+   [
+    "Limite de reposições",
+    "O aluno tem direito a até 2 reposições por mês. Reposições não usadas no período não se acumulam."
+   ],
+   [
+    "Prazo da reposição",
+    "A reposição deve acontecer em até 7 dias a partir da aula remarcada, em horário disponível na agenda do professor."
+   ],
+   [
+    "Atrasos",
+    "Em caso de atraso do aluno, a aula termina no horário previsto."
+   ],
+   [
+    "Faltas do professor",
+    "Se o professor precisar cancelar ou se atrasar, a aula será reposta integralmente, sem custo e sem contar no limite de reposições."
+   ],
+   [
+    "Feriados e férias",
+    "As aulas que caírem em feriados nacionais serão repostas em data combinada."
+   ],
+   [
+    "Vigência e mudanças",
+    "Esta política faz parte do contrato de prestação de serviços e vale a partir de 01/02/2027. Qualquer mudança será combinada por escrito, com antecedência, e só valerá para os meses seguintes."
+   ]
+  ],
+  "partes": []
+ },
+ {
+  "input": {
+   "professor": "",
+   "aluno": "",
+   "horario": "",
+   "modalidade": "pacote",
+   "antecedencia": "6",
+   "limite": "3",
+   "canais": [
+    "email",
+    "telefone"
+   ],
+   "foraPrazo": "aula_dada",
+   "parcialPct": 50,
+   "prazo": "30",
+   "acumula": false,
+   "tolerancia": true,
+   "toleranciaMin": 20,
+   "feriados": "nao_cobradas",
+   "ferias": "julho",
+   "feriasRegra": "mantida",
+   "excecoes": true,
+   "vigencia": ""
+  },
+  "items": [
+   [
+    "Horário reservado",
+    "O aluno tem um horário fixo reservado, combinado na matrícula. Esse horário não é oferecido a outros alunos enquanto o contrato estiver em vigor."
+   ],
+   [
+    "Remarcação com aviso",
+    "O aluno pode remarcar a aula sem custo desde que avise com pelo menos 6 horas de antecedência, por e-mail ou por telefone."
+   ],
+   [
+    "Aviso fora do prazo",
+    "Cancelamentos com menos de 6 horas de antecedência contam como aula dada e não geram reposição."
+   ],
+   [
+    "Falta sem aviso",
+    "A ausência sem aviso conta como aula dada e não gera reposição."
+   ],
+   [
+    "Limite de reposições",
+    "O aluno tem direito a até 3 reposições por mês. Reposições não usadas no período não se acumulam."
+   ],
+   [
+    "Prazo da reposição",
+    "A reposição deve acontecer em até 30 dias a partir da aula remarcada, em horário disponível na agenda do professor."
+   ],
+   [
+    "Atrasos",
+    "Em caso de atraso do aluno, a aula termina no horário previsto. Se o aluno não chegar nem avisar em até 20 minutos, a aula conta como falta sem aviso."
+   ],
+   [
+    "Faltas do professor",
+    "Se o professor precisar cancelar ou se atrasar, a aula será reposta integralmente, sem custo e sem contar no limite de reposições."
+   ],
+   [
+    "Situações excepcionais",
+    "Casos de doença comprovada, emergências ou outras situações excepcionais serão analisados individualmente."
+   ],
+   [
+    "Feriados e férias",
+    "As aulas que caírem em feriados nacionais não serão cobradas. Durante as férias (julho), não há aulas e a mensalidade é mantida."
+   ],
+   [
+    "Vigência e mudanças",
+    "Esta política faz parte do contrato de prestação de serviços e vale durante toda a sua vigência. Qualquer mudança será combinada por escrito, com antecedência, e só valerá para os meses seguintes."
+   ]
+  ],
+  "partes": []
+ },
+ {
+  "input": {
+   "professor": "",
+   "aluno": "",
+   "horario": "",
+   "modalidade": "avulsa",
+   "antecedencia": "12",
+   "limite": "2",
+   "canais": [
+    "whatsapp"
+   ],
+   "foraPrazo": "aula_dada",
+   "parcialPct": 50,
+   "prazo": "60",
+   "acumula": false,
+   "tolerancia": true,
+   "toleranciaMin": 60,
+   "feriados": "repostas",
+   "ferias": "janeiro",
+   "feriasRegra": "sem_cobranca",
+   "excecoes": true,
+   "vigencia": ""
+  },
+  "items": [
+   [
+    "Horário reservado",
+    "O aluno tem um horário fixo reservado, combinado na matrícula. Esse horário não é oferecido a outros alunos enquanto o contrato estiver em vigor."
+   ],
+   [
+    "Remarcação com aviso",
+    "O aluno pode remarcar a aula sem custo desde que avise com pelo menos 12 horas de antecedência, pelo WhatsApp."
+   ],
+   [
+    "Aviso fora do prazo",
+    "Cancelamentos com menos de 12 horas de antecedência contam como aula dada e não geram reposição."
+   ],
+   [
+    "Falta sem aviso",
+    "A ausência sem aviso conta como aula dada: é cobrada normalmente e não gera reposição."
+   ],
+   [
+    "Limite de reposições",
+    "O aluno tem direito a até 2 reposições por mês. Reposições não usadas no período não se acumulam."
+   ],
+   [
+    "Prazo da reposição",
+    "A reposição deve acontecer em até 60 dias a partir da aula remarcada, em horário disponível na agenda do professor."
+   ],
+   [
+    "Atrasos",
+    "Em caso de atraso do aluno, a aula termina no horário previsto. Se o aluno não chegar nem avisar em até 60 minutos, a aula conta como falta sem aviso."
+   ],
+   [
+    "Faltas do professor",
+    "Se o professor precisar cancelar ou se atrasar, a aula será reposta integralmente, sem custo e sem contar no limite de reposições."
+   ],
+   [
+    "Situações excepcionais",
+    "Casos de doença comprovada, emergências ou outras situações excepcionais serão analisados individualmente."
+   ],
+   [
+    "Feriados e férias",
+    "As aulas que caírem em feriados nacionais serão repostas em data combinada. Durante as férias (janeiro), não há aulas nem cobrança."
+   ],
+   [
+    "Vigência e mudanças",
+    "Esta política faz parte do contrato de prestação de serviços e vale durante toda a sua vigência. Qualquer mudança será combinada por escrito, com antecedência, e só valerá para os meses seguintes."
+   ]
+  ],
+  "partes": []
+ }
+]

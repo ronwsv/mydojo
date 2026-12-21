@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{ theme.lang }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ theme.site_name }}{% endblock %}</title>
+{% block meta %}{% endblock %}
+{% if preview %}
+<meta name="robots" content="noindex, nofollow">
+{% endif %}
+{% if canonical %}
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:url" content="{{ canonical }}">
+{% endif %}
+<meta property="og:site_name" content="{{ theme.site_name }}">
+<meta property="og:locale" content="{{ theme.og_locale }}">
+{% if og_image %}
+<meta property="og:image" content="{{ og_image }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}
+<link rel="alternate" type="application/rss+xml" title="{{ theme.index_title }} — {{ theme.site_name }}" href="{{ site_url }}{{ posts_path }}/feed.xml">
+{% for block in jsonld_blocks %}
+<script type="application/ld+json">{{ block | safe }}</script>
+{% endfor %}
+{% block styles %}
+<style>
+  :root { --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --accent:#4f46e5; --surface:#f9fafb; }
+  *,*::before,*::after { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); line-height:1.7; background:#fff; }
+  a { color:var(--accent); }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 1.25rem; }
+  .site-header, .site-footer { border-bottom:1px solid var(--line); padding:1rem 0; }
+  .site-footer { border-top:1px solid var(--line); border-bottom:0; margin-top:4rem; color:var(--muted); font-size:.9rem; }
+  .site-header a { color:var(--ink); text-decoration:none; font-weight:700; }
+  .wrap-narrow { max-width:760px; }
+  .blog-hero, .article-header { padding:3rem 0 1.5rem; }
+  .breadcrumb, .article-meta, .post-card time { color:var(--muted); font-size:.85rem; }
+  .article-meta span + span::before { content:" · "; }
+  .post-grid { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; }
+  .post-card a { display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; color:inherit; text-decoration:none; height:100%; }
+  .post-card-img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+  .post-card-body { padding:1rem 1.25rem; }
+  .prose img, .article-cover img { max-width:100%; height:auto; border-radius:8px; }
+  .article-cover { margin:0 auto 2rem; }
+  .prose blockquote { border-left:3px solid var(--accent); margin-left:0; padding-left:1rem; color:var(--muted); }
+  .author-box, .article-cta { margin-top:2.5rem; padding:1.5rem; background:var(--surface); border-radius:12px; }
+  .author-box { display:flex; gap:1rem; } .author-box img { border-radius:50%; }
+  .preview-banner { background:#fff4cc; color:#6b5200; text-align:center; padding:.5rem; font-weight:600; font-size:.85rem; }
+</style>
+{% endblock %}
+{% if theme.umami_website_id and not preview %}
+<script defer src="{{ site_url }}/stats/script.js" data-website-id="{{ theme.umami_website_id }}"></script>
+{% endif %}
+</head>
+<body>
+{% block header %}
+<header class="site-header"><div class="wrap"><a href="{{ site_url }}/">{{ theme.site_name }}</a></div></header>
+{% endblock %}
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+{% block footer %}
+<footer class="site-footer"><div class="wrap">&copy; {{ theme.site_name }}</div></footer>
+{% endblock %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

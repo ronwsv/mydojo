@@ -1,0 +1,78 @@
+# ============================================================
+# MeuAdm - .gitignore
+# ============================================================
+
+# Variáveis de ambiente (NUNCA commitar)
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# Alembic
+backend/alembic/versions/*.pyc
+
+# Node.js / Frontend
+node_modules/
+frontend/node_modules/
+
+# SvelteKit
+.svelte-kit/
+frontend/.svelte-kit/
+frontend/build/
+
+# Vite
+dist/
+frontend/dist/
+
+# TypeScript
+*.tsbuildinfo
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
+
+# Arquivos gerados em runtime (PDFs, uploads de usuários, dados DocuSeal)
+backend/uploads/
+docuseal_data/
+
+# Testes
+.pytest_cache/
+htmlcov/
+.coverage
+scripts/demo-recorder/node_modules/
+scripts/demo-recorder/videos/
+docker-compose.override.yml
+
+# Backups de banco — contém PII, hashes de senha, secrets criptografados
+backups/
+backup/
+*.sql.gz
+*.dump
+core_estrategico/
+
+# graphify — grafo de conhecimento do código. ~17 MB, 100% regenerável com
+# `graphify update .` (extração local via tree-sitter, sem LLM). Não commitar.
+graphify-out/
+
+# Ambiente de desenvolvimento local (docker-compose.dev.yml)
+.env.dev

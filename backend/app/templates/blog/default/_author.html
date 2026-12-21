@@ -1,0 +1,11 @@
+{% if theme.author_bio %}
+<aside class="author-box" aria-label="Sobre o autor">
+  {% if theme.author_photo %}<img src="{{ site_url }}{{ theme.author_photo }}" alt="{{ author_name }}" width="72" height="72" loading="lazy">{% endif %}
+  <div>
+    <p class="author-name">{{ author_name }}</p>
+    {% if theme.author_role %}<p class="author-role">{{ theme.author_role }}</p>{% endif %}
+    <p>{{ theme.author_bio }}</p>
+    {% if theme.author_same_as %}<p><a href="{{ theme.author_same_as[0] }}" rel="noopener" target="_blank">LinkedIn</a></p>{% endif %}
+  </div>
+</aside>
+{% endif %}

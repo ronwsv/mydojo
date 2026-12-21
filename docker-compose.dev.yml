@@ -1,0 +1,102 @@
+# Ambiente de DESENVOLVIMENTO LOCAL do Bazarof.
+#
+#   docker compose -f docker-compose.dev.yml up -d
+#
+# Passo a passo completo em DESENVOLVIMENTO.md. Diferenças para a produção
+# (docker-compose.yml):
+#   - banco e Redis próprios, vazios, só em localhost — nada de dado real
+#   - backend com --reload e frontend com `vite dev` (hot reload)
+#   - variáveis em backend/.env.dev (sem chaves reais: e-mail e WhatsApp
+#     ficam simulados no log, Asaas só sandbox)
+#   - sem beat, WAHA, DocuSeal e Umami (ver DESENVOLVIMENTO.md)
+#
+# Nome de projeto próprio: nunca reaproveita containers/volumes de produção.
+name: bazarof-dev
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bazarof
+      POSTGRES_PASSWORD: bazarof_dev
+      POSTGRES_DB: bazarof_dev
+    ports:
+      # 5433 pra não colidir com um Postgres instalado na máquina.
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U bazarof -d bazarof_dev']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    env_file:
+      - ./backend/.env.dev
+    environment:
+      DATABASE_URL: postgresql://bazarof:bazarof_dev@db:5432/bazarof_dev
+      REDIS_URL: redis://redis:6379/0
+      ENVIRONMENT: development
+      # Docker Desktop no Windows não repassa eventos de arquivo do bind mount;
+      # sem polling o --reload não percebe as alterações.
+      WATCHFILES_FORCE_POLLING: 'true'
+    ports:
+      - '127.0.0.1:8000:8000'
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ./backend
+    command: celery -A app.worker.celery_app worker --loglevel=info
+    env_file:
+      - ./backend/.env.dev
+    environment:
+      DATABASE_URL: postgresql://bazarof:bazarof_dev@db:5432/bazarof_dev
+      REDIS_URL: redis://redis:6379/0
+      ENVIRONMENT: development
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+      # Mesmo motivo do WATCHFILES_FORCE_POLLING (hot reload no Windows).
+      CHOKIDAR_USEPOLLING: 'true'
+    ports:
+      - '127.0.0.1:5173:5173'
+    volumes:
+      - ./frontend:/app
+      # node_modules fica num volume do Docker (Linux), não na pasta do Windows.
+      - frontend_node_modules:/app/node_modules
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
+  frontend_node_modules:

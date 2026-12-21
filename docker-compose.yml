@@ -1,0 +1,228 @@
+# Rotação de logs por serviço. Sem isso, /var/lib/docker/containers/*/*.log
+# cresce ilimitado (json-file é o driver default). Em produção isso significa
+# 7k+ linhas/hora de log de aplicação enchendo disco — vimos esse cenário
+# durante o spike de CPU diagnosticado em 06/2026 (DEBUG=True).
+#
+# Política: 10 MB por arquivo, 5 arquivos = 50 MB por serviço (~máximo).
+# Cobre ~5-7 dias de logs em volume normal pra investigação forense de
+# incidente curto. Logs com retenção maior precisariam ir pra Loki/ELK
+# externo — fora de escopo nessa fase.
+#
+# Aplica em TODOS os serviços via anchor `&log-config`.
+x-log-config: &log-config
+  logging:
+    driver: json-file
+    options:
+      max-size: '10m'
+      max-file: '5'
+
+# C1 (checklist-maturidade-bazarof.md): senhas do banco/Redis vêm do .env da
+# raiz — estavam inline num arquivo versionado no GitHub. `:?` faz o compose
+# RECUSAR subir sem a variável definida (fail-closed). Usar só letras/números
+# na senha: ela entra na URL de conexão sem escape (@ : / # quebram a URL).
+x-db-url: &db-url postgresql://bizcore:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env da raiz}@db:5432/bizcore_db
+x-redis-url: &redis-url redis://:${REDIS_PASSWORD:?defina REDIS_PASSWORD no .env da raiz}@redis:6379/0
+
+services:
+  db:
+    <<: *log-config
+    image: postgres:16-alpine
+    container_name: bizcore_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bizcore
+      # POSTGRES_PASSWORD só vale no primeiro initdb do volume; num banco JÁ
+      # criado a troca é com ALTER USER — runbook em infra/C1-BANCO-REDIS-LOCKDOWN.md.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env da raiz}
+      POSTGRES_DB: bizcore_db
+    ports:
+      # Bind em localhost: o Docker publica por DNAT/forward e ignora o ufw —
+      # sem o 127.0.0.1 o Postgres fica acessível da internet (achado C1).
+      - '127.0.0.1:5435:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U bizcore']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    <<: *log-config
+    image: redis:7-alpine
+    container_name: bizcore_redis
+    restart: unless-stopped
+    # C1: Redis na internet sem senha = qualquer um lê as chaves (blacklist,
+    # rate limit) e enfileira tasks. requirepass vem do .env da raiz.
+    command: ['redis-server', '--requirepass', '${REDIS_PASSWORD:?defina REDIS_PASSWORD no .env da raiz}']
+    environment:
+      # Só pro healthcheck autenticar.
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?defina REDIS_PASSWORD no .env da raiz}
+    ports:
+      # Mesmo motivo do db: sem o 127.0.0.1 o Docker publica pra internet.
+      - '127.0.0.1:6382:6379'
+    healthcheck:
+      # $$ = literal pro compose; quem expande é o shell dentro do container.
+      test: ['CMD-SHELL', 'redis-cli --no-auth-warning -a "$$REDIS_PASSWORD" ping | grep -q PONG']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    <<: *log-config
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bizcore_backend
+    restart: unless-stopped
+    ports:
+      # Bind em localhost: Caddy é o único que acessa externamente.
+      - '127.0.0.1:8020:8000'
+    env_file:
+      - ./backend/.env
+    environment:
+      # RLS fase 1 (infra/RLS-FASE1-SERVIDOR.md): APP_DATABASE_URL no .env da raiz liga o papel
+      # bazarof_app (sem superuser). Vazio = continua como bizcore (comportamento anterior).
+      DATABASE_URL: ${APP_DATABASE_URL:-postgresql://bizcore:${POSTGRES_PASSWORD}@db:5432/bizcore_db}
+      MIGRATION_DATABASE_URL: *db-url
+      REDIS_URL: *redis-url
+      ALLOWED_ORIGINS: '["https://bazarof.com.br","https://www.bazarof.com.br","http://localhost:5173","http://localhost:5174","http://127.0.0.1:5173","http://127.0.0.1:5174"]'
+      SUPPORT_EMAIL: contato.bazarof@gmail.com
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - ./docuseal_data:/docuseal_data
+
+  worker:
+    <<: *log-config
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bizcore_worker
+    restart: unless-stopped
+    command: celery -A app.worker.celery_app worker --loglevel=info
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: ${APP_DATABASE_URL:-postgresql://bizcore:${POSTGRES_PASSWORD}@db:5432/bizcore_db}
+      REDIS_URL: *redis-url
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - ./docuseal_data:/docuseal_data
+
+  # Agendador do Celery: só ENFILEIRA as tasks do beat_schedule (celery_app.py);
+  # quem executa é o worker. Uma única instância. Respeita a trava
+  # SCHEDULED_TASKS_START do backend/.env. O arquivo de estado fica em /tmp do
+  # container (não suja o bind-mount) — perder ele num recreate é inofensivo.
+  beat:
+    <<: *log-config
+    image: mybusiness-worker
+    container_name: bizcore_beat
+    restart: unless-stopped
+    command: celery -A app.worker.celery_app beat --loglevel=info --schedule /tmp/celerybeat-schedule
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: ${APP_DATABASE_URL:-postgresql://bizcore:${POSTGRES_PASSWORD}@db:5432/bizcore_db}
+      REDIS_URL: *redis-url
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    <<: *log-config
+    image: node:20-alpine
+    container_name: bizcore_frontend
+    working_dir: /app
+    restart: unless-stopped
+    ports:
+      # adapter-node escuta na 3000. Caddy reverse_proxy aponta para
+      # localhost:5174 — mantido o mapeamento externo pra não tocar no Caddyfile.
+      - '127.0.0.1:5174:3000'
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    # Produção: builda se ainda não tem build/, depois serve via adapter-node.
+    # Sem dev mode = sem <script> inline injetado pelo Vite = passa pela CSP.
+    command: sh -c "npm install && ([ -d build ] || npm run build) && node build/"
+    environment:
+      VITE_API_BASE_URL: https://api.bazarof.com.br
+      # Leitura do blog no SSR (/blog, sitemap, RSS, llms.txt) pela rede interna
+      # do compose, sem dar a volta por Caddy/internet. Lida em runtime
+      # ($env/dynamic/private): mudar exige recriar o container, não rebuild.
+      API_INTERNAL_URL: http://backend:8000
+      ORIGIN: https://bazarof.com.br
+      HOST: 0.0.0.0
+      PORT: '3000'
+    depends_on:
+      - backend
+
+  waha:
+    <<: *log-config
+    image: devlikeapro/waha:latest
+    container_name: bizcore_waha
+    restart: unless-stopped
+    environment:
+      WHATSAPP_API_KEY: ${WAHA_API_KEY}
+      WHATSAPP_DEFAULT_ENGINE: WEBJS
+    volumes:
+      - waha_sessions:/app/.sessions
+    expose:
+      - '3000'
+
+  # Analytics self-hosted. Servido pelo Caddy em bazarof.com.br/stats — no
+  # MESMO origin do site de propósito: o script de tracking vira 'self' e a
+  # CSP continua fechada, sem exceção para domínio de terceiro. Cookieless,
+  # então também não exige banner de consentimento nem novo operador na
+  # política de privacidade.
+  #
+  # Banco: database 'umami' dedicado, com papel próprio que NÃO tem CONNECT
+  # em bizcore_db (revogado do PUBLIC). Reaproveita a instância Postgres em
+  # vez de subir outra.
+  umami:
+    <<: *log-config
+    image: ghcr.io/umami-software/umami:postgresql-v2.15.1
+    container_name: bizcore_umami
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:3091:3000'
+    environment:
+      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD}@db:5432/umami
+      DATABASE_TYPE: postgresql
+      APP_SECRET: ${UMAMI_APP_SECRET}
+      # Servido sob /stats — sem isso os assets do painel apontam pra raiz e
+      # o dashboard abre sem CSS.
+      BASE_PATH: /stats
+      DISABLE_TELEMETRY: '1'
+    depends_on:
+      db:
+        condition: service_healthy
+
+  docuseal:
+    <<: *log-config
+    build:
+      context: .
+      dockerfile: docuseal.Dockerfile
+    container_name: bizcore_docuseal
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:3090:3000'
+    volumes:
+      - ./docuseal_data:/data
+    expose:
+      - '3000'
+
+volumes:
+  postgres_data:
+  waha_sessions:

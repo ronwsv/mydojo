@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; font-family: 'Inter Tight', Inter, ui-sans-serif, system-ui, sans-serif; background: #0b1829; }
+    .display { font-family: 'Fraunces', Georgia, ui-serif, serif; font-variation-settings: 'opsz' 144; }
+    a { color: #f8843e; text-decoration: none; }
+    a:hover { color: #f07b30; }
+  </style>
+</helmet>
+
+<div style="position: relative; width: 390px; height: 844px; background: #0b1829; overflow: hidden;">
+
+  <!-- No celular a faixa escura da esquerda não cabe: a foto vira um topo
+       que desaparece num degradê vertical, e o texto corre por cima dele. -->
+  <div style="position: absolute; top: 0; left: 0; width: 390px; height: 430px; overflow: hidden;">
+    <img src="teacher.jpg" alt="Professor dando aula online" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 42%;" />
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: {{scrimCss}};"></div>
+  </div>
+
+  <div style="position: relative; height: 64px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); background: rgba(11, 24, 41, 0.72);">
+    <div style="height: 64px; padding: 0 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <div style="width: 40px; height: 40px; border-radius: 10px; background: {{accent}}; padding: 5px; box-sizing: border-box; display: flex; align-items: center; justify-content: center;">
+          <img src="logo.svg" alt="Bazarof" style="width: 100%; height: 100%; object-fit: contain;" />
+        </div>
+        <span style="font-size: 19px; font-weight: 700; color: #ffffff;">Bazar<span style="color: {{accent}};">of</span></span>
+      </div>
+      <div style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: relative; padding: 232px 20px 0; box-sizing: border-box;">
+
+    <p style="margin: 0 0 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}};">A plataforma completa para escolas de idiomas</p>
+
+    <h1 class="display" style="margin: 0; font-size: 38px; font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; color: #ffffff; text-wrap: balance;">
+      Ensine idiomas.
+      <span style="display: block; color: {{accent}};">A gente cuida do resto.</span>
+    </h1>
+
+    <p style="margin: 20px 0 0; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, 0.66); text-wrap: pretty;">
+      Organize sua escola, otimize seu tempo e foque no que realmente importa: <strong style="font-weight: 600; color: #ffffff;">transformar vidas</strong> através do ensino.
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 26px;">
+      <div style="background: {{accent}}; border-radius: 12px; padding: 16px 24px; font-size: 16px; font-weight: 600; color: #ffffff; text-align: center;">Testar grátis por 7 dias</div>
+      <div style="border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: 16px 24px; font-size: 16px; font-weight: 500; color: rgba(255, 255, 255, 0.7); text-align: center;">Ver como funciona</div>
+    </div>
+
+    <p style="margin: 18px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.38);">Sem cartão · Cancele quando quiser · A gente cadastra seus alunos pra você</p>
+
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"scrim":{"editor":"range","default":78,"min":35,"max":100,"step":1,"unit":"%","section":"Foto"},"accent":{"editor":"color","default":"#f07b30","options":["#f07b30","#f8843e","#2b6db0","#4d8ec5"],"section":"Marca"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = Math.max(0, Math.min(1, (this.props.scrim ?? 78) / 100));
+    const k = 0.45 + s * 0.75;
+    const a = (base) => 'rgba(11, 24, 41, ' + Math.min(1, base * k).toFixed(3) + ')';
+    return {
+      accent: this.props.accent ?? '#f07b30',
+      scrimCss: 'linear-gradient(180deg, ' + a(0.52) + ' 0%, ' + a(0.42) + ' 26%, ' + a(0.72) + ' 50%, ' + a(0.95) + ' 70%, rgba(11, 24, 41, 1) 92%)'
+    };
+  }
+}
+</script>
+</body>
+</html>

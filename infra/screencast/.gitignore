@@ -1,0 +1,4 @@
+# Ambiente Python e artefatos de gravação — não versionar.
+# O MP4 final fica em frontend/static/demo-tour.mp4 (esse sim é versionado).
+venv/
+out/

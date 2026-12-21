@@ -1,0 +1,12 @@
+# Gitleaks — impede que segredo (chave de API, senha, token) entre no git.
+# Fecho do pilar 6 do checklist-maturidade-bazarof.md: a senha do Postgres só
+# saiu do compose (C1) porque nada mais volta a vazar desse jeito.
+#
+# Ativar (uma vez por clone):   pre-commit install
+# Auditar o histórico inteiro:  pre-commit run gitleaks --all-files
+# Falso positivo: adicione o sha1 do commit num arquivo .gitleaksignore
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks

@@ -1,0 +1,17 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 1440, "h": 900, "title": "A · Overlay lateral" },
+    { "file": "Recursos.dc.html", "x": 1560, "y": 0, "w": 1440, "h": 920, "title": "B · Foto + cinco pilares" },
+    { "file": "Mobile.dc.html", "x": 0, "y": 1120, "w": 390, "h": 844, "title": "A · Celular (dobra)" }
+  ],
+  "annotations": [
+    {
+      "id": "nota-direcoes",
+      "x": 520,
+      "y": 1160,
+      "w": 420,
+      "text": "Duas direções para o mesmo hero.\n\nA — texto na faixa escura da esquerda, foto inteira visível, os 4 ganhos numa barra no rodapé da dobra. Mais cinematográfico, menos informação.\n\nB — mesma foto, dobra mais baixa, e os 5 pilares em fundo sólido logo abaixo. Diz mais, sobra menos foto.\n\nOs controles no topo de cada quadro mexem na força do degradê sobre a foto e na cor de acento (o laranja do site x o azul da arte)."
+    }
+  ],
+  "launch": { "view": "canvas" }
+}

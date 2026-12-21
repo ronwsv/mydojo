@@ -1,0 +1,252 @@
+{
+ "preco": [
+  {
+   "input": {
+    "rendaDesejada": 5000,
+    "custosMensais": 900,
+    "horasSemana": 20,
+    "semanasFerias": 4,
+    "faltasPct": 5,
+    "impostoPct": 6
+   },
+   "output": {
+    "horasVendidasMes": 76,
+    "faturamentoMes": 6276.595744680852,
+    "precoHora": 82.58678611422174,
+    "precoSugerido": 85,
+    "mensal1x": 340,
+    "mensal2x": 680,
+    "precoPosicionado": 120
+   }
+  },
+  {
+   "input": {
+    "rendaDesejada": 5000,
+    "custosMensais": 900,
+    "horasSemana": 20,
+    "semanasFerias": 4,
+    "faltasPct": 0,
+    "impostoPct": 0
+   },
+   "output": {
+    "horasVendidasMes": 80,
+    "faturamentoMes": 5900,
+    "precoHora": 73.75,
+    "precoSugerido": 75,
+    "mensal1x": 300,
+    "mensal2x": 600,
+    "precoPosicionado": 105
+   }
+  },
+  {
+   "input": {
+    "rendaDesejada": 3200.5,
+    "custosMensais": 0,
+    "horasSemana": 7.5,
+    "semanasFerias": 26,
+    "faltasPct": 90,
+    "impostoPct": 50
+   },
+   "output": {
+    "horasVendidasMes": 1.6249999999999996,
+    "faturamentoMes": 6401,
+    "precoHora": 3939.0769230769242,
+    "precoSugerido": 3940,
+    "mensal1x": 15760,
+    "mensal2x": 31520,
+    "precoPosicionado": 5520
+   }
+  },
+  {
+   "input": {
+    "rendaDesejada": null,
+    "custosMensais": null,
+    "horasSemana": 20,
+    "semanasFerias": 4,
+    "faltasPct": 5,
+    "impostoPct": 6
+   },
+   "output": null
+  },
+  {
+   "input": {
+    "rendaDesejada": 5000,
+    "custosMensais": 900,
+    "horasSemana": 0,
+    "semanasFerias": 4,
+    "faltasPct": 5,
+    "impostoPct": 6
+   },
+   "output": null
+  },
+  {
+   "input": {
+    "rendaDesejada": 5000,
+    "custosMensais": 900,
+    "horasSemana": 200,
+    "semanasFerias": -3,
+    "faltasPct": 5,
+    "impostoPct": 80
+   },
+   "output": {
+    "horasVendidasMes": 329.33333333333326,
+    "faturamentoMes": 11800,
+    "precoHora": 35.82995951417005,
+    "precoSugerido": 40,
+    "mensal1x": 160,
+    "mensal2x": 320,
+    "precoPosicionado": 60
+   }
+  },
+  {
+   "input": {
+    "rendaDesejada": 12000,
+    "custosMensais": 1500,
+    "horasSemana": 35,
+    "semanasFerias": 4,
+    "faltasPct": 5,
+    "impostoPct": 6
+   },
+   "output": {
+    "horasVendidasMes": 133,
+    "faturamentoMes": 14361.702127659575,
+    "precoHora": 107.9827227643577,
+    "precoSugerido": 110,
+    "mensal1x": 440,
+    "mensal2x": 880,
+    "precoPosicionado": 155
+   }
+  }
+ ],
+ "ganho": [
+  {
+   "input": {
+    "precoHora": 70,
+    "custosMensais": 900,
+    "horasSemana": 20,
+    "semanasFerias": 4,
+    "faltasPct": 5,
+    "impostoPct": 6
+   },
+   "output": {
+    "horasVendidasMes": 76,
+    "faturamentoMes": 5320,
+    "impostoMes": 319.2,
+    "rendaLiquida": 4100.8,
+    "mensal1x": 280,
+    "mensal2x": 560,
+    "precoPosicionado": 100,
+    "rendaPosicionada": 6244
+   }
+  },
+  {
+   "input": {
+    "precoHora": 40,
+    "custosMensais": 3000,
+    "horasSemana": 20,
+    "semanasFerias": 4,
+    "faltasPct": 5,
+    "impostoPct": 6
+   },
+   "output": {
+    "horasVendidasMes": 76,
+    "faturamentoMes": 3040,
+    "impostoMes": 182.4,
+    "rendaLiquida": -142.4000000000001,
+    "mensal1x": 160,
+    "mensal2x": 320,
+    "precoPosicionado": 60,
+    "rendaPosicionada": 1286.3999999999996
+   }
+  },
+  {
+   "input": {
+    "precoHora": null,
+    "custosMensais": 900,
+    "horasSemana": 20,
+    "semanasFerias": 4,
+    "faltasPct": 5,
+    "impostoPct": 6
+   },
+   "output": null
+  },
+  {
+   "input": {
+    "precoHora": 155.37,
+    "custosMensais": 900,
+    "horasSemana": 12.5,
+    "semanasFerias": 4,
+    "faltasPct": 12,
+    "impostoPct": 15.5
+   },
+   "output": {
+    "horasVendidasMes": 44,
+    "faturamentoMes": 6836.280000000001,
+    "impostoMes": 1059.6234000000002,
+    "rendaLiquida": 4876.6566,
+    "mensal1x": 621.48,
+    "mensal2x": 1242.96,
+    "precoPosicionado": 220,
+    "rendaPosicionada": 7279.599999999999
+   }
+  },
+  {
+   "input": {
+    "precoHora": 70,
+    "custosMensais": 900,
+    "horasSemana": null,
+    "semanasFerias": 4,
+    "faltasPct": 5,
+    "impostoPct": 6
+   },
+   "output": null
+  },
+  {
+   "input": {
+    "precoHora": 200000,
+    "custosMensais": 900,
+    "horasSemana": 20,
+    "semanasFerias": 4,
+    "faltasPct": 95,
+    "impostoPct": 6
+   },
+   "output": {
+    "horasVendidasMes": 7.999999999999998,
+    "faturamentoMes": 799999.9999999998,
+    "impostoMes": 47999.999999999985,
+    "rendaLiquida": 751099.9999999998,
+    "mensal1x": 400000,
+    "mensal2x": 800000,
+    "precoPosicionado": 140000,
+    "rendaPosicionada": 1051899.9999999998
+   }
+  }
+ ],
+ "mensalidade": [
+  {
+   "mensalidade": 280,
+   "aulas": 1,
+   "output": 70
+  },
+  {
+   "mensalidade": 280,
+   "aulas": 0,
+   "output": 70
+  },
+  {
+   "mensalidade": 1000,
+   "aulas": 9,
+   "output": 35.714285714285715
+  },
+  {
+   "mensalidade": null,
+   "aulas": 2,
+   "output": 0
+  },
+  {
+   "mensalidade": 499.9,
+   "aulas": 3,
+   "output": 41.65833333333333
+  }
+ ]
+}

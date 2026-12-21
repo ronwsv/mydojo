@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/x-icon" href="%sveltekit.assets%/favicon.ico" />
+		<!-- Tamanhos REAIS dos arquivos (os nomes 16x16/32x32 são históricos: ambos têm 96x96).
+		     O Google usa favicon em múltiplos de 48 px; 96 e 192 atendem. -->
+		<link rel="icon" type="image/png" sizes="96x96" href="%sveltekit.assets%/favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="192x192" href="%sveltekit.assets%/android-chrome-192x192.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="%sveltekit.assets%/apple-touch-icon.png" />
+		<link rel="manifest" href="%sveltekit.assets%/site.webmanifest" />
+		<!-- theme-color casa com o background da marca (#0b1829) — barra do navegador mobile. -->
+		<meta name="theme-color" content="#0b1829" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- Evita iOS sublinhar números como link de telefone aleatoriamente. -->
+		<meta name="format-detection" content="telephone=no" />
+		<!-- Preload só do subset latin (o que pt-BR usa em 99% do texto).
+		     Sem isso a fonte só é descoberta depois do CSS parsear e o
+		     título do hero pisca em Georgia/system-ui antes de trocar. -->
+		<!-- Caminho ABSOLUTO de propósito. `%sveltekit.assets%` resolve para
+		     caminho relativo (./ na raiz, ../ em rota aninhada), então em
+		     /app/dashboard o preload virava /app/fonts/... e dava 404. O
+		     @font-face em app.css já usa /fonts/, então as duas referências
+		     agora batem e o browser reaproveita o mesmo download. -->
+		<link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin />
+		<link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight-latin.woff2" crossorigin />
+		%sveltekit.head%
+
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

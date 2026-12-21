@@ -1,0 +1,97 @@
+name: backend-tests
+
+# Roda a suíte do backend em todo PR e a cada push na master. Falha apenas se aparecer
+# falha FORA de backend/tests/known_failures.txt (as falhas antigas, já conhecidas).
+on:
+  pull_request:
+    paths: ['backend/**', '.github/workflows/backend-tests.yml']
+  push:
+    branches: [master]
+    paths: ['backend/**', '.github/workflows/backend-tests.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # Fixo (não `ubuntu-latest`): o label migrou para o Ubuntu 26 em out/2026 e a suíte foi validada no 24.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Postgres e Redis reais: os testes de segurança usam o banco para a blacklist de tokens
+    # e o Redis para o rate limit. Banco descartável, só existe durante o job.
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ci -d ci_test" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci_test
+      REDIS_URL: redis://localhost:6379/0
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'   # mesma do Dockerfile
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Dependências do sistema
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libmagic1 libpq-dev
+
+      - name: Dependências Python
+        run: |
+          tr -d '\r' < requirements.txt > /tmp/requirements.txt
+          tr -d '\r' < constraints.txt > /tmp/constraints.txt
+          pip install -r /tmp/requirements.txt -c /tmp/constraints.txt
+
+      # Reprova se alguém mudou requirements.txt sem regerar o constraints.txt (dependência indireta solta).
+      - name: Versões iguais ao constraints.txt
+        run: |
+          set -o pipefail
+          grep -vE '^#|^$' /tmp/constraints.txt | tr 'A-Z' 'a-z' | sort > /tmp/esperado.txt
+          pip freeze | tr 'A-Z' 'a-z' | sort > /tmp/instalado.txt
+          diff /tmp/esperado.txt /tmp/instalado.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          echo 'constraints.txt em dia'
+
+      # O app assume o layout do Docker (WORKDIR /app): main.py cria /app/uploads ao ser importado e
+      # os serviços de PDF leem /app/app/static. No runner (usuário comum) /app não existe: sem isto,
+      # `import app.main` dá PermissionError e todo teste que sobe o app quebra.
+      - name: Layout /app (como no Dockerfile)
+        run: |
+          mkdir -p uploads
+          sudo ln -s "$GITHUB_WORKSPACE/backend" /app
+          ls -ld /app /app/uploads /app/app/static
+
+      - name: Testes
+        run: |
+          set +e
+          python -m unittest discover -s tests -t . > ../unittest-output.txt 2>&1
+          echo "unittest saiu com código $? (falhas conhecidas são esperadas; quem decide é o próximo passo)"
+          tail -n 5 ../unittest-output.txt
+
+      - name: Falhas novas?
+        run: |
+          set -o pipefail
+          python scripts/check_known_failures.py ../unittest-output.txt | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Saída completa dos testes
+        if: failure()
+        run: tail -n 400 ../unittest-output.txt

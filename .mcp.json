@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "graphify": {
+      "command": "/home/ubuntu/.local/bin/graphify-mcp",
+      "args": [
+        "--graph",
+        "graphify-out/graph.json",
+        "--transport",
+        "stdio"
+      ],
+      "type": "stdio"
+    }
+  }
+}

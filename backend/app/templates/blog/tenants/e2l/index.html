@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ theme.index_title }} | {{ theme.site_name }}{% endblock %}
+{% block meta %}
+<meta name="description" content="{{ theme.index_description or (theme.index_title ~ ' — ' ~ theme.site_name) }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ theme.index_title }} | {{ theme.site_name }}">
+<meta property="og:description" content="{{ theme.index_description or theme.index_title }}">
+{% endblock %}
+{% block content %}
+<section class="blog-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Você está em"><a href="{{ site_url }}/">Início</a> <span aria-hidden="true">/</span> <span>{{ theme.index_title }}</span></nav>
+    <h1>{{ theme.index_title }}</h1>
+    {% if theme.index_description %}<p class="blog-lead">{{ theme.index_description }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="newsletter-band" aria-labelledby="newsletter-heading">
+  <div class="wrap">
+    <div class="newsletter-card">
+      <div class="newsletter-copy">
+        <span class="eyebrow">Newsletter</span>
+        <h2 id="newsletter-heading">Receba os próximos artigos</h2>
+        <p>Comunicação executiva na prática, direto no seu e-mail. Sem spam — só conteúdo para quem quer se comunicar com clareza, confiança e influência.</p>
+      </div>
+      <form class="newsletter-form" data-newsletter data-tenant="{{ tenant_subdomain }}">
+        <div class="field">
+          <label for="newsletter-name">Nome</label>
+          <input id="newsletter-name" name="name" type="text" autocomplete="name" placeholder="Seu nome" required>
+        </div>
+        <div class="field">
+          <label for="newsletter-email">E-mail</label>
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="voce@empresa.com" required>
+        </div>
+        <button type="submit" class="btn btn-accent">Assinar</button>
+        <p class="newsletter-status" data-newsletter-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="blog-list-section" aria-label="Artigos publicados">
+  <div class="wrap">
+    {% if cards %}
+    <div class="post-feed">
+      {% for c in cards %}
+      <article class="feed-card">
+        {% if c.image_url %}
+        <a class="feed-card-media" href="{{ site_url }}{{ posts_path }}/{{ c.slug }}">
+          <img src="{{ c.image_url }}" alt="{{ c.image_alt }}" {% if loop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+        </a>
+        {% endif %}
+        <div class="feed-card-body">
+          <span class="feed-card-cat">{{ c.category or 'Comunicação' }}</span>
+          <h2 class="feed-card-title"><a href="{{ site_url }}{{ posts_path }}/{{ c.slug }}">{{ c.title }}</a></h2>
+          {% if c.excerpt %}<p class="feed-card-excerpt">{{ c.excerpt }}</p>{% endif %}
+          <p class="feed-card-meta">
+            <span>Por <strong>{{ c.author_name or theme.author_name or theme.site_name }}</strong></span>
+            {% if c.published_at %}<span aria-hidden="true">·</span><time datetime="{{ c.published_at | iso_z }}">{{ c.published_at | date_pt }}</time>{% endif %}
+            {% if c.reading_minutes %}<span aria-hidden="true">·</span><span>{{ c.reading_minutes }} min de leitura</span>{% endif %}
+          </p>
+          <a class="feed-card-more" href="{{ site_url }}{{ posts_path }}/{{ c.slug }}">Ler artigo <span aria-hidden="true">»</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if total_pages > 1 %}
+    <nav class="pagination" aria-label="Paginação">
+      {% if page > 1 %}<a href="{{ site_url }}{{ posts_path }}/{% if page > 2 %}?page={{ page - 1 }}{% endif %}" rel="prev">« Anterior</a>{% endif %}
+      {% for n in range(1, total_pages + 1) %}
+        {% if n == page %}<span class="current" aria-current="page">{{ n }}</span>{% elif n == 1 %}<a href="{{ site_url }}{{ posts_path }}/">{{ n }}</a>{% else %}<a href="{{ site_url }}{{ posts_path }}/?page={{ n }}">{{ n }}</a>{% endif %}
+      {% endfor %}
+      {% if page < total_pages %}<a href="{{ site_url }}{{ posts_path }}/?page={{ page + 1 }}" rel="next">Próxima »</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% else %}
+    <p class="blog-empty">Os primeiros artigos estão a caminho.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script type="module" src="{{ site_url }}/assets/js/newsletter.js?v=1"></script>
+{% endblock %}

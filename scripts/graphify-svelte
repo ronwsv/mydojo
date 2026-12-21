@@ -1,0 +1,105 @@
+#!/home/ubuntu/.local/share/uv/tools/graphifyy/bin/python
+"""
+Wrapper do graphify que conserta a extração de arquivos .svelte.
+
+O PROBLEMA
+  O extrator de .svelte do graphify (`extract_svelte`) joga o arquivo INTEIRO
+  no parser tree-sitter de JavaScript. Como markup Svelte não é JavaScript
+  válido, o parser devolve um nó ERROR no topo e nenhum símbolo é extraído —
+  nada de funções, componentes ou tipos. Sobra só um resgate por regex que
+  recupera os `import`, e mais nada.
+
+  Efeito medido neste projeto (96 arquivos .svelte):
+      antes:  362 nós, 562 arestas   (~3,8 nós por arquivo)
+      depois: 1098 nós, 2179 arestas (~11,4 nós por arquivo)
+      ganho:  3,0x nós, 3,9x arestas
+
+A CORREÇÃO
+  O graphify JÁ tem a peça necessária: `_extract_generic` aceita
+  `source_override`, e a docstring diz que serve exatamente pra "formatos
+  container (ex.: Vue SFCs) mascararem o wrapper e parsear só o <script>
+  embutido". O `extract_vue` usa isso; o `extract_svelte` não.
+
+  Como Svelte e Vue têm a mesma estrutura de SFC, dá pra reusar o
+  `_vue_mask_non_script`, que apaga tudo fora do <script> preservando as
+  quebras de linha (os números de linha continuam corretos) e lê o
+  `lang="ts"` do bloco.
+
+  Mantemos também o resgate por regex do extrator original, que pega os
+  `import` dinâmicos do markup (`{#await import('./X.svelte')}`) — o AST não
+  enxerga esses.
+
+POR QUE UM WRAPPER, E NÃO EDITAR O PACOTE
+  Editar site-packages é silenciosamente desfeito por `uv tool upgrade`.
+  Aqui só trocamos a entrada do dicionário `_DISPATCH` em memória, antes de
+  chamar a CLI. A extração roda em ThreadPoolExecutor (memória compartilhada),
+  então o patch vale para os workers.
+
+USO
+  Idêntico ao graphify. Exemplos:
+      scripts/graphify-svelte update .
+      scripts/graphify-svelte explain "Student"
+
+  Quando o upstream corrigir isso, é só voltar a usar `graphify` direto e
+  apagar este arquivo. Vale reportar em github.com/Graphify-Labs/graphify.
+"""
+import sys
+
+from graphify import extract as E
+from graphify.extractors.resolution import _vue_mask_non_script
+
+_original = E.extract_svelte
+
+
+def extract_svelte_masked(path):
+    """extract_svelte, mas parseando só o <script> — igual ao extract_vue."""
+    try:
+        src = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return _original(path)
+
+    masked, lang = _vue_mask_non_script(src)
+    if lang == "tsx":
+        config = E._TSX_CONFIG
+    elif lang in ("js", "jsx"):
+        config = E._JS_CONFIG
+    else:
+        # "ts" ou não declarado — TS é superset de JS, default seguro.
+        config = E._TS_CONFIG
+
+    try:
+        result = E._extract_generic(path, config, source_override=masked.encode("utf-8"))
+    except Exception:
+        # Qualquer surpresa no AST: cai pro comportamento original em vez de
+        # perder o arquivo inteiro.
+        return _original(path)
+
+    # Reaproveita o resgate por regex do extrator original (imports estáticos
+    # e dinâmicos do markup), sem duplicar o que o AST já achou.
+    try:
+        base = _original(path)
+        ids = {n["id"] for n in result.get("nodes", [])}
+        for n in base.get("nodes", []):
+            if n["id"] not in ids:
+                result.setdefault("nodes", []).append(n)
+                ids.add(n["id"])
+        seen = {(e.get("source"), e.get("target"), e.get("type"))
+                for e in result.get("edges", [])}
+        for e in base.get("edges", []):
+            key = (e.get("source"), e.get("target"), e.get("type"))
+            if key not in seen:
+                result.setdefault("edges", []).append(e)
+                seen.add(key)
+    except Exception:
+        pass
+
+    return result
+
+
+E.extract_svelte = extract_svelte_masked
+E._DISPATCH[".svelte"] = extract_svelte_masked
+
+from graphify.__main__ import main  # noqa: E402  (depois do patch, de propósito)
+
+if __name__ == "__main__":
+    sys.exit(main())

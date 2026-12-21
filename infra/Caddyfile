@@ -1,0 +1,170 @@
+# =========================================================================
+# Caddyfile — Bazarof (produção em servidor único)
+# =========================================================================
+# Caddy emite e renova certs Let's Encrypt automaticamente (HTTP-01 challenge).
+# Requer:
+#   - Portas 80 e 443 abertas no servidor
+#   - DNS A records configurados em registro.br apontando pra este host
+#
+# Recarregar config sem downtime:
+#   sudo systemctl reload caddy
+# =========================================================================
+
+# Defaults globais
+{
+    # Email pra avisos de cert (Let's Encrypt). Mantenha um email real.
+    email contato.bazarof@gmail.com
+}
+
+# -------------------------------------------------------------------------
+# Snippet de headers de segurança — invocado em cada bloco com `import`
+# -------------------------------------------------------------------------
+# A maioria desses headers o backend FastAPI já entrega via middleware,
+# mas o frontend SvelteKit (servido pelo Vite via reverse_proxy) não tem
+# camada Python — então o Caddy injeta direto. Headers idempotentes: usar
+# `defer` evita duplicação se o upstream também enviar.
+(security_headers) {
+    header {
+        # CSP: bloqueia XSS via <script> injetado em recursos externos.
+        # script-src tem 'unsafe-inline' porque SvelteKit injeta um <script>
+        # bootstrap inline (__sveltekit_*) em TODO HTML servido (incluindo
+        # prerendered) — sem isso, hydration não roda, botões viram links
+        # sem handler e a SPA fica congelada. Para fechar 'unsafe-inline'
+        # seria preciso configurar `kit.csp` com hash mode e ajustar o
+        # build pra emitir o hash em meta tag (refactor não-trivial).
+        # XSS via campos de texto livre continua coberto pela sanitização
+        # HTML server-side (ver app/utils/sanitization.py + commit 92a35a8).
+        # style-src 'unsafe-inline' obrigatório por Tailwind + Svelte styles.
+        # connect-src inclui viacep.com.br: autofill de endereço em /app/students
+        # e /app/settings → Escola faz fetch direto pra ViaCEP (API pública,
+        # sem auth, retorna logradouro/bairro/cidade/UF a partir do CEP).
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.bazarof.com.br https://bazarof.com.br wss://bazarof.com.br https://viacep.com.br; frame-src 'self' https://docuseal.bazarof.com.br https://www.youtube.com https://www.google.com https://maps.google.com blob:; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        # Remove header padrão do servidor (Server: Caddy / uvicorn) — leak de versão.
+        -Server
+        defer
+    }
+}
+
+# -------------------------------------------------------------------------
+# www → apex (URL canônica)
+# Posto ANTES da definição do apex porque Caddy seleciona o handler mais
+# específico — o redirect "ganha" pra www, e o bloco de baixo serve o apex.
+# -------------------------------------------------------------------------
+www.bazarof.com.br {
+    redir https://bazarof.com.br{uri} permanent
+}
+
+# -------------------------------------------------------------------------
+# Frontend público (landing + login + painel + portal aluno via path)
+# -------------------------------------------------------------------------
+bazarof.com.br {
+    encode gzip zstd
+    import security_headers
+
+    # -------------------------------------------------------------------
+    # Analytics (Umami) — SÓ o coletor, no MESMO origin do site.
+    #
+    # Por que aqui e não num subdomínio: a CSP deste site é
+    # `script-src 'self'`. Servindo o script de tracking como
+    # /stats/script.js ele é 'self', a CSP continua fechada e não precisa
+    # de exceção pra domínio de terceiro. O script deriva o endpoint de
+    # coleta da própria URL, então manda os eventos pra /stats/api/send.
+    #
+    # handle_path remove o prefixo /stats antes de repassar: o Umami roda
+    # na raiz (a env BASE_PATH não funciona, porque basePath no Next.js é
+    # definido em build time e a imagem vem pré-compilada).
+    #
+    # O PAINEL não abre por aqui — os assets dele apontam pra raiz e dariam
+    # 404. Painel: analytics.bazarof.com.br (bloco abaixo).
+    # -------------------------------------------------------------------
+    handle_path /stats/* {
+        reverse_proxy localhost:3091
+    }
+
+    handle {
+        # SvelteKit em dev mode usa WebSocket pra HMR. Caddy lida sozinho com
+        # upgrade da conexão; sem config extra.
+        reverse_proxy localhost:5174
+    }
+
+    # Logs em arquivo (rotação automática via Caddy).
+    log {
+        output file /var/log/caddy/bazarof-front.log
+        format console
+    }
+}
+
+# -------------------------------------------------------------------------
+# Backend API
+# -------------------------------------------------------------------------
+api.bazarof.com.br {
+    encode gzip zstd
+    import security_headers
+
+    # Asaas envia webhook com body raw — não comprime. Outros endpoints OK.
+    reverse_proxy localhost:8020
+
+    log {
+        output file /var/log/caddy/bazarof-api.log
+        format console
+    }
+}
+
+# -------------------------------------------------------------------------
+# Painel do Umami (analytics)
+#
+# Só o painel administrativo vive aqui — a coleta acontece em
+# bazarof.com.br/stats, no mesmo origin do site, pra não abrir exceção na CSP.
+#
+# REQUER um A record `analytics` → 187.127.251.125 no registro.br. Enquanto o
+# DNS não existir, o Caddy não emite certificado e este bloco fica inerte
+# (não quebra nada). Alternativa sem DNS, via túnel SSH:
+#     ssh -L 3091:127.0.0.1:3091 usuario@servidor
+#     e abrir http://localhost:3091
+# -------------------------------------------------------------------------
+analytics.bazarof.com.br {
+    encode gzip zstd
+    reverse_proxy localhost:3091
+
+    log {
+        output file /var/log/caddy/bazarof-analytics.log
+        format console
+    }
+}
+
+# -------------------------------------------------------------------------
+# DocuSeal (assinatura digital)
+# -------------------------------------------------------------------------
+docuseal.bazarof.com.br {
+    encode gzip zstd
+    reverse_proxy localhost:3090
+
+    log {
+        output file /var/log/caddy/bazarof-docuseal.log
+        format console
+    }
+}
+
+# =========================================================================
+# 🔮 MIGRAÇÃO FUTURA — wildcard p/ subdomínios de escolas
+# =========================================================================
+# Quando tiver:
+#   1. DNS A record  *.bazarof.com.br  →  187.127.251.125
+#   2. (Opcional) cert wildcard via DNS-01. Em HTTP-01 não dá wildcard, mas
+#      cada subdomínio novo recebe cert sob demanda (lento no 1º hit).
+#
+# Descomentar este bloco — middleware do backend já resolve tenant pelo Host:
+#
+# *.bazarof.com.br {
+#     reverse_proxy localhost:5174
+#     log {
+#         output file /var/log/caddy/bazarof-tenants.log
+#         format console
+#     }
+# }
+# =========================================================================
