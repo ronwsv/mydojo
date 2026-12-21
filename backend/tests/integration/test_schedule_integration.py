@@ -51,8 +51,6 @@ def _lesson_payload(teacher_id: int, student_id: int, offset_hours: int = 2) -> 
         "student_id": student_id,
         "scheduled_at": start.isoformat(),
         "duration_minutes": 60,
-        "modality": "jiu_jitsu",
-        "belt": "azul",
     }
 
 
@@ -91,7 +89,7 @@ class TestLessonCRUD(unittest.TestCase):
             headers=headers,
         )
         self.assertEqual(resp.status_code, 201)
-        body = resp.json()
+        body = resp.json()["lessons"][0]
         self.assertEqual(body["teacher_id"], self.teacher_id)
         self.assertEqual(body["student_id"], self.student_id)
         self.assertEqual(body["status"], "scheduled")
@@ -110,7 +108,7 @@ class TestLessonCRUD(unittest.TestCase):
         resp = self.client.get("/api/v1/schedule/lessons/", headers=headers)
         self.assertEqual(resp.status_code, 200)
         # Não deve ver aulas do outro tenant
-        lesson_ids = [l["id"] for l in resp.json()]
+        lesson_ids = [l["id"] for l in resp.json()["items"]]
         self.assertEqual(len(lesson_ids), 0)
 
     def test_get_lesson_success(self):
@@ -120,7 +118,7 @@ class TestLessonCRUD(unittest.TestCase):
             json=_lesson_payload(self.teacher_id, self.student_id),
             headers=headers,
         )
-        lesson_id = create_resp.json()["id"]
+        lesson_id = create_resp.json()["lessons"][0]["id"]
         get_resp = self.client.get(f"/api/v1/schedule/lessons/{lesson_id}", headers=headers)
         self.assertEqual(get_resp.status_code, 200)
         self.assertEqual(get_resp.json()["id"], lesson_id)
@@ -142,7 +140,7 @@ class TestLessonCRUD(unittest.TestCase):
             json=_lesson_payload(other_teacher_id, other_student_id),
             headers=other_headers,
         )
-        other_lesson_id = create_resp.json()["id"]
+        other_lesson_id = create_resp.json()["lessons"][0]["id"]
         # Agora volta ao tenant principal e tenta acessar a aula do outro tenant
         patch_tenant(self, _fake_tenant(self.tenant_id))
         my_headers = auth_headers(self.owner_id, self.tenant_id)
@@ -157,8 +155,6 @@ class TestLessonCRUD(unittest.TestCase):
             "student_id": self.student_id,
             "scheduled_at": past.isoformat(),
             "duration_minutes": 60,
-            "modality": "jiu_jitsu",
-            "belt": "azul",
         }
         return self.client.post("/api/v1/schedule/lessons/", json=payload, headers=headers)
 
@@ -167,7 +163,7 @@ class TestLessonCRUD(unittest.TestCase):
         teacher_headers = auth_headers(self.teacher_id, self.tenant_id, role="teacher")
         create_resp = self._create_past_lesson(owner_headers)
         self.assertEqual(create_resp.status_code, 201)
-        lesson_id = create_resp.json()["id"]
+        lesson_id = create_resp.json()["lessons"][0]["id"]
         resp = self.client.post(
             f"/api/v1/schedule/lessons/{lesson_id}/complete",
             json={},
@@ -183,7 +179,7 @@ class TestLessonCRUD(unittest.TestCase):
             json=_lesson_payload(self.teacher_id, self.student_id),
             headers=auth_headers(self.owner_id, self.tenant_id),
         )
-        lesson_id = create_resp.json()["id"]
+        lesson_id = create_resp.json()["lessons"][0]["id"]
         resp = self.client.post(
             f"/api/v1/schedule/lessons/{lesson_id}/cancel",
             json={},
@@ -199,7 +195,7 @@ class TestLessonCRUD(unittest.TestCase):
             json=_lesson_payload(self.teacher_id, self.student_id),
             headers=headers,
         )
-        lesson_id = create_resp.json()["id"]
+        lesson_id = create_resp.json()["lessons"][0]["id"]
         new_time = (datetime.utcnow() + timedelta(hours=5)).isoformat()
         resp = self.client.patch(
             f"/api/v1/schedule/lessons/{lesson_id}",
@@ -212,7 +208,7 @@ class TestLessonCRUD(unittest.TestCase):
         owner_headers = auth_headers(self.owner_id, self.tenant_id)
         teacher_headers = auth_headers(self.teacher_id, self.tenant_id, role="teacher")
         create_resp = self._create_past_lesson(owner_headers)
-        lesson_id = create_resp.json()["id"]
+        lesson_id = create_resp.json()["lessons"][0]["id"]
         self.client.post(f"/api/v1/schedule/lessons/{lesson_id}/complete", json={}, headers=teacher_headers)
         new_time = (datetime.utcnow() + timedelta(hours=5)).isoformat()
         resp = self.client.patch(

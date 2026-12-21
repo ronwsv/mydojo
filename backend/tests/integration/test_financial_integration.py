@@ -100,24 +100,26 @@ class TestInvoiceList(unittest.TestCase):
         headers = auth_headers(self.user_id, self.tenant_id)
         resp = self.client.get("/api/v1/financial/invoices/", headers=headers)
         self.assertEqual(resp.status_code, 200)
-        self.assertGreaterEqual(len(resp.json()), 2)
+        self.assertEqual(resp.json()["total"], 2)
+        self.assertEqual(len(resp.json()["items"]), 2)
 
     def test_list_does_not_return_other_tenant_invoices(self):
         with Session(self.engine) as s:
             other = seed_tenant(s, subdomain="outro")
             other_student = seed_student(s, other.id, email="outro@outro.com")
-            _seed_invoice(s, other.id, other_student.id)
+            other_invoice_id = _seed_invoice(s, other.id, other_student.id).id
         headers = auth_headers(self.user_id, self.tenant_id)
         resp = self.client.get("/api/v1/financial/invoices/", headers=headers)
         self.assertEqual(resp.status_code, 200)
-        tenant_ids = {i.get("tenant_id") for i in resp.json() if "tenant_id" in i}
-        self.assertNotIn(self.tenant_id + 1, tenant_ids)
+        ids = [i["id"] for i in resp.json()["items"]]
+        self.assertEqual(len(ids), 2)
+        self.assertNotIn(other_invoice_id, ids)
 
     def test_list_status_filter(self):
         headers = auth_headers(self.user_id, self.tenant_id)
         resp = self.client.get("/api/v1/financial/invoices/?status=paid", headers=headers)
         self.assertEqual(resp.status_code, 200)
-        statuses = [i["status"] for i in resp.json()]
+        statuses = [i["status"] for i in resp.json()["items"]]
         self.assertTrue(all(s == "paid" for s in statuses))
 
     def test_list_student_filter(self):
@@ -127,7 +129,7 @@ class TestInvoiceList(unittest.TestCase):
             headers=headers,
         )
         self.assertEqual(resp.status_code, 200)
-        student_ids = [i["student_id"] for i in resp.json()]
+        student_ids = [i["student_id"] for i in resp.json()["items"]]
         self.assertTrue(all(sid == self.student_id for sid in student_ids))
 
 
@@ -272,7 +274,15 @@ class TestAsaasWebhook(unittest.TestCase):
     def setUp(self):
         self.engine = _make_engine()
         self.client = make_client(self.engine)
-        from app.core.crypto import encrypt
+        from cryptography.fernet import Fernet
+        from unittest.mock import patch
+        from app.core.crypto import _crypto, encrypt
+        # Chave própria do teste: o ambiente (CI/local) não precisa ter ASAAS_ENCRYPTION_KEY.
+        p = patch.multiple(settings, ASAAS_ENCRYPTION_KEY=Fernet.generate_key().decode(), ASAAS_ENCRYPTION_KEYS="")
+        p.start()
+        self.addCleanup(p.stop)
+        _crypto.cache_clear()
+        self.addCleanup(_crypto.cache_clear)
         with Session(self.engine) as s:
             tenant = seed_tenant(s)
             user = seed_user(s, tenant.id)

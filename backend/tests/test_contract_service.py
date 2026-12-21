@@ -218,15 +218,16 @@ class TestListContracts(unittest.TestCase):
             tenant, user, student = _seed(s)
             _contract(s, tenant.id, student.id, user.id, status=ContractStatus.DRAFT)
             _contract(s, tenant.id, student.id, user.id, status=ContractStatus.SIGNED)
-            result = list_contracts(tenant.id, None, None, None, s)
+            result, total = list_contracts(tenant.id, None, None, None, s)
             self.assertEqual(len(result), 2)
+            self.assertEqual(total, 2)
 
     def test_filter_by_status(self):
         with Session(self.engine) as s:
             tenant, user, student = _seed(s)
             _contract(s, tenant.id, student.id, user.id, status=ContractStatus.DRAFT)
             _contract(s, tenant.id, student.id, user.id, status=ContractStatus.SIGNED)
-            result = list_contracts(tenant.id, ContractStatus.SIGNED, None, None, s)
+            result, total = list_contracts(tenant.id, ContractStatus.SIGNED, None, None, s)
             self.assertEqual(len(result), 1)
             self.assertEqual(result[0].status, ContractStatus.SIGNED)
 
@@ -234,7 +235,7 @@ class TestListContracts(unittest.TestCase):
         with Session(self.engine) as s:
             tenant, user, student = _seed(s)
             _contract(s, tenant.id, student.id, user.id)
-            result = list_contracts(tenant.id, None, student.id, None, s)
+            result, total = list_contracts(tenant.id, None, student.id, None, s)
             self.assertEqual(len(result), 1)
 
     def test_filter_expiring_in_days(self):
@@ -244,7 +245,7 @@ class TestListContracts(unittest.TestCase):
             far = date.today() + timedelta(days=60)
             _contract(s, tenant.id, student.id, user.id, valid_until=soon)
             _contract(s, tenant.id, student.id, user.id, valid_until=far)
-            result = list_contracts(tenant.id, None, None, 30, s)
+            result, total = list_contracts(tenant.id, None, None, 30, s)
             self.assertEqual(len(result), 1)
             self.assertEqual(result[0].days_until_expiry, 15)
 
@@ -252,7 +253,7 @@ class TestListContracts(unittest.TestCase):
         with Session(self.engine) as s:
             tenant, user, student = _seed(s)
             _contract(s, tenant.id, student.id, user.id)
-            result = list_contracts(tenant.id, None, None, None, s)
+            result, total = list_contracts(tenant.id, None, None, None, s)
             self.assertEqual(result[0].student_name, student.full_name)
 
 

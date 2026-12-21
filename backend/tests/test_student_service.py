@@ -15,6 +15,7 @@ from app.models.financial import BillingType, Invoice, InvoiceStatus, InvoiceTyp
 from app.models.student import ContractType, Student, StudentStatus
 from app.models.tenant import Tenant
 from app.schemas.students import EnrollRequest, StudentCreate
+from tests.payloads import STUDENT_REQUIRED
 from app.services.student_service import (
     StudentError,
     check_email_unique,
@@ -217,6 +218,7 @@ class TestCreateStudent(unittest.TestCase):
 
     def _body(self, **kwargs):
         defaults = dict(
+            **STUDENT_REQUIRED,
             full_name="Novo Aluno",
             email="novo@aluno.com",
             contract_type=ContractType.MONTHLY,
@@ -270,6 +272,8 @@ class TestEnrollStudent(unittest.TestCase):
             num_invoices=3,
             start_date=date(2025, 2, 1),
         )
+        if student_id is None:
+            defaults.update(STUDENT_REQUIRED)
         if student_id is None and "full_name" not in kwargs:
             defaults["full_name"] = "Matrícula Aluno"
         if student_id is None and "email" not in kwargs:
