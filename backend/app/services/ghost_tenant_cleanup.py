@@ -23,7 +23,7 @@ escola, a FK do Postgres aborta a transação e a escola é PULADA (log de
 warning) — nunca apagamos em cascata algo que não previmos.
 
 Uso manual (inspeção sem apagar):
-  docker exec bizcore_worker python scripts/cleanup_ghost_tenants.py --dry-run
+  docker exec mydojo_worker python scripts/cleanup_ghost_tenants.py --dry-run
 """
 
 from __future__ import annotations

@@ -2,7 +2,7 @@
 Testes do contract_service — helpers, listagem, transição de status e soft delete.
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.test_contract_service -v
+  docker exec mydojo_backend python -m unittest tests.test_contract_service -v
 """
 
 import shutil
@@ -346,7 +346,7 @@ class TestDeleteContract(unittest.TestCase):
 # Recuperação da via assinada (DocuSeal)
 #
 # Contexto: a URL de webhook configurada dentro do DocuSeal ficou apontando
-# pro domínio morto bizcore.com.br depois do rebrand, e TODAS as entregas
+# pro domínio morto mydojo.com.br depois do rebrand, e TODAS as entregas
 # falharam com SSLError entre 19/05 e 27/08/2026. Dez contratos foram
 # assinados de verdade sem que o sistema soubesse. Estes testes cobrem as
 # regras usadas pra reconciliar aquele passado e pra não repetir o problema.

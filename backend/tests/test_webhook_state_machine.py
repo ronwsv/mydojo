@@ -6,7 +6,7 @@ vetor de ataque mais perigoso é alguém com o webhook_token mandando
 PAYMENT_OVERDUE numa invoice PAID, "desfazendo" o pagamento.
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.test_webhook_state_machine -v
+  docker exec mydojo_backend python -m unittest tests.test_webhook_state_machine -v
 """
 
 import unittest

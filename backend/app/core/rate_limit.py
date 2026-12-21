@@ -12,7 +12,7 @@ contariam separadamente e o limite efetivo dobrava.
 (Caddy), Uvicorn precisa ser iniciado com `--proxy-headers
 --forwarded-allow-ips='*'` para que o IP real venha de X-Forwarded-For. Sem
 isso, todos os requests aparecem como vindos do IP do Caddy — limite global,
-não por cliente. Documentado em PRODUCTION_CUTOVER.md.
+não por cliente. Ver infra/README.md (Caddy).
 """
 from slowapi import Limiter
 from slowapi.util import get_remote_address

@@ -74,7 +74,7 @@ class NotificationError(Exception):
 
 def _get_tenant_name(tenant_id: int, session: Session) -> str:
     tenant = session.get(Tenant, tenant_id)
-    return tenant.name if tenant and hasattr(tenant, "name") else "Bazarof"
+    return tenant.name if tenant and hasattr(tenant, "name") else "MyDojo"
 
 
 def _log(

@@ -29,20 +29,20 @@ logger = logging.getLogger(__name__)
 
 def _prompt_lesson_feedback(
     student_name: str,
-    language: str,
-    level: str,
+    modality: str,
+    belt: str,
     lesson_date: str,
     lesson_type: str,
     teacher_notes: str,
 ) -> str:
-    return f"""Você é um assistente pedagógico especializado em ensino de idiomas.
+    return f"""Você é um assistente pedagógico especializado em ensino de artes marciais.
 
 Com base nas anotações do professor sobre a aula, gere um **feedback estruturado e personalizado** para o aluno. O tom deve ser encorajador, específico e motivador.
 
 **Perfil do aluno:**
 - Nome: {student_name}
-- Idioma: {language}
-- Nível atual: {level}
+- Modalidade: {modality}
+- Faixa atual: {belt}
 
 **Dados da aula ({lesson_date} — {lesson_type}):**
 {teacher_notes}
@@ -66,21 +66,21 @@ Escreva em português do Brasil. Seja objetivo e evite textos muito longos."""
 
 def _prompt_progress_summary(
     student_name: str,
-    language: str,
+    modality: str,
     level_start: str,
     level_current: str,
     notes_text: str,
     period_label: str,
 ) -> str:
-    return f"""Você é um assistente pedagógico especializado em ensino de idiomas.
+    return f"""Você é um assistente pedagógico especializado em ensino de artes marciais.
 
 Com base no histórico de anotações das aulas, gere um **resumo narrativo do progresso do aluno** que possa ser compartilhado com o próprio aluno ou usado pelo professor para referência.
 
 **Perfil do aluno:**
 - Nome: {student_name}
-- Idioma: {language}
-- Nível inicial (no período): {level_start}
-- Nível atual: {level_current}
+- Modalidade: {modality}
+- Faixa inicial (no período): {level_start}
+- Faixa atual: {level_current}
 - Período analisado: {period_label}
 
 **Anotações das aulas (mais recentes primeiro):**
@@ -89,35 +89,35 @@ Com base no histórico de anotações das aulas, gere um **resumo narrativo do p
 **Gere o resumo com exatamente estas 3 seções:**
 
 ### 📊 Visão geral do período
-(Síntese do progresso geral, padrões observados, evolução de nível se houver)
+(Síntese do progresso geral, padrões observados, evolução de faixa se houver)
 
 ### ✅ Competências desenvolvidas
 (Liste as habilidades e tópicos que o aluno demonstrou progresso — gramática, vocabulário, pronúncia, fluência, etc.)
 
 ### 🎯 Próximos objetivos recomendados
-(2 a 3 objetivos específicos para as próximas semanas, alinhados com o nível atual)
+(2 a 3 objetivos específicos para as próximas semanas, alinhados com a faixa atual)
 
 Escreva em português do Brasil. Seja analítico mas acessível."""
 
 
 def _prompt_next_lesson(
     student_name: str,
-    language: str,
-    level: str,
+    modality: str,
+    belt: str,
     interests: Optional[str],
     recent_notes: str,
     preferred_schedule: Optional[str],
 ) -> str:
     interests_line = f"\n- Interesses: {interests}" if interests else ""
     schedule_line = f"\n- Preferência de horário/formato: {preferred_schedule}" if preferred_schedule else ""
-    return f"""Você é um assistente pedagógico especializado em ensino de idiomas.
+    return f"""Você é um assistente pedagógico especializado em ensino de artes marciais.
 
 Sugira um **plano para a próxima aula** com base no perfil do aluno e nas aulas recentes.
 
 **Perfil do aluno:**
 - Nome: {student_name}
-- Idioma: {language}
-- Nível atual: {level}{interests_line}{schedule_line}
+- Modalidade: {modality}
+- Faixa atual: {belt}{interests_line}{schedule_line}
 
 **Anotações das últimas aulas:**
 {recent_notes}
@@ -190,15 +190,15 @@ class AIFeedbackService:
             return (
                 "### 🌟 Pontos positivos\n"
                 "Ótima participação e engajamento durante a aula. "
-                "Demonstrou evolução na pronúncia e no uso do vocabulário trabalhado.\n\n"
+                "Demonstrou evolução na base e na execução das técnicas trabalhadas.\n\n"
                 "### 📈 Áreas de desenvolvimento\n"
-                "Continuar praticando a conjugação de verbos no passado. "
-                "Sugestão: dedicar 10 minutos diários a exercícios de conjugação.\n\n"
+                "Continuar trabalhando a defesa de quedas. "
+                "Sugestão: repetir os drills de sprawl no aquecimento.\n\n"
                 "### 📚 Tarefa para casa\n"
-                "1. Assistir a um episódio de série no idioma estudado com legendas.\n"
-                "2. Escrever um parágrafo sobre o seu dia usando o vocabulário da aula.\n\n"
+                "1. Revisar em vídeo as técnicas da aula.\n"
+                "2. Fazer 10 minutos de mobilidade e alongamento por dia.\n\n"
                 "### 💪 Mensagem de encorajamento\n"
-                "Você está evoluindo muito! Continue assim e logo estará conversando com total confiança. 🚀\n\n"
+                "Você está evoluindo muito! Continue assim e logo estará pronto para a próxima graduação. 🚀\n\n"
                 "*(Conteúdo simulado — configure ANTHROPIC_API_KEY para IA real)*"
             )
         if "progresso" in prompt.lower() or "visão geral" in prompt.lower():
@@ -210,7 +210,7 @@ class AIFeedbackService:
                 "- Compreensão auditiva em conversas no ritmo natural\n"
                 "- Produção oral em situações práticas\n\n"
                 "### 🎯 Próximos objetivos recomendados\n"
-                "1. Trabalhar estruturas gramaticais de nível intermediário\n"
+                "1. Consolidar as técnicas exigidas para a próxima faixa\n"
                 "2. Expandir vocabulário temático (negócios/viagens)\n"
                 "3. Praticar escrita formal\n\n"
                 "*(Conteúdo simulado — configure ANTHROPIC_API_KEY para IA real)*"
@@ -225,7 +225,7 @@ class AIFeedbackService:
             "- 10 min: introdução do novo tópico\n\n"
             "### 🔧 Materiais e recursos\n"
             "- Exercícios de vocabulário temático\n"
-            "- Texto de leitura no nível do aluno\n\n"
+            "- Sequência de drills adequada à faixa do aluno\n\n"
             "*(Conteúdo simulado — configure ANTHROPIC_API_KEY para IA real)*"
         )
 
@@ -236,8 +236,8 @@ class AIFeedbackService:
     def generate_lesson_feedback(
         self,
         student_name: str,
-        language: str,
-        level: str,
+        modality: str,
+        belt: str,
         lesson_date: date,
         lesson_type: str,
         teacher_notes: str,
@@ -248,8 +248,8 @@ class AIFeedbackService:
         """
         prompt = _prompt_lesson_feedback(
             student_name=student_name,
-            language=language,
-            level=level,
+            modality=modality,
+            belt=belt,
             lesson_date=lesson_date.strftime("%d/%m/%Y"),
             lesson_type=lesson_type,
             teacher_notes=teacher_notes,
@@ -259,7 +259,7 @@ class AIFeedbackService:
     def generate_progress_summary(
         self,
         student_name: str,
-        language: str,
+        modality: str,
         level_start: str,
         level_current: str,
         notes: list[dict],   # [{"date": date, "content": str, "tags": str | None}]
@@ -275,7 +275,7 @@ class AIFeedbackService:
 
         prompt = _prompt_progress_summary(
             student_name=student_name,
-            language=language,
+            modality=modality,
             level_start=level_start,
             level_current=level_current,
             notes_text=notes_text,
@@ -286,8 +286,8 @@ class AIFeedbackService:
     def suggest_next_lesson(
         self,
         student_name: str,
-        language: str,
-        level: str,
+        modality: str,
+        belt: str,
         interests: Optional[str],
         preferred_schedule: Optional[str],
         recent_notes: list[dict],
@@ -302,8 +302,8 @@ class AIFeedbackService:
 
         prompt = _prompt_next_lesson(
             student_name=student_name,
-            language=language,
-            level=level,
+            modality=modality,
+            belt=belt,
             interests=interests,
             preferred_schedule=preferred_schedule,
             recent_notes=notes_text,

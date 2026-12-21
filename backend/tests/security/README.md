@@ -8,15 +8,15 @@ acidentalmente em refatoração futura, esses testes quebram primeiro.
 
 Todos:
 ```bash
-docker exec bizcore_backend python -m unittest discover tests.security -v
+docker exec mydojo_backend python -m unittest discover tests.security -v
 ```
 
 Por categoria:
 ```bash
-docker exec bizcore_backend python -m unittest tests.security.test_input_validation -v
-docker exec bizcore_backend python -m unittest tests.security.test_access_control -v
-docker exec bizcore_backend python -m unittest tests.security.test_authentication -v
-docker exec bizcore_backend python -m unittest tests.security.test_business_rules -v
+docker exec mydojo_backend python -m unittest tests.security.test_input_validation -v
+docker exec mydojo_backend python -m unittest tests.security.test_access_control -v
+docker exec mydojo_backend python -m unittest tests.security.test_authentication -v
+docker exec mydojo_backend python -m unittest tests.security.test_business_rules -v
 ```
 
 ## Cobertura

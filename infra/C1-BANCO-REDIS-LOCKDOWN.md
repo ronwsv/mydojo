@@ -1,6 +1,6 @@
 # C1 — Fechar Postgres/Redis pra internet e trocar as senhas
 
-> Achado C1 do [checklist-maturidade-bazarof.md](../checklist-maturidade-bazarof.md):
+> Achado C1 do [checklist-maturidade-mydojo.md](../checklist-maturidade-mydojo.md):
 > Docker publica as portas 5435 (Postgres) e 6382 (Redis) por DNAT/forward e
 > **ignora o ufw** — `DOCKER-USER` vazia. Redis sem senha; Postgres com a senha
 > que estava no `docker-compose.yml` versionado no GitHub.
@@ -15,7 +15,7 @@
 ## Antes de começar
 
 - [ ] Janela fora de horário de aula (o banco reinicia — segundos de indisponibilidade).
-- [ ] Acesso SSH ao servidor e ao Postgres como `bizcore` (o compose tem tudo).
+- [ ] Acesso SSH ao servidor e ao Postgres como `mydojo` (o compose tem tudo).
 - [ ] Saber qual é o IP público do servidor (pra testar de fora no passo 6).
 
 ## 1. Pull do compose corrigido
@@ -58,7 +58,7 @@ chmod 600 backups/*.sql.gz 2>/dev/null; chmod 600 backups/*.sql 2>/dev/null
 criado a troca é com ALTER USER:
 
 ```bash
-docker compose exec db psql -U bizcore -d bizcore_db -c "ALTER USER bizcore WITH PASSWORD '<primeira-senha>';"
+docker compose exec db psql -U mydojo -d mydojo_db -c "ALTER USER mydojo WITH PASSWORD '<primeira-senha>';"
 ```
 
 ⚠️ A partir daqui o backend/worker/beat que estão rodando (senha velha no env)
@@ -104,7 +104,7 @@ autentica no Postgres e no Redis com as senhas novas).
 
 ```bash
 crontab -l
-grep -rn "bizcore_password\|bizcore:<senha-velha>" /root /opt 2>/dev/null
+grep -rn "mydojo_password\|mydojo:<senha-velha>" /root /opt 2>/dev/null
 ```
 
 Se algum script de backup/cron usa a senha antiga ou fala com `127.0.0.1:5435`,
@@ -112,7 +112,7 @@ atualizar pra senha nova. (No repo não há referência — confirmado em 26/10.
 
 ## 8. Fechar o chamado
 
-- [ ] Marcar C1 como ✅ no checklist-maturidade-bazarof.md com a data.
+- [ ] Marcar C1 como ✅ no checklist-maturidade-mydojo.md com a data.
 - [ ] Reavaliar os pilares 5, 6 e 11 do placar (evidências mudaram).
 
 ## Rollback
@@ -123,7 +123,7 @@ Se o backend não subir com a senha nova (`.env` errado):
 # Corrigir o .env e recriar:
 docker compose up -d
 # Ou, se precisar voltar a senha do banco:
-docker compose exec db psql -U bizcore -d bizcore_db -c "ALTER USER bizcore WITH PASSWORD '<senha-antiga>';"
+docker compose exec db psql -U mydojo -d mydojo_db -c "ALTER USER mydojo WITH PASSWORD '<senha-antiga>';"
 ```
 
 A senha antiga está no histórico do git (compose versionado) — o rollback é

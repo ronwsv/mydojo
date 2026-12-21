@@ -4,7 +4,7 @@ Módulo 6 — Relatórios e Dashboard
 Endpoints:
   GET /dashboard/overview   — métricas chave do mês corrente
   GET /dashboard/financial  — tendência de receita (últimos N meses)
-  GET /dashboard/students   — distribuição por nível, idioma, contrato
+  GET /dashboard/students   — distribuição por faixa, modalidade, contrato
   GET /dashboard/schedule   — tendência semanal, taxa de presença, top alunos
   GET /dashboard/alerts     — alertas operacionais priorizados (OWNER/ADMIN)
   GET /dashboard/kpis       — KPIs financeiros chave (OWNER/ADMIN)
@@ -47,8 +47,8 @@ from app.schemas.dashboard import (
     DashboardOverview,
     FinancialStats,
     FinancialTrend,
-    LevelDistribution,
-    LanguageDistribution,
+    BeltDistribution,
+    ModalityDistribution,
     MonthlyRevenue,
     OperationalAlerts,
     ScheduleBreakdown,
@@ -398,13 +398,13 @@ def get_financial_trend(
 
 
 # ---------------------------------------------------------------------------
-# GET /students — distribuição por nível, idioma, contrato
+# GET /students — distribuição por faixa, modalidade, contrato
 # ---------------------------------------------------------------------------
 
 @router.get("/students", response_model=StudentBreakdown)
 def get_student_breakdown(current_user: CurrentUser, session: SessionDep):
     """
-    Distribuição de alunos ativos por nível, idioma e tipo de contrato.
+    Distribuição de alunos ativos por faixa, modalidade e tipo de contrato.
     Apenas OWNER/ADMIN.
     """
     if current_user.role not in (UserRole.OWNER, UserRole.ADMIN):
@@ -421,17 +421,17 @@ def get_student_breakdown(current_user: CurrentUser, session: SessionDep):
     ]
 
     level_rows = session.exec(
-        select(Student.level, func.count(Student.id))
+        select(Student.belt, func.count(Student.id))
         .where(*active_filter)
-        .group_by(Student.level)
-        .order_by(Student.level)
+        .group_by(Student.belt)
+        .order_by(Student.belt)
     ).all()
 
-    language_rows = session.exec(
-        select(Student.language, func.count(Student.id))
+    modality_rows = session.exec(
+        select(Student.modality, func.count(Student.id))
         .where(*active_filter)
-        .group_by(Student.language)
-        .order_by(Student.language)
+        .group_by(Student.modality)
+        .order_by(Student.modality)
     ).all()
 
     contract_rows = session.exec(
@@ -442,14 +442,14 @@ def get_student_breakdown(current_user: CurrentUser, session: SessionDep):
     ).all()
 
     return StudentBreakdown(
-        by_level=[
-            LevelDistribution(level=lvl.value, count=cnt)
+        by_belt=[
+            BeltDistribution(belt=lvl.value, count=cnt)
             for lvl, cnt in level_rows
             if lvl is not None
         ],
-        by_language=[
-            LanguageDistribution(language=lang.value, count=cnt)
-            for lang, cnt in language_rows
+        by_modality=[
+            ModalityDistribution(modality=lang.value, count=cnt)
+            for lang, cnt in modality_rows
             if lang is not None
         ],
         by_contract_type=[

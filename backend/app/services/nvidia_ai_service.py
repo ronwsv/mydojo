@@ -97,10 +97,10 @@ def get_evasion_risk(student, lessons: list, contracts: list) -> dict:
     valor = student.monthly_value
     valor_str = f"R$ {valor:.2f}" if valor else "não informado"
 
-    prompt = f"""Você é especialista em retenção de alunos de idiomas. Analise os dados e retorne APENAS JSON válido.
+    prompt = f"""Você é especialista em retenção de alunos de artes marciais. Analise os dados e retorne APENAS JSON válido.
 
 Aluno: {student.full_name}
-Idioma: {student.language.value} | Nível: {student.level.value} | Início: {start_str}
+Modalidade: {student.modality.value} | Faixa: {student.belt.value} | Início: {start_str}
 Status: {student.status.value} | Mensalidade: {valor_str}
 Frequência semanal esperada: {freq}x/semana
 
@@ -153,10 +153,10 @@ def get_health_score(student, lessons: list, notes: list, contracts: list) -> di
     freq = student.weekly_frequency or "não informado"
     start_str = student.start_date.strftime("%d/%m/%Y") if student.start_date else "não informado"
 
-    prompt = f"""Você é especialista em retenção de alunos de idiomas. Calcule o health score de engajamento e retorne APENAS JSON válido.
+    prompt = f"""Você é especialista em retenção de alunos de artes marciais. Calcule o health score de engajamento e retorne APENAS JSON válido.
 
 Aluno: {student.full_name}
-Idioma: {student.language.value} | Nível: {student.level.value} | Início: {start_str}
+Modalidade: {student.modality.value} | Faixa: {student.belt.value} | Início: {start_str}
 Status: {student.status.value} | Frequência esperada: {freq}x/semana
 
 Últimas 8 semanas:

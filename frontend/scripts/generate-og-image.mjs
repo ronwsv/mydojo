@@ -1,7 +1,7 @@
 /**
  * Gera `static/og-image.png` (1200×630) a partir de um template SVG.
  *
- * Mensagem: transformação — "Você ensina. O Bazarof organiza." com headline
+ * Mensagem: transformação — "Você ensina. O MyDojo organiza." com headline
  * forte à esquerda e badges dos módulos/portais à direita.
  *
  * IMPORTANTE: as fontes são EMBARCADAS via @font-face base64 (DejaVu Sans,
@@ -43,7 +43,7 @@ const MUTED = 'rgba(255,255,255,0.55)';
 const CARD = 'rgba(255,255,255,0.05)';
 const CARD_BORDER = 'rgba(255,255,255,0.10)';
 
-// Badges dos módulos/portais — o que o Bazarof entrega.
+// Badges dos módulos/portais — o que o MyDojo entrega.
 const badges = [
   'Captação',
   'CRM',
@@ -100,7 +100,7 @@ const ogSvg = `
 
   <!-- Headline de transformação -->
   <text x="80" y="280" font-family="Brand" font-size="58" font-weight="800" fill="${TEXT}">Você ensina.</text>
-  <text x="80" y="350" font-family="Brand" font-size="58" font-weight="800" fill="${ACCENT}">O Bazarof organiza.</text>
+  <text x="80" y="350" font-family="Brand" font-size="58" font-weight="800" fill="${ACCENT}">O MyDojo organiza.</text>
 
   <!-- Subheadline -->
   <text x="80" y="418" font-family="Brand" font-size="26" font-weight="400" fill="${MUTED}">Da captação ao DRE — tudo que acontece</text>
@@ -116,7 +116,7 @@ const ogSvg = `
   ${badgesSvg}
 
   <!-- URL no rodapé -->
-  <text x="80" y="595" font-family="Brand" font-size="22" font-weight="800" fill="${ACCENT}" letter-spacing="2">bazarof.com.br</text>
+  <text x="80" y="595" font-family="Brand" font-size="22" font-weight="800" fill="${ACCENT}" letter-spacing="2">mydojo.com.br</text>
 </svg>
 `;
 

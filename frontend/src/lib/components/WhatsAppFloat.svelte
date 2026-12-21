@@ -3,10 +3,10 @@
   // Abre em nova aba com mensagem pré-preenchida via wa.me/.
   //
   // O número e a mensagem são parametrizáveis pra reuso futuro (ex: vitrine
-  // por escola), mas por padrão apontam pro contato comercial do Bazarof.
+  // por escola), mas por padrão apontam pro contato comercial do MyDojo.
 
   export let phone = '5511957898152';  // só dígitos com DDI 55, sem espaços/símbolos
-  export let message = 'Olá! Quero saber mais sobre o Bazarof.';
+  export let message = 'Olá! Quero saber mais sobre o MyDojo.';
   export let label = 'Falar no WhatsApp';
 
   $: href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;

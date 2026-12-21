@@ -3,11 +3,11 @@
  * Qualquer mudança de marca/dados de contato acontece aqui — um lugar só.
  */
 
-export const SITE_URL = 'https://bazarof.com.br';
-export const SITE_NAME = 'Bazarof';
-export const SITE_TAGLINE = 'O sistema operacional para professores de idiomas';
+export const SITE_URL = 'https://mydojo.com.br';
+export const SITE_NAME = 'MyDojo';
+export const SITE_TAGLINE = 'Gestão completa para academias de artes marciais';
 export const SITE_DESCRIPTION =
-  'Bazarof: sistema operacional para professores de idiomas. Site de captação, CRM, contratos digitais com assinatura, cobrança automática (PIX, boleto, cartão), agenda e portal do aluno. R$ 97/mês com alunos ilimitados. 7 dias grátis, sem cartão.';
+  'MyDojo: gestão para academias e dojôs de artes marciais. Alunos, turmas, graduações, contratos digitais com assinatura, cobrança automática (PIX, boleto, cartão) e portal do aluno.';
 
 export const DEFAULT_OG_IMAGE = '/og-image.png';
 export const BRAND_COLOR = '#0b1829';
@@ -25,7 +25,7 @@ export const LOCALE_HREFLANG = 'pt-BR';
 // que o dado estruturado bata com o conteúdo visível, então mexer aqui sem
 // mexer na página — ou o contrário — vira penalidade no rich result.
 export const PRIMARY_PLAN = {
-  name: 'Bazarof Professor',
+  name: 'MyDojo Professor',
   price: '97.00',
   priceCurrency: 'BRL',
   description: 'Para professores e profissionais que administram sua própria operação. Alunos ilimitados, sem cobrança por aluno.',
@@ -33,9 +33,9 @@ export const PRIMARY_PLAN = {
 
 // Contato (espelha src/routes/+page.svelte — WHATSAPP_NUMBER e email do footer).
 export const CONTACT = {
-  email: 'contato@bazarof.com.br',
+  email: 'contato@mydojo.com.br',
   whatsapp: '+5511957898152',
-  // Empresa dona da marca Bazarof (aparece em termos, privacidade e no schema Organization).
+  // Empresa dona da marca MyDojo (aparece em termos, privacidade e no schema Organization).
   legalName: 'V2B TECH',
   cnpj: '68.890.365/0001-72',
   addressLocality: 'São Carlos',
@@ -62,26 +62,12 @@ export interface Founder {
 
 export const FOUNDERS: readonly Founder[] = [
   {
-    name: 'Dennis George Viera',
-    slug: 'dennis-george-viera',
-    jobTitle: 'Language Coach',
-    role: 'Language coach e cofundador do Bazarof',
-    bio: [
-      'Dennis George Viera é language coach, empreendedor e cofundador do Bazarof. Dá aulas de inglês e comanda a Enjoy2learn Idiomas, onde atende executivos, C-levels e empresários.',
-      'Foi da rotina da própria escola, com cadastro de alunos, agenda, contratos, mensalidades e cobrança, que saiu a ideia do Bazarof. No blog, escreve sobre o lado do trabalho de professor que ninguém ensina: preço, contrato, cobrança e organização da operação.',
-    ],
-    image: '/dennis.png',
-    sameAs: ['https://www.linkedin.com/in/enjoy2learn-idiomas/'],
-  },
-  {
     name: 'Ron Williams Viera',
     slug: 'ron-williams-viera',
     jobTitle: 'Software Engineer',
-    role: 'Software engineer e cofundador do Bazarof',
-    bio: [
-      'Ron Williams Viera é software engineer e cofundador do Bazarof. Transformou a operação real de uma escola de idiomas em produto: código, design e a infraestrutura que sustenta a plataforma.',
-      'No blog, é coautor dos artigos e cuida de que cada orientação corresponda ao que o professor consegue fazer na prática, com as ferramentas que tem.',
-    ],
+    role: 'Software engineer e fundador do MyDojo',
+    // TODO(conteúdo): bio definitiva do fundador
+    bio: ['Ron Williams Viera é software engineer e fundador do MyDojo.'],
     image: '/ron.jpg',
     sameAs: ['https://www.linkedin.com/in/ron-williams-viera/'],
   },
@@ -104,18 +90,18 @@ export function postAuthors(authorName: string): string[] {
   return [authorName, ...BLOG_COAUTHORS.filter((n) => n !== authorName)];
 }
 
-// Perfis oficiais do Bazarof fora do site (redes e diretórios). Viram `sameAs`
-// no schema Organization e a linha "Encontre o Bazarof no…" dos rodapés: o
+// Perfis oficiais do MyDojo fora do site (redes e diretórios). Viram `sameAs`
+// no schema Organization e a linha "Encontre o MyDojo no…" dos rodapés: o
 // buscador (e o LLM) amarra site e perfis como a MESMA entidade, e o crawler
 // que lê o site chega aos perfis seguindo os links. Adicionar novos aqui basta.
 // Só entra perfil PUBLICADO (link quebrado no rodapé/schema atrapalha).
 export const BRAND_PROFILES: { name: string; url: string }[] = [
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/company/bazarof/' },
-  { name: 'YouTube', url: 'https://www.youtube.com/@bazaroftech' },
-  { name: 'Instagram', url: 'https://www.instagram.com/bazarof.tech/' },
-  { name: 'G2', url: 'https://www.g2.com/products/bazarof/reviews' },
-  { name: 'Wellfound', url: 'https://wellfound.com/company/bazarof' },
-  { name: 'StartupBase', url: 'https://startupbase.app/startup/u-bazarof' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/company/mydojo/' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@mydojotech' },
+  { name: 'Instagram', url: 'https://www.instagram.com/mydojo.tech/' },
+  { name: 'G2', url: 'https://www.g2.com/products/mydojo/reviews' },
+  { name: 'Wellfound', url: 'https://wellfound.com/company/mydojo' },
+  { name: 'StartupBase', url: 'https://startupbase.app/startup/u-mydojo' },
 ];
 
 export const SOCIAL_PROFILES: string[] = BRAND_PROFILES.map((p) => p.url);

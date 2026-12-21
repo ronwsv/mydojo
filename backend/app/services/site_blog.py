@@ -451,11 +451,11 @@ def indexnow_key(tenant_id: int) -> str:
 
 
 def platform_indexnow_key() -> str:
-    """Chave do site da plataforma (bazarof.com.br). Escopo distinto das escolas."""
+    """Chave do site da plataforma (mydojo.com.br). Escopo distinto das escolas."""
     return _derive_indexnow_key("platform")
 
 
-# Na raiz do host: cobre qualquer URL de bazarof.com.br (regra do keyLocation).
+# Na raiz do host: cobre qualquer URL de mydojo.com.br (regra do keyLocation).
 PLATFORM_INDEXNOW_KEY_PATH = "/indexnow-key.txt"
 
 

@@ -5,7 +5,7 @@ from sqlmodel import select
 
 from app.api.deps import CurrentUser, SessionDep
 from app.models.lead import Lead, LeadSource, LeadStage
-from app.models.student import Language
+from app.models.student import Modality
 from app.models.user import UserRole
 from app.schemas.crm import (
     LeadConvertRequest,
@@ -59,7 +59,7 @@ def list_leads(
     search: Optional[str] = Query(default=None),
     stage: Optional[LeadStage] = Query(default=None),
     source: Optional[LeadSource] = Query(default=None),
-    language: Optional[Language] = Query(default=None),
+    modality: Optional[Modality] = Query(default=None),
     skip: int = Query(default=0, ge=0, le=100_000),
     limit: int = Query(default=50, ge=1, le=200),
 ):
@@ -84,8 +84,8 @@ def list_leads(
         base_filter.append(Lead.stage == stage)
     if source:
         base_filter.append(Lead.source == source)
-    if language:
-        base_filter.append(Lead.language == language)
+    if modality:
+        base_filter.append(Lead.modality == modality)
 
     total = session.exec(select(func.count(Lead.id)).where(*base_filter)).one()
     items = session.exec(

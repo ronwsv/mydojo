@@ -14,7 +14,7 @@ from sqlmodel import select
 from app.api.deps import OwnerOrAdmin, SessionDep
 from app.core.email_validation import ensure_email_domain_accepts_mail, external_email_field
 from app.core.rate_limit import limiter
-from app.models.student import Language, LanguageLevel, Student, StudentStatus
+from app.models.student import Modality, Belt, Student, StudentStatus
 from app.models.site import SiteContent
 from app.models.tenant import Tenant
 
@@ -29,7 +29,7 @@ class SignupInfoResponse(BaseModel):
     school_name: str
     logo_url: Optional[str] = None
     tagline: Optional[str] = None
-    languages: list[str] = []
+    modalities: list[str] = []
 
 
 class StudentSignupRequest(BaseModel):
@@ -55,8 +55,8 @@ class StudentSignupRequest(BaseModel):
     address_city: str
     address_state: str
 
-    language: Language = Language.ENGLISH
-    level: LanguageLevel = LanguageLevel.A1
+    modality: Modality = Modality.JIU_JITSU
+    belt: Belt = Belt.BRANCA
     message: Optional[str] = None                 # campo livre "Como posso te ajudar?"
 
     @field_validator("full_name")
@@ -161,26 +161,22 @@ def get_signup_info(token: str, session: SessionDep):
 
     school_name = (site and site.display_name) or tenant.name
 
-    # Extrai lista de idiomas a partir do texto livre do site (bio).
-    # SiteContent não tem campo "about_text" nem "tagline" — usa bio + title.
-    languages: list[str] = []
+    # Extrai as modalidades citadas no texto livre do site (bio).
+    modalities: list[str] = []
     if site and site.bio:
         mapping = {
-            "inglês": "Inglês", "ingles": "Inglês",
-            "espanhol": "Espanhol",
-            "francês": "Francês", "frances": "Francês",
-            "alemão": "Alemão", "alemao": "Alemão",
-            "italiano": "Italiano",
-            "português": "Português", "portugues": "Português",
+            "jiu-jitsu": "Jiu-Jitsu", "jiu jitsu": "Jiu-Jitsu", "judô": "Judô", "judo": "Judô",
+            "karatê": "Karatê", "karate": "Karatê", "muay thai": "Muay Thai", "taekwondo": "Taekwondo",
+            "boxe": "Boxe", "mma": "MMA", "kung fu": "Kung Fu", "capoeira": "Capoeira",
         }
         text_lower = site.bio.lower()
-        languages = [v for k, v in mapping.items() if k in text_lower]
+        modalities = list(dict.fromkeys(v for k, v in mapping.items() if k in text_lower))
 
     return SignupInfoResponse(
         school_name=school_name,
         logo_url=site.photo_url if site else tenant.logo_url,
         tagline=site.title if site else None,
-        languages=languages or ["Inglês"],
+        modalities=modalities,
     )
 
 
@@ -252,8 +248,8 @@ def student_signup(request: Request, token: str, payload: StudentSignupRequest, 
         address_complement=payload.address_complement,
         address_city=payload.address_city,
         address_state=payload.address_state,
-        language=payload.language,
-        level=payload.level,
+        modality=payload.modality,
+        belt=payload.belt,
         pedagogical_notes=notes,
         status=StudentStatus.INACTIVE,   # aguarda ativação pelo professor
         is_active=True,
@@ -291,7 +287,7 @@ def get_signup_token(
         session.commit()
         session.refresh(tenant)
 
-    base_url = "https://bazarof.com.br"
+    base_url = "https://mydojo.com.br"
     signup_url = f"{base_url}/auto-cadastro?t={tenant.signup_token}"
 
     return SignupTokenResponse(
@@ -323,7 +319,7 @@ def toggle_signup(
     session.commit()
     session.refresh(tenant)
 
-    base_url = "https://bazarof.com.br"
+    base_url = "https://mydojo.com.br"
     signup_url = f"{base_url}/auto-cadastro?t={tenant.signup_token}"
 
     return SignupTokenResponse(
@@ -352,7 +348,7 @@ def regenerate_signup_token(
     session.commit()
     session.refresh(tenant)
 
-    base_url = "https://bazarof.com.br"
+    base_url = "https://mydojo.com.br"
     signup_url = f"{base_url}/auto-cadastro?t={tenant.signup_token}"
 
     return SignupTokenResponse(

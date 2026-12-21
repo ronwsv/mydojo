@@ -1,14 +1,12 @@
 """
-Script para criar os 2 donos da plataforma como superadmins.
+Cria um superadmin (dono da plataforma). Senha pedida no terminal, nunca no código.
 
 Uso:
-    docker exec -it bizcore_backend python scripts/create_superadmin.py
-
-Ou localmente com PYTHONPATH configurado:
-    cd backend && python scripts/create_superadmin.py
+    docker exec -it mydojo_backend python scripts/create_superadmin.py email@dominio.com "Nome" [split_percent]
 """
-import sys
+import getpass
 import os
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -17,28 +15,22 @@ from app.database import engine, create_db_and_tables
 from app.models.user import User, UserRole
 from app.core.security import get_password_hash
 
-SUPERADMINS = [
-    {
-        "email": "ronwsv@gmail.com",
-        "full_name": "Ron",
-        "password": "MyBiz@2025#Super",
-        "split_percent": 50.0,
-    },
-    {
-        "email": "idiomas.enjoy2learn@gmail.com",
-        "full_name": "Dennis George",
-        "password": "MyBiz@2025#Super",
-        "split_percent": 50.0,
-    },
-]
-# Nota: ron@zangari.com.br foi removido — usar ronwsv@gmail.com e idiomas.enjoy2learn@gmail.com
+
+def _superadmins() -> list[dict]:
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)
+    password = getpass.getpass("Senha: ")
+    if len(password) < 12 or password != getpass.getpass("Repita a senha: "):
+        sys.exit("Senha precisa ter 12+ caracteres e as duas digitações iguais.")
+    split = float(sys.argv[3]) if len(sys.argv) > 3 else 100.0
+    return [{"email": sys.argv[1].strip().lower(), "full_name": sys.argv[2], "password": password, "split_percent": split}]
 
 
 def main():
     create_db_and_tables()
 
     with Session(engine) as session:
-        for data in SUPERADMINS:
+        for data in _superadmins():
             existing = session.exec(
                 select(User).where(User.email == data["email"])
             ).first()

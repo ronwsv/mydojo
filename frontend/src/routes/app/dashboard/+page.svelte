@@ -381,7 +381,7 @@
 </script>
 
 <svelte:head>
-  <title>Dashboard — Bazarof</title>
+  <title>Dashboard — MyDojo</title>
 </svelte:head>
 
 <div class="space-y-6">
@@ -913,17 +913,17 @@
     {#if !loadingCharts && studentBreakdown}
       <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
 
-        <!-- Por nível -->
+        <!-- Por faixa -->
         <div class="rounded-xl bg-white p-5 ring-1 ring-gray-100">
-          <h2 class="text-sm font-semibold text-gray-800">Por nível (CEFR)</h2>
-          {#if studentBreakdown.by_level.length === 0}
+          <h2 class="text-sm font-semibold text-gray-800">Por faixa</h2>
+          {#if studentBreakdown.by_belt.length === 0}
             <p class="mt-4 text-sm text-gray-400">Sem dados.</p>
           {:else}
-            {@const maxCount = Math.max(...studentBreakdown.by_level.map(d => d.count), 1)}
+            {@const maxCount = Math.max(...studentBreakdown.by_belt.map(d => d.count), 1)}
             <ul class="mt-4 space-y-2">
-              {#each studentBreakdown.by_level as item}
+              {#each studentBreakdown.by_belt as item}
                 <li class="flex items-center gap-2">
-                  <span class="w-8 flex-shrink-0 text-xs font-medium text-gray-600">{item.level.toUpperCase()}</span>
+                  <span class="w-20 flex-shrink-0 truncate text-xs font-medium text-gray-600 capitalize">{item.belt}</span>
                   <div class="h-2 flex-1 rounded-full bg-gray-100">
                     <div class="h-2 rounded-full bg-blue-500" style="width: {barPct(item.count, maxCount)}"></div>
                   </div>
@@ -934,17 +934,17 @@
           {/if}
         </div>
 
-        <!-- Por idioma -->
+        <!-- Por modalidade -->
         <div class="rounded-xl bg-white p-5 ring-1 ring-gray-100">
-          <h2 class="text-sm font-semibold text-gray-800">Por idioma</h2>
-          {#if studentBreakdown.by_language.length === 0}
+          <h2 class="text-sm font-semibold text-gray-800">Por modalidade</h2>
+          {#if studentBreakdown.by_modality.length === 0}
             <p class="mt-4 text-sm text-gray-400">Sem dados.</p>
           {:else}
-            {@const maxCount = Math.max(...studentBreakdown.by_language.map(d => d.count), 1)}
+            {@const maxCount = Math.max(...studentBreakdown.by_modality.map(d => d.count), 1)}
             <ul class="mt-4 space-y-2">
-              {#each studentBreakdown.by_language as item}
+              {#each studentBreakdown.by_modality as item}
                 <li class="flex items-center gap-2">
-                  <span class="flex-1 min-w-0 truncate text-xs font-medium text-gray-600 capitalize">{item.language}</span>
+                  <span class="flex-1 min-w-0 truncate text-xs font-medium text-gray-600 capitalize">{item.modality}</span>
                   <div class="h-2 w-24 flex-shrink-0 rounded-full bg-gray-100">
                     <div class="h-2 rounded-full bg-purple-500" style="width: {barPct(item.count, maxCount)}"></div>
                   </div>

@@ -128,7 +128,7 @@
 </script>
 
 <svelte:head>
-  <title>Novo Contrato — Bazarof</title>
+  <title>Novo Contrato — MyDojo</title>
 </svelte:head>
 
 <div class="mx-auto max-w-2xl space-y-6">

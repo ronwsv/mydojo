@@ -79,13 +79,13 @@ class FinancialTrend(BaseModel):
 # Distribuição de alunos
 # ---------------------------------------------------------------------------
 
-class LevelDistribution(BaseModel):
-    level: str
+class BeltDistribution(BaseModel):
+    belt: str
     count: int
 
 
-class LanguageDistribution(BaseModel):
-    language: str
+class ModalityDistribution(BaseModel):
+    modality: str
     count: int
 
 
@@ -95,8 +95,8 @@ class ContractTypeDistribution(BaseModel):
 
 
 class StudentBreakdown(BaseModel):
-    by_level: list[LevelDistribution]
-    by_language: list[LanguageDistribution]
+    by_belt: list[BeltDistribution]
+    by_modality: list[ModalityDistribution]
     by_contract_type: list[ContractTypeDistribution]
 
 

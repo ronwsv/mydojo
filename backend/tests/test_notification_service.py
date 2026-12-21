@@ -3,7 +3,7 @@ Testes do notification_service — toda chamada externa (email_service, waha_ser
 é substituída por unittest.mock.patch, sem depender de SendGrid nem WAHA.
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.test_notification_service -v
+  docker exec mydojo_backend python -m unittest tests.test_notification_service -v
 """
 
 import unittest

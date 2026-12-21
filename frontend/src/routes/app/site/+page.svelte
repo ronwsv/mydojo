@@ -201,7 +201,7 @@
   }
 </script>
 
-<svelte:head><title>Site Vitrine — Bazarof</title></svelte:head>
+<svelte:head><title>Site Vitrine — MyDojo</title></svelte:head>
 
 <div class="mx-auto max-w-3xl">
 

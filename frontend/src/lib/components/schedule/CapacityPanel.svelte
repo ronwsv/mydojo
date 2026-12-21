@@ -10,7 +10,7 @@
   // Período selecionado: 'week' (segunda-domingo de SP) ou 'month' (passado por props).
   // Persistido em localStorage pra preservar a escolha entre navegações.
   type Period = 'week' | 'month';
-  const PERIOD_KEY = 'bazarof_capacity_period';
+  const PERIOD_KEY = 'mydojo_capacity_period';
   let period: Period = 'month';
   if (typeof localStorage !== 'undefined') {
     const stored = localStorage.getItem(PERIOD_KEY);

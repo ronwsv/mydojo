@@ -76,7 +76,7 @@ async def upload_image(
     _UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
     (_UPLOADS_DIR / filename).write_bytes(data)
 
-    # Prefere settings.PUBLIC_API_URL (env explícita, ex: https://api.bazarof.com.br)
+    # Prefere settings.PUBLIC_API_URL (env explícita, ex: https://api.mydojo.com.br)
     # para o domínio salvo no banco não depender do Host do request — assim um
     # eventual rebrand exige apenas trocar a env, sem precisar migrar URLs no banco.
     # Fallback para request.base_url quando a env não está configurada (dev local).
@@ -472,7 +472,7 @@ async def submit_contact(body: ContactMessageCreate, request: Request, session: 
         <p><strong>Mensagem:</strong></p>
         <blockquote style="border-left:3px solid #1e3a5f;padding-left:12px;color:#444;white-space:pre-wrap">{safe_message}</blockquote>
         <hr/>
-        <p style="font-size:12px;color:#999">Mensagem recebida via site vitrine — Bazarof</p>
+        <p style="font-size:12px;color:#999">Mensagem recebida via site vitrine — MyDojo</p>
         """
 
         # Bug 2: _send() usa httpx.post() síncrono — rodar em thread para não bloquear o event loop

@@ -10,7 +10,7 @@ Testa os endpoints HTTP reais:
   POST /api/v1/schedule/lessons/{id}/cancel
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.integration.test_schedule_integration -v
+  docker exec mydojo_backend python -m unittest tests.integration.test_schedule_integration -v
 """
 
 import unittest
@@ -51,8 +51,8 @@ def _lesson_payload(teacher_id: int, student_id: int, offset_hours: int = 2) -> 
         "student_id": student_id,
         "scheduled_at": start.isoformat(),
         "duration_minutes": 60,
-        "language": "english",
-        "level": "B1",
+        "modality": "jiu_jitsu",
+        "belt": "azul",
     }
 
 
@@ -157,8 +157,8 @@ class TestLessonCRUD(unittest.TestCase):
             "student_id": self.student_id,
             "scheduled_at": past.isoformat(),
             "duration_minutes": 60,
-            "language": "english",
-            "level": "B1",
+            "modality": "jiu_jitsu",
+            "belt": "azul",
         }
         return self.client.post("/api/v1/schedule/lessons/", json=payload, headers=headers)
 

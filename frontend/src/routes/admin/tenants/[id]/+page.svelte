@@ -165,7 +165,7 @@
                 bind:value={editPlan}
                 class="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
               >
-                <option value="basic">Bazarof Complete — R$ 97,00</option>
+                <option value="basic">MyDojo Complete — R$ 97,00</option>
                 <option value="standard">Profissional — R$ 147,00 (legado)</option>
                 <option value="pro">Escola — R$ 197,00 (legado)</option>
               </select>

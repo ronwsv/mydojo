@@ -4,8 +4,9 @@ import { api, type Page } from './client';
 // Enums (espelham app/models/student.py)
 // ---------------------------------------------------------------------------
 
-export type Language = 'english' | 'spanish' | 'french' | 'german' | 'italian' | 'portuguese' | 'other';
-export type LanguageLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+export type Modality = 'jiu_jitsu' | 'judo' | 'karate' | 'muay_thai' | 'taekwondo' | 'boxe' | 'mma' | 'kung_fu' | 'capoeira' | 'other';
+// shortcut: lista única de faixas para todas as artes; trocar por tabela configurável por escola
+export type Belt = 'branca' | 'cinza' | 'amarela' | 'laranja' | 'verde' | 'azul' | 'roxa' | 'vermelha' | 'marrom' | 'preta';
 export type ContractType = 'monthly' | 'package' | 'single';
 export type StudentStatus = 'active' | 'paused' | 'defaulter' | 'inactive';
 export type BillingType = 'PIX' | 'BOLETO' | 'CREDIT_CARD' | 'MANUAL' | 'PRO_BONO';
@@ -21,8 +22,8 @@ export interface StudentList {
   phone: string | null;
   responsible_name: string | null;
   responsible_phone: string | null;
-  language: Language;
-  level: LanguageLevel;
+  modality: Modality;
+  belt: Belt;
   status: StudentStatus;
   contract_type: ContractType;
   monthly_value: number | null;
@@ -54,7 +55,7 @@ export interface StudentRead extends StudentList {
   responsible_phone: string | null;
   responsible_email: string | null;
 
-  level_updated_at: string | null;
+  belt_updated_at: string | null;
   package_lessons: number | null;
   billing_day: number;
   weekly_frequency: number | null;
@@ -100,8 +101,8 @@ export interface StudentCreate {
   responsible_phone?: string;
   responsible_email?: string;
 
-  language: Language;
-  level: LanguageLevel;
+  modality: Modality;
+  belt: Belt;
   contract_type: ContractType;
   monthly_value?: number;
   lesson_value?: number;
@@ -180,8 +181,8 @@ export interface EnrollRequest {
   responsible_cpf?: string;
   responsible_phone?: string;
   responsible_email?: string;
-  language: Language;
-  level: LanguageLevel;
+  modality: Modality;
+  belt: Belt;
 
   // Etapa 2 — Matrícula
   start_date: string;           // ISO date
@@ -236,8 +237,8 @@ export interface BirthdayStudent {
 export interface ListStudentsParams {
   search?: string;
   status?: StudentStatus;
-  language?: Language;
-  level?: LanguageLevel;
+  modality?: Modality;
+  belt?: Belt;
   /** Quando true, lista APENAS alunos arquivados (is_active=false). Ignora `status`. */
   archived?: boolean;
   skip?: number;
@@ -259,8 +260,8 @@ export function listStudents(params: ListStudentsParams = {}): Promise<Page<Stud
   } else if (params.status) {
     qs.set('status', params.status);
   }
-  if (params.language) qs.set('language', params.language);
-  if (params.level)    qs.set('level', params.level);
+  if (params.modality) qs.set('modality', params.modality);
+  if (params.belt)    qs.set('belt', params.belt);
   if (params.skip !== undefined) qs.set('skip', String(params.skip));
   if (params.limit !== undefined) qs.set('limit', String(params.limit));
   return api.get<Page<StudentList>>(`/api/v1/students/?${qs}`);
@@ -397,23 +398,30 @@ export const deleteMaterial = (studentId: number, materialId: number) =>
 // Labels de exibição
 // ---------------------------------------------------------------------------
 
-export const LANGUAGE_LABELS: Record<Language, string> = {
-  english:    'Inglês',
-  spanish:    'Espanhol',
-  french:     'Francês',
-  german:     'Alemão',
-  italian:    'Italiano',
-  portuguese: 'Português',
-  other:      'Outro',
+export const MODALITY_LABELS: Record<Modality, string> = {
+  jiu_jitsu: 'Jiu-Jitsu',
+  judo:      'Judô',
+  karate:    'Karatê',
+  muay_thai: 'Muay Thai',
+  taekwondo: 'Taekwondo',
+  boxe:      'Boxe',
+  mma:       'MMA',
+  kung_fu:   'Kung Fu',
+  capoeira:  'Capoeira',
+  other:     'Outra',
 };
 
-export const LEVEL_LABELS: Record<LanguageLevel, string> = {
-  A1: 'A1 — Iniciante',
-  A2: 'A2 — Básico',
-  B1: 'B1 — Intermediário',
-  B2: 'B2 — Intermediário avançado',
-  C1: 'C1 — Avançado',
-  C2: 'C2 — Proficiente',
+export const BELT_LABELS: Record<Belt, string> = {
+  branca:   'Branca',
+  cinza:    'Cinza',
+  amarela:  'Amarela',
+  laranja:  'Laranja',
+  verde:    'Verde',
+  azul:     'Azul',
+  roxa:     'Roxa',
+  vermelha: 'Vermelha',
+  marrom:   'Marrom',
+  preta:    'Preta',
 };
 
 export const CONTRACT_LABELS: Record<ContractType, string> = {

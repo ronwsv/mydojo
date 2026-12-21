@@ -168,7 +168,7 @@ def get_current_student(
 
     # C3 — exige que o subdomínio do request bate com o tenant do aluno.
     # Sem isso, aluno do tenant A acessa o portal apresentando seu token A
-    # em outro subdomínio (ex: beta.bazarof.com.br) — não vaza dados de B,
+    # em outro subdomínio (ex: beta.mydojo.com.br) — não vaza dados de B,
     # mas opera em contexto cruzado (pode criar lesson/note no tenant
     # errado dependendo da rota). Defesa em profundidade.
     request_tenant = getattr(request.state, "tenant", None)

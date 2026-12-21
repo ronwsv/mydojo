@@ -242,7 +242,7 @@
   // ---------------------------------------------------------------------------
 
   const PLAN_LABELS: Record<string, string> = {
-    basic: 'Bazarof Complete', standard: 'Profissional (legado)', pro: 'Escola (legado)',
+    basic: 'MyDojo Complete', standard: 'Profissional (legado)', pro: 'Escola (legado)',
   };
   const STATUS_LABELS: Record<string, string> = {
     trial: 'Trial', active: 'Ativo', suspended: 'Suspenso', cancelled: 'Cancelado',
@@ -268,7 +268,7 @@
   function switchTab(tab: string) { activeTab = tab as Tab; }
 </script>
 
-<svelte:head><title>Configurações — Bazarof</title></svelte:head>
+<svelte:head><title>Configurações — MyDojo</title></svelte:head>
 
 <div class="mx-auto max-w-2xl">
 

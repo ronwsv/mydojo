@@ -2,7 +2,7 @@
 Cria um contador parceiro da plataforma.
 
 Uso:
-  docker exec -it bizcore_backend python -m scripts.create_platform_accountant \
+  docker exec -it mydojo_backend python -m scripts.create_platform_accountant \
     --email contador@parceiro.com --name "Nome Sobrenome" --password "senha123"
 """
 import argparse

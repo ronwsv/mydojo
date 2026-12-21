@@ -10,7 +10,7 @@ Testa os endpoints HTTP reais:
   POST /api/v1/financial/webhooks/asaas/{token}
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.integration.test_financial_integration -v
+  docker exec mydojo_backend python -m unittest tests.integration.test_financial_integration -v
 """
 
 import unittest

@@ -8,8 +8,8 @@ from app.api.deps import CurrentUser, OwnerOrAdmin, SessionDep
 from app.models.contract import Contract, ContractStatus
 from app.models.student import (
     ContractType,
-    Language,
-    LanguageLevel,
+    Modality,
+    Belt,
     Student,
     StudentMaterial,
     StudentNote,
@@ -57,8 +57,8 @@ def list_students(
     session: SessionDep,
     search: Optional[str] = Query(default=None),
     status_filter: Optional[StudentStatus] = Query(default=None, alias="status"),
-    language: Optional[Language] = Query(default=None),
-    level: Optional[LanguageLevel] = Query(default=None),
+    modality: Optional[Modality] = Query(default=None),
+    belt: Optional[Belt] = Query(default=None),
     contract_type: Optional[ContractType] = Query(default=None),
     archived: bool = Query(
         default=False,
@@ -98,10 +98,10 @@ def list_students(
         )
     if status_filter:
         base_filter.append(Student.status == status_filter)
-    if language:
-        base_filter.append(Student.language == language)
-    if level:
-        base_filter.append(Student.level == level)
+    if modality:
+        base_filter.append(Student.modality == modality)
+    if belt:
+        base_filter.append(Student.belt == belt)
     if contract_type:
         base_filter.append(Student.contract_type == contract_type)
 
@@ -207,8 +207,8 @@ def update_student(student_id: int, body: StudentUpdate, current_user: OwnerOrAd
 
     if "interests" in update_data:
         update_data["interests"] = serialize_json_list(update_data["interests"])
-    if "level" in update_data and update_data["level"] != student.level:
-        update_data["level_updated_at"] = datetime.utcnow()
+    if "belt" in update_data and update_data["belt"] != student.belt:
+        update_data["belt_updated_at"] = datetime.utcnow()
 
     for field, value in update_data.items():
         setattr(student, field, value)
@@ -303,16 +303,16 @@ def reactivate_student_endpoint(
 
 
 # ---------------------------------------------------------------------------
-# Nível de idioma
+# Faixa (graduação)
 # ---------------------------------------------------------------------------
 
-@router.patch("/{student_id}/level", response_model=StudentRead)
+@router.patch("/{student_id}/belt", response_model=StudentRead)
 def update_level(student_id: int, body: LevelUpdateRequest, current_user: CurrentUser, session: SessionDep):
     student = _handle(lambda: student_service.get_student(student_id, current_user.tenant_id, session))
-    if student.level == body.level:
-        raise HTTPException(status_code=400, detail=f"Aluno já está no nível {body.level}.")
-    student.level = body.level
-    student.level_updated_at = datetime.utcnow()
+    if student.belt == body.belt:
+        raise HTTPException(status_code=400, detail=f"Aluno já está na faixa {body.belt}.")
+    student.belt = body.belt
+    student.belt_updated_at = datetime.utcnow()
     student.updated_at = datetime.utcnow()
     session.add(student)
     session.commit()

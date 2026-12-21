@@ -15,18 +15,33 @@
   let pendingContracts: StudentPortalContract[] = [];
   let loading = true;
 
-  const LEVEL_LABELS: Record<string, string> = {
-    A1:'A1 — Iniciante', A2:'A2 — Básico',
-    B1:'B1 — Intermediário', B2:'B2 — Intermediário alto',
-    C1:'C1 — Avançado', C2:'C2 — Fluente',
-  };
+  const BELT_LABELS: Record<string, string> = {
+  branca:   'Branca',
+  cinza:    'Cinza',
+  amarela:  'Amarela',
+  laranja:  'Laranja',
+  verde:    'Verde',
+  azul:     'Azul',
+  roxa:     'Roxa',
+  vermelha: 'Vermelha',
+  marrom:   'Marrom',
+  preta:    'Preta',
+};
   const CONTRACT_LABELS: Record<string, string> = {
     monthly: 'Mensalidade', package: 'Pacote', single: 'Avulso',
   };
-  const LANGUAGE_LABELS: Record<string, string> = {
-    english:'Inglês', spanish:'Espanhol', french:'Francês',
-    german:'Alemão', italian:'Italiano', portuguese:'Português', other:'Outro',
-  };
+  const MODALITY_LABELS: Record<string, string> = {
+  jiu_jitsu: 'Jiu-Jitsu',
+  judo:      'Judô',
+  karate:    'Karatê',
+  muay_thai: 'Muay Thai',
+  taekwondo: 'Taekwondo',
+  boxe:      'Boxe',
+  mma:       'MMA',
+  kung_fu:   'Kung Fu',
+  capoeira:  'Capoeira',
+  other:     'Outra',
+};
 
   onMount(async () => {
     try {
@@ -78,8 +93,8 @@
     <div class="-mx-4 -mt-8 mb-2 px-6 py-7" style="background-color: {primary}">
       <h1 class="text-2xl font-bold text-white">Olá, {profile.full_name.split(' ')[0]}!</h1>
       <p class="mt-1 text-sm text-white/75">
-        {LANGUAGE_LABELS[profile.language] ?? profile.language} ·
-        {LEVEL_LABELS[profile.level] ?? profile.level} ·
+        {MODALITY_LABELS[profile.modality] ?? profile.modality} ·
+        {BELT_LABELS[profile.belt] ?? profile.belt} ·
         {CONTRACT_LABELS[profile.contract_type] ?? profile.contract_type}
       </p>
     </div>

@@ -220,7 +220,7 @@
   }
 </script>
 
-<svelte:head><title>Usuários — Bazarof</title></svelte:head>
+<svelte:head><title>Usuários — MyDojo</title></svelte:head>
 
 <!-- Modelo Relatórios: cresce natural; scroll page-level. -->
 <div class="flex flex-col">

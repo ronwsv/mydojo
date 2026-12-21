@@ -192,9 +192,9 @@ export const TEMPLATE_LABELS: Record<NotificationTemplate, string> = {
   contract_renewal:           'Renovação de contrato',
   trial_expiring:             'Trial expirando',
   announcement:               'Comunicado',
-  platform_payment_failed:    'Pagamento Bazarof em atraso',
-  platform_welcome:           'Boas-vindas Bazarof',
-  platform_broadcast:         'Comunicado Bazarof',
+  platform_payment_failed:    'Pagamento MyDojo em atraso',
+  platform_welcome:           'Boas-vindas MyDojo',
+  platform_broadcast:         'Comunicado MyDojo',
 };
 
 export const TEMPLATE_VARS: Record<NotificationTemplate, string[]> = {

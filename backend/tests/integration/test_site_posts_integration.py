@@ -6,7 +6,7 @@ Testes de integração — artigos do site.
                      /artigos/indexnow-key.txt, /sitemap.xml
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.integration.test_site_posts_integration -v
+  docker exec mydojo_backend python -m unittest tests.integration.test_site_posts_integration -v
 """
 
 import unittest
@@ -196,7 +196,7 @@ class TestPaginasPublicas(_Base):
         self.assertIn("&lt;img src=x", html)
 
     def test_outro_host_redireciona_para_url_publica(self):
-        r = self.client.get("/artigos/", headers={"host": "api.bazarof.com.br"}, follow_redirects=False)
+        r = self.client.get("/artigos/", headers={"host": "api.mydojo.com.br"}, follow_redirects=False)
         self.assertEqual(r.status_code, 301)
         self.assertEqual(r.headers["location"], f"{SITE}/artigos/")
 

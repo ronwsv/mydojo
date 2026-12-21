@@ -1,11 +1,10 @@
 """
-Modelos da plataforma Bazarof (visão cross-tenant dos donos).
+Modelos da plataforma MyDojo (visão cross-tenant dos donos).
 """
 from datetime import date, datetime
 from enum import Enum
 from typing import Optional
 
-from sqlalchemy import UniqueConstraint
 from sqlmodel import Field, SQLModel
 
 
@@ -108,34 +107,3 @@ class AccountantTenantAccess(SQLModel, table=True):
     granted_at:     datetime = Field(default_factory=datetime.utcnow)
     revoked_at:     Optional[datetime] = None
 
-
-class PlatformToolLead(SQLModel, table=True):
-    """E-mail deixado em uma ferramenta grátis do site (ex.: gerador de política
-    de cancelamento). Uma linha por (e-mail, ferramenta).
-
-    `marketing_opt_in` só fica True com a caixa de consentimento marcada (LGPD);
-    sem ela, o e-mail recebe apenas o que pediu. Descadastro grava
-    `unsubscribed_at` e desliga o opt-in. `day_count`/`day` contam os envios do
-    dia para limitar quantas vezes um mesmo endereço recebe e-mail.
-    """
-
-    __tablename__ = "platform_tool_leads"
-    __table_args__ = (UniqueConstraint("email", "tool", name="uq_platform_tool_leads_email_tool"),)
-
-    id:                Optional[int] = Field(default=None, primary_key=True)
-    email:             str = Field(index=True, max_length=254)
-    tool:              str = Field(index=True, max_length=60)
-
-    marketing_opt_in:  bool = Field(default=False)
-    opt_in_at:         Optional[datetime] = None
-    unsubscribed_at:   Optional[datetime] = None
-    unsubscribe_token: str = Field(index=True, unique=True, max_length=64)
-
-    request_count:     int = Field(default=0)
-    day:               Optional[date] = None
-    day_count:         int = Field(default=0)
-    last_sent_at:      Optional[datetime] = None
-    last_error:        Optional[str] = None
-
-    created_at:        datetime = Field(default_factory=datetime.utcnow)
-    updated_at:        datetime = Field(default_factory=datetime.utcnow)

@@ -31,7 +31,7 @@
     package_lessons: '',
     pedagogical_notes: '',
     // Atalho pra completar dados de cobrança sem trocar de tela.
-    // Caso real Bazarof: alunos legados sem CPF/email travavam o envio ao Asaas.
+    // Caso real MyDojo: alunos legados sem CPF/email travavam o envio ao Asaas.
     cpf: '',
     email: '',
     phone: '',
@@ -122,7 +122,7 @@
 
   // Mesma regra do backend (_validate_phone em schemas/students.py): só conta
   // dígitos, exige no mínimo 8. Não força máscara/DDD pra não atrapalhar números
-  // internacionais (Bazarof tem alunos no exterior).
+  // internacionais (MyDojo tem alunos no exterior).
   function isValidPhone(v: string): boolean {
     return v.replace(/\D/g, '').length >= 8;
   }
@@ -228,7 +228,7 @@
 
         {#if student && (showBillingFields || billingIncomplete)}
           <!-- Seção "Dados para cobrança". Visível quando algum dos 2 está vazio
-               (caso da Bazarof) ou quando o operador expande manualmente via
+               (caso da MyDojo) ou quando o operador expande manualmente via
                botão "Editar dados de cobrança" mais abaixo. -->
           <div class="space-y-3 rounded-lg border border-amber-100 bg-amber-50/50 p-3">
             <p class="text-xs font-semibold text-amber-900">

@@ -27,7 +27,7 @@ class NotificationTemplate(str, Enum):
     TRIAL_EXPIRING = "trial_expiring"
     # Escola → Alunos: comunicado/aviso livre disparado pelo owner/admin.
     ANNOUNCEMENT = "announcement"
-    # Plataforma → Escola (Bazarof → Tenant.contact_email).
+    # Plataforma → Escola (MyDojo → Tenant.contact_email).
     PLATFORM_PAYMENT_FAILED = "platform_payment_failed"  # mensalidade da escola vencida
     PLATFORM_WELCOME = "platform_welcome"                # boas-vindas ao registrar tenant
     PLATFORM_BROADCAST = "platform_broadcast"            # comunicado do super-admin a todas as escolas

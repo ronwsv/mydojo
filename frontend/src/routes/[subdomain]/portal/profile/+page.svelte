@@ -76,13 +76,30 @@
     }
   }
 
-  const LEVEL_LABELS: Record<string, string> = {
-    A1:'A1', A2:'A2', B1:'B1', B2:'B2', C1:'C1', C2:'C2',
-  };
-  const LANGUAGE_LABELS: Record<string, string> = {
-    english:'Inglês', spanish:'Espanhol', french:'Francês',
-    german:'Alemão', italian:'Italiano', portuguese:'Português', other:'Outro',
-  };
+  const BELT_LABELS: Record<string, string> = {
+  branca:   'Branca',
+  cinza:    'Cinza',
+  amarela:  'Amarela',
+  laranja:  'Laranja',
+  verde:    'Verde',
+  azul:     'Azul',
+  roxa:     'Roxa',
+  vermelha: 'Vermelha',
+  marrom:   'Marrom',
+  preta:    'Preta',
+};
+  const MODALITY_LABELS: Record<string, string> = {
+  jiu_jitsu: 'Jiu-Jitsu',
+  judo:      'Judô',
+  karate:    'Karatê',
+  muay_thai: 'Muay Thai',
+  taekwondo: 'Taekwondo',
+  boxe:      'Boxe',
+  mma:       'MMA',
+  kung_fu:   'Kung Fu',
+  capoeira:  'Capoeira',
+  other:     'Outra',
+};
 
   $: site = data.siteData?.content;
   $: primary = site?.primary_color ?? '#4F46E5';
@@ -126,8 +143,8 @@
         <dl class="grid grid-cols-2 gap-y-3">
           {#each [
             ['Nome', profile.full_name],
-            ['Idioma', LANGUAGE_LABELS[profile.language] ?? profile.language],
-            ['Nível', LEVEL_LABELS[profile.level] ?? profile.level],
+            ['Modalidade', MODALITY_LABELS[profile.modality] ?? profile.modality],
+            ['Faixa', BELT_LABELS[profile.belt] ?? profile.belt],
           ] as [label, value]}
             <div>
               <dt class="text-xs text-gray-400">{label}</dt>

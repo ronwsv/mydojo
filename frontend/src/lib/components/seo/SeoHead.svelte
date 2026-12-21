@@ -6,7 +6,7 @@
 
   Uso típico:
     <SeoHead
-      title="Preços — Bazarof"
+      title="Preços — MyDojo"
       description="..."
       path="/precos"
       schemas={[softwareApplicationSchema(), breadcrumbListSchema([...])]}

@@ -10,7 +10,7 @@ Cobre:
   - Password muito longo (>128 chars) rejeitado antes do bcrypt
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.security.test_authentication -v
+  docker exec mydojo_backend python -m unittest tests.security.test_authentication -v
 """
 import unittest
 from datetime import datetime, timedelta

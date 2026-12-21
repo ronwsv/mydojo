@@ -101,7 +101,7 @@
   function switchTab(tab: string) { activeTab = tab as Tab; }
 </script>
 
-<svelte:head><title>Notificações — Bazarof</title></svelte:head>
+<svelte:head><title>Notificações — MyDojo</title></svelte:head>
 
 <div class="mx-auto max-w-3xl">
 

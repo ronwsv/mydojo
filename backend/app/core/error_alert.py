@@ -72,8 +72,8 @@ def _send(error_id: str, method: str, route: str, exc_type: str) -> None:
         """
         ok, err = email_service.send_raw(
             to=settings.ERROR_ALERT_EMAIL,
-            subject=f"[Bazarof] Erro 500 {method} {route} ({error_id})",
-            html=_base_layout(content, "Bazarof", footer=FOOTER_INTERNAL),
+            subject=f"[MyDojo] Erro 500 {method} {route} ({error_id})",
+            html=_base_layout(content, "MyDojo", footer=FOOTER_INTERNAL),
         )
         if not ok:
             logger.warning("Alerta de erro %s não enviado: %s", error_id, err)

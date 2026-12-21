@@ -72,7 +72,7 @@ _LESSON_STATUS_LABELS = {
 
 def _get_tenant_name(tenant_id: int, session: Session) -> str:
     tenant = session.get(Tenant, tenant_id)
-    name = tenant.name if tenant and hasattr(tenant, "name") else "Bazarof"
+    name = tenant.name if tenant and hasattr(tenant, "name") else "MyDojo"
     return _safe(name)
 
 
@@ -308,7 +308,7 @@ def student_list_csv(tenant_id: int, session: Session) -> str:
     buf = io.StringIO()
     writer = csv.writer(buf)
     writer.writerow([
-        "ID", "Nome", "Email", "Telefone", "Idioma", "Nível",
+        "ID", "Nome", "Email", "Telefone", "Modalidade", "Faixa",
         "Contrato", "Valor mensal", "Valor por aula", "Pacote (aulas)",
         "Dia cobrança", "Status", "Início", "Ativo",
     ])
@@ -318,8 +318,8 @@ def student_list_csv(tenant_id: int, session: Session) -> str:
             s.full_name,
             s.email or "",
             s.phone or "",
-            s.language,
-            s.level,
+            s.modality,
+            s.belt,
             s.contract_type,
             f"{s.monthly_value:.2f}" if s.monthly_value else "",
             f"{s.lesson_value:.2f}" if s.lesson_value else "",

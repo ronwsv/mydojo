@@ -314,7 +314,7 @@
       <div class="rounded-xl border p-5"
            style="border-color: rgba(255,255,255,0.08); background-color: #1f2937;">
         <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide" style="color: rgba(255,255,255,0.5);">
-          Assinatura Bazarof
+          Assinatura MyDojo
         </h2>
         {#if financial.platform_payment_status}
           <div class="flex flex-wrap items-center gap-6">

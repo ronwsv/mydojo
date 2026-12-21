@@ -230,6 +230,8 @@ class ContractPDF(FPDF):
 # Função pública
 # ---------------------------------------------------------------------------
 
+# TODO(jurídico): texto herdado do contrato de idiomas; revisar com advogado para artes marciais
+# (termo de responsabilidade, riscos da prática, atestado médico, responsável legal de menores).
 def generate_contract_pdf(
     *,
     # Identificação
@@ -324,7 +326,7 @@ def generate_contract_pdf(
 
     pdf.set_font("Helvetica", "B", 9.5)
     pdf.set_text_color(110, 110, 110)
-    pdf.cell(0, 5, "ENSINO DE IDIOMAS PARA FINS PROFISSIONAIS E CORPORATIVOS", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(0, 5, "ENSINO DE ARTES MARCIAIS", align="C", new_x="LMARGIN", new_y="NEXT")
 
     pdf.set_font("Helvetica", "B", 10)
     pdf.set_text_color(*_ORANGE)
@@ -385,8 +387,7 @@ def generate_contract_pdf(
     pdf.clause_title("CLÁUSULA 1ª – DO OBJETO")
     pdf.clause_body(
         f"1.1. O presente Contrato tem por objeto a prestação, pela CONTRATADA, de serviços "
-        f"educacionais de idiomas – {service_description} –, com ênfase em contextos corporativos, "
-        "executivos e profissionais (\"Serviços\"), conforme a modalidade, carga horária e formato "
+        f"de ensino de artes marciais – {service_description} – (\"Serviços\"), conforme a modalidade, carga horária e formato "
         "especificados na Cláusula 2ª e no Anexo de Contratação."
     )
     pdf.clause_body(
@@ -866,7 +867,7 @@ def generate_contract_pdf(
     )
     pdf.clause_body(
         "14-A.2. Esta cláusula não restringe, em qualquer hipótese, o direito do CONTRATANTE de "
-        "contratar livremente os serviços de qualquer outro prestador de ensino de idiomas de sua "
+        "contratar livremente os serviços de qualquer outro prestador de ensino de artes marciais de sua "
         "escolha, tampouco de encerrar este Contrato nos termos da Cláusula 12ª; sua finalidade "
         "exclusiva é resguardar o investimento da CONTRATADA na formação, capacitação e alocação de "
         "sua equipe pedagógica, sem restringir a livre concorrência ou a liberdade de escolha do "

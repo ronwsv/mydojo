@@ -296,7 +296,7 @@
 </script>
 
 <svelte:window on:keydown={onKeydown} on:beforeunload={onBeforeUnload} />
-<svelte:head><title>{title || 'Artigo'} — Bazarof</title></svelte:head>
+<svelte:head><title>{title || 'Artigo'} — MyDojo</title></svelte:head>
 
 <div class="mx-auto max-w-6xl">
   <a href="/app/artigos" class="mb-4 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-800">

@@ -1,7 +1,7 @@
 """
 Testes do app.services.payment_gateway — fábricas asaas_for/platform_asaas.
 
-Roda com: docker exec bizcore_backend python -m unittest tests.test_payment_gateway -v
+Roda com: docker exec mydojo_backend python -m unittest tests.test_payment_gateway -v
 """
 
 import unittest

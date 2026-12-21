@@ -1,0 +1,5 @@
+# Instalado em /etc/cron.d/mydojo-backup (root, 0644). Ver infra/backup.sh.
+# 06:15 UTC = 03:15 em São Paulo — fora do horário de uso das escolas.
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+15 6 * * * root /var/www/mydojo/infra/backup.sh >> /var/log/mydojo-backup.log 2>&1

@@ -469,7 +469,7 @@
     const due = formatDate(inv.due_date);
     const label = inv.status === 'overdue' ? 'lembrete de pagamento' : 'cobrança';
     const ok = window.confirm(
-      `Enviar ${label} pelo WhatsApp da Bazarof para ${sName} (${phone})?\n\n` +
+      `Enviar ${label} pelo WhatsApp da MyDojo para ${sName} (${phone})?\n\n` +
       `Valor: ${amount}\nVencimento: ${due}\n\n` +
       `A mensagem será enviada agora.`,
     );
@@ -493,7 +493,7 @@
   }
 </script>
 
-<svelte:head><title>Mensalidades — Bazarof</title></svelte:head>
+<svelte:head><title>Mensalidades — MyDojo</title></svelte:head>
 
 <!-- Modelo Relatórios: cresce natural em todos os breakpoints, scroll é page-level
      (slot do layout). Evita travamento em landscape mobile (914×412 → md: ativa). -->
@@ -814,7 +814,7 @@
                     <div class="flex items-center gap-1.5">
                       {#if whatsappAvailable && inv.student_id != null && (inv.status === 'pending' || inv.status === 'overdue')}
                         <button on:click={() => handleNotifyWhatsApp(inv)} disabled={notifying.has(inv.id)}
-                          title="Enviar pelo WhatsApp da Bazarof"
+                          title="Enviar pelo WhatsApp da MyDojo"
                           class="flex h-7 w-7 items-center justify-center rounded-lg bg-green-50 text-green-600 hover:bg-green-100 transition disabled:opacity-50">
                           {#if notifying.has(inv.id)}
                             <span class="h-3 w-3 animate-spin rounded-full border-2 border-green-600 border-t-transparent"></span>

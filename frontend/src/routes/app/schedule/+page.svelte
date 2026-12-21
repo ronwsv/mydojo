@@ -60,7 +60,7 @@
   // = 'month' no primeiro acesso (alinhado com pedido do usuário).
   // ---------------------------------------------------------------------------
   type View = 'month' | 'week' | 'day';
-  const VIEW_KEY = 'bazarof_schedule_view';
+  const VIEW_KEY = 'mydojo_schedule_view';
   let view: View = 'month';
   function setView(v: View) {
     view = v;
@@ -135,7 +135,7 @@
   // Toggle "Mostrar aulas canceladas" — persistido por navegador. Default off
   // pra não poluir o calendário. Quando ligado, canceladas aparecem em cinza
   // riscado e podem ser restauradas com novo horário.
-  const SHOW_CANCELLED_KEY = 'bazarof_schedule_show_cancelled';
+  const SHOW_CANCELLED_KEY = 'mydojo_schedule_show_cancelled';
   let showCancelled = false;
   function readShowCancelled(): boolean {
     if (typeof localStorage === 'undefined') return false;
@@ -882,7 +882,7 @@ function isToday(d: Date) {
   }
 </script>
 
-<svelte:head><title>Agenda — Bazarof</title></svelte:head>
+<svelte:head><title>Agenda — MyDojo</title></svelte:head>
 
 <!-- Modelo Relatórios: raiz cresce natural. Em md+ a grade semanal interna mantém
      seu próprio scroll via altura explícita (calc) — sem depender deste pai. -->

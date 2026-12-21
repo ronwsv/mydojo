@@ -1,5 +1,5 @@
 /**
- * Leitura do blog da plataforma (bazarof.com.br/blog) no SERVIDOR do SvelteKit.
+ * Leitura do blog da plataforma (mydojo.com.br/blog) no SERVIDOR do SvelteKit.
  *
  * Os artigos são escritos no painel super-admin (/admin/blog) e ficam no banco;
  * as páginas /blog, /blog/[slug], /blog/feed.xml, /sitemap.xml, /llms.txt e

@@ -9,7 +9,7 @@ Cobre:
   - Role inferior tentando ação de role superior → 403
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.security.test_access_control -v
+  docker exec mydojo_backend python -m unittest tests.security.test_access_control -v
 """
 import unittest
 

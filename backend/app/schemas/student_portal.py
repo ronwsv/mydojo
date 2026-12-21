@@ -9,7 +9,7 @@ from pydantic import BaseModel, EmailStr, field_serializer, field_validator
 
 from app.models.financial import InvoiceStatus
 from app.models.schedule import LessonStatus, LessonType
-from app.models.student import ContractType, Language, LanguageLevel, StudentStatus
+from app.models.student import ContractType, Modality, Belt, StudentStatus
 from app.schemas._datetime import fmt_utc_z
 
 
@@ -42,8 +42,8 @@ class StudentPortalProfileRead(BaseModel):
     email: Optional[str]
     phone: Optional[str]
     avatar_url: Optional[str]
-    language: Language
-    level: LanguageLevel
+    modality: Modality
+    belt: Belt
     contract_type: ContractType
     status: StudentStatus
     start_date: Optional[date]

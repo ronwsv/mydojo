@@ -2,7 +2,7 @@
 Testes do student_service — criação, validações, enroll e portal.
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.test_student_service -v
+  docker exec mydojo_backend python -m unittest tests.test_student_service -v
 """
 
 import unittest
@@ -344,7 +344,7 @@ class TestEnrollStudent(unittest.TestCase):
                 address_city=None, address_state=None,
                 responsible_name=None, responsible_cpf=None,
                 responsible_phone=None, responsible_email=None,
-                language=None, level=None,
+                modality=None, belt=None,
                 contract_type=ContractType.MONTHLY,
                 monthly_value=500.0, lesson_value=None,
                 package_lessons=None, billing_day=10,

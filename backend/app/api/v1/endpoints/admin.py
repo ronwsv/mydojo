@@ -515,9 +515,9 @@ def update_tenant(tenant_id: int, payload: TenantAdminUpdate, session: SessionDe
         raise HTTPException(status_code=404, detail="Escola não encontrada.")
 
     # Mudança de plano sincroniza max_students/max_users automaticamente
-    # (basic→Bazarof Complete: ilim/ilim, standard→Profissional: ilim/5, pro→Escola: ilim/ilim).
+    # (basic→MyDojo Complete: ilim/ilim, standard→Profissional: ilim/5, pro→Escola: ilim/ilim).
     # Override manual de max_students/max_users abaixo prevalece — útil para
-    # negociações pontuais (ex: "Bazarof Complete com limite especial").
+    # negociações pontuais (ex: "MyDojo Complete com limite especial").
     #
     # IMPORTANTE: este endpoint INTENCIONALMENTE não respeita AVAILABLE_PLAN_KEYS
     # (subscription.py) — superadmin precisa poder atribuir standard/pro pra
@@ -818,7 +818,7 @@ async def platform_asaas_webhook(request: Request, session: SessionDep):
     session.add(pp)
     session.commit()
 
-    # Notifica o owner da escola que a cobrança Bazarof está atrasada. Dedup
+    # Notifica o owner da escola que a cobrança MyDojo está atrasada. Dedup
     # via NotificationLog (mesmo ref_type/ref_id nas últimas 20h) — webhook
     # pode disparar várias vezes pra mesma cobrança.
     if should_notify_overdue:

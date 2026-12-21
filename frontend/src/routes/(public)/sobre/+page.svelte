@@ -12,8 +12,8 @@
 </script>
 
 <SeoHead
-  title="Sobre o Bazarof — sistema para professores de idiomas"
-  description="O Bazarof nasceu da rotina real de um professor de idiomas afogado em planilhas, contratos soltos e cobrança manual. Conheça a história e quem faz."
+  title="Sobre o MyDojo — gestão para academias de artes marciais"
+  description="MyDojo: gestão de alunos, turmas, graduações, mensalidades e contratos para academias de artes marciais."
   path="/sobre"
   {schemas}
 />
@@ -23,32 +23,16 @@
   <header class="mb-12">
     <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-accent-500">Sobre</p>
     <h1 class="text-3xl font-bold text-white md:text-5xl">
-      Construído para professores de idiomas, por gente que respeita o ofício.
+      Construído para academias de artes marciais.
     </h1>
   </header>
 
+  <!-- TODO(conteúdo): história e dados definitivos do MyDojo -->
   <section class="space-y-6 text-base leading-relaxed text-white/70">
     <p>
-      O <strong class="text-white">Bazarof</strong> é uma plataforma única para professores autônomos
-      e pequenas escolas de idiomas no Brasil. Substitui a combinação típica de planilha de Excel,
-      Google Calendar, WhatsApp e boleto avulso por uma única ferramenta integrada — com cobrança
-      automática, contratos digitais com assinatura eletrônica, agenda e portal do aluno.
-    </p>
-
-    <p>
-      Criado em <strong class="text-white">2026</strong>, nasceu da observação de que
-      professores de idiomas perdem <strong class="text-white">horas todo mês</strong>
-      só com administração — cobrando aluno por aluno via WhatsApp, montando contratos no Word,
-      conferindo pagamentos no extrato bancário. Esse tempo é o que faltava para preparar aulas melhores
-      e captar mais alunos.
-    </p>
-
-    <p>
-      Em vez de criar mais um CRM genérico ou mais uma régua de cobrança, optamos pela
-      <strong class="text-white">verticalização</strong>: tudo na plataforma é pensado para o fluxo
-      pedagógico-financeiro de quem ensina idiomas. Níveis CEFR (A1 a C2), notas pedagógicas com tags
-      de gramática/pronúncia, contratos com cláusulas específicas do setor, portal do aluno com
-      acesso a materiais e feedback estruturado por IA.
+      O <strong class="text-white">MyDojo</strong> reúne a gestão de academias e dojôs de artes marciais
+      em uma só ferramenta: alunos com modalidade e faixa, turmas, mensalidades com cobrança automática,
+      contratos digitais com assinatura eletrônica e portal do aluno.
     </p>
   </section>
 
@@ -60,8 +44,7 @@
       <div class="rounded-2xl bg-white/5 p-6">
         <h3 class="mb-2 text-base font-semibold text-white">Verticalização &gt; horizontalização</h3>
         <p class="text-sm text-white/60">
-          Fazemos uma coisa só, mas fazemos bem. Não atendemos academias, studios ou personal trainers
-          — atendemos professores e escolas de idiomas.
+          Fazemos uma coisa só, mas fazemos bem: gestão de academias e dojôs de artes marciais.
         </p>
       </div>
       <div class="rounded-2xl bg-white/5 p-6">
@@ -95,10 +78,10 @@
       Construído sobre tecnologias de ponta e parceiros consolidados no mercado brasileiro:
     </p>
     <ul class="space-y-2 text-sm text-white/70">
-      <li>• <strong class="text-white">Gateway de pagamentos</strong>: integração com <strong>Asaas</strong> — PIX, boleto e cartão recorrente. Multi-tenant: cada professor conecta a própria conta.</li>
+      <li>• <strong class="text-white">Gateway de pagamentos</strong>: integração com <strong>Asaas</strong> — PIX, boleto e cartão recorrente. Cada academia conecta a própria conta.</li>
       <li>• <strong class="text-white">Assinatura eletrônica</strong>: contratos com validade jurídica conforme Lei 14.063/2020.</li>
       <li>• <strong class="text-white">Comunicação</strong>: e-mail transacional (WhatsApp automatizado em breve).</li>
-      <li>• <strong class="text-white">IA pedagógica</strong>: assistente para feedback estruturado, resumo de progresso e indicadores de retenção do aluno.</li>
+      <li>• <strong class="text-white">IA</strong>: feedback estruturado, resumo de progresso e indicadores de retenção do aluno.</li>
       <li>• <strong class="text-white">Segurança</strong>: HTTPS forçado, criptografia em repouso, isolamento total de dados por conta.</li>
     </ul>
   </section>

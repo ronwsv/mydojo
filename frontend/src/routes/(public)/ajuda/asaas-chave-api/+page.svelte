@@ -12,8 +12,8 @@
 
   const problemas = [
     ['Chave inválida ou falha ao conectar', 'Confira se o ambiente bate com a chave: chave de produção em Produção, chave de teste em Sandbox. Copie de novo, sem espaços antes ou depois.'],
-    ['Perdi a chave', 'Gere uma nova no Asaas e cole de novo no Bazarof. Se quiser, desabilite ou apague a antiga no painel do Asaas.'],
-    ['Webhook amarelo (não configurado)', 'Clique em "Verificar webhook" no cartão. Se continuar, o Bazarof mostra o passo a passo manual na própria tela.'],
+    ['Perdi a chave', 'Gere uma nova no Asaas e cole de novo no MyDojo. Se quiser, desabilite ou apague a antiga no painel do Asaas.'],
+    ['Webhook amarelo (não configurado)', 'Clique em "Verificar webhook" no cartão. Se continuar, o MyDojo mostra o passo a passo manual na própria tela.'],
     ['Conta Asaas ainda em análise', 'Aguarde a aprovação do Asaas. Sem ela a chave de produção não funciona.'],
     ['Quero trocar de conta Asaas', 'Antes de reconectar, remova o webhook antigo no painel da conta anterior (Integrações → Webhooks). Depois conecte a nova.'],
     ['A cobrança parou de funcionar depois de meses', 'O Asaas desabilita chaves sem uso por 3 meses e as expira de vez após 6. Gere uma chave nova e conecte de novo.'],
@@ -21,8 +21,8 @@
 </script>
 
 <SeoHead
-  title="Como criar a chave de API do Asaas e conectar ao Bazarof"
-  description="Passo a passo para gerar a chave de API na sua conta Asaas e conectá-la ao Bazarof, para cobrar alunos por Pix, boleto e cartão com baixa automática."
+  title="Como criar a chave de API do Asaas e conectar ao MyDojo"
+  description="Passo a passo para gerar a chave de API na sua conta Asaas e conectá-la ao MyDojo, para cobrar alunos por Pix, boleto e cartão com baixa automática."
   path="/ajuda/asaas-chave-api"
   {schemas}
 />
@@ -30,11 +30,11 @@
 <main class="mx-auto max-w-3xl px-6 py-16 md:py-24">
   <header class="mb-10">
     <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-accent-500">Ajuda</p>
-    <h1 class="text-3xl font-bold text-white md:text-5xl">Como conectar o Asaas ao Bazarof</h1>
+    <h1 class="text-3xl font-bold text-white md:text-5xl">Como conectar o Asaas ao MyDojo</h1>
     <p class="mt-4 text-base leading-relaxed text-white/70">
-      Para gerar cobranças (Pix, boleto, cartão) e dar baixa automática nos pagamentos, o Bazarof
+      Para gerar cobranças (Pix, boleto, cartão) e dar baixa automática nos pagamentos, o MyDojo
       precisa de uma <strong class="text-white">chave de API</strong> da sua conta Asaas. É uma senha
-      de acesso que você cria no Asaas e cola uma vez no Bazarof. Leva uns 5 minutos.
+      de acesso que você cria no Asaas e cola uma vez no MyDojo. Leva uns 5 minutos.
     </p>
     <p class="mt-4 rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-white/70">
       <strong class="text-white">Antes de começar:</strong> você precisa de uma conta Asaas
@@ -50,7 +50,7 @@
       <li>Entre na sua conta em <strong class="text-white">asaas.com</strong>.</li>
       <li>Abra <strong class="text-white">Integrações</strong> (no menu do seu perfil, no canto superior direito).</li>
       <li>Abra a aba <strong class="text-white">Chaves de API</strong> e clique em <strong class="text-white">Gerar chave de API</strong>.</li>
-      <li>Dê um nome, por exemplo <code class="rounded bg-white/10 px-1.5 py-0.5">Bazarof</code>.</li>
+      <li>Dê um nome, por exemplo <code class="rounded bg-white/10 px-1.5 py-0.5">MyDojo</code>.</li>
       <li>O Asaas pede uma confirmação de segurança (código por e-mail, SMS ou aplicativo). Informe o código.</li>
       <li>
         A chave aparece na tela, começando com <code class="rounded bg-white/10 px-1.5 py-0.5">$aact_</code>.
@@ -75,15 +75,15 @@
       <p><strong>Ela só é mostrada uma vez.</strong> Se fechar a tela sem copiar, é preciso gerar outra.</p>
       <p>
         A chave dá acesso total à sua conta Asaas. Não envie por e-mail, WhatsApp nem print.
-        Cole só dentro do Bazarof.
+        Cole só dentro do MyDojo.
       </p>
     </div>
   </section>
 
   <section class="mb-12">
-    <h2 class="mb-4 text-2xl font-bold text-white">Parte 2 — Colar a chave no Bazarof</h2>
+    <h2 class="mb-4 text-2xl font-bold text-white">Parte 2 — Colar a chave no MyDojo</h2>
     <ol class="list-decimal space-y-3 pl-6 text-base leading-relaxed text-white/70">
-      <li>No Bazarof, abra <strong class="text-white">Configurações → Financeiro</strong>.</li>
+      <li>No MyDojo, abra <strong class="text-white">Configurações → Financeiro</strong>.</li>
       <li>
         Em <strong class="text-white">Conectar conta Asaas</strong>, escolha o <strong class="text-white">Ambiente</strong>:
         <ul class="mt-2 list-disc space-y-1 pl-6">
@@ -100,7 +100,7 @@
   <section class="mb-12">
     <h2 class="mb-4 text-2xl font-bold text-white">Parte 3 — Conferir</h2>
     <ul class="list-disc space-y-2 pl-6 text-base leading-relaxed text-white/70">
-      <li>Na mesma tela, o cartão <strong class="text-white">Webhook do Asaas</strong> deve estar verde. É ele que avisa o Bazarof quando um aluno paga.</li>
+      <li>Na mesma tela, o cartão <strong class="text-white">Webhook do Asaas</strong> deve estar verde. É ele que avisa o MyDojo quando um aluno paga.</li>
       <li>Gere uma cobrança pequena para você mesmo (ou um aluno de teste) e confira se ela aparece no Financeiro.</li>
     </ul>
   </section>
@@ -117,5 +117,5 @@
     </div>
   </section>
 
-  <p class="text-sm text-white/50">Dúvidas? Fale com o suporte pelo próprio Bazarof.</p>
+  <p class="text-sm text-white/50">Dúvidas? Fale com o suporte pelo próprio MyDojo.</p>
 </main>

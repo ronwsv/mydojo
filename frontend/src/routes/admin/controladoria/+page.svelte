@@ -70,7 +70,7 @@
   <!-- Cabeçalho -->
   <div>
     <h1 class="text-2xl font-bold" style="color: #fbbf24;">Controladoria da Plataforma</h1>
-    <p class="mt-1 text-sm" style="color: rgba(255,255,255,0.45);">DRE — Receita vs. Despesas da Bazarof</p>
+    <p class="mt-1 text-sm" style="color: rgba(255,255,255,0.45);">DRE — Receita vs. Despesas da MyDojo</p>
   </div>
 
   {#if loading}

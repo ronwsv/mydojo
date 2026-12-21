@@ -1,5 +1,5 @@
 import { api, type Page } from './client';
-import type { Language, LanguageLevel, ContractType, BillingType, EnrollResponse } from './students';
+import type { Modality, Belt, ContractType, BillingType, EnrollResponse } from './students';
 
 // ---------------------------------------------------------------------------
 // Enums (espelham app/models/lead.py)
@@ -19,7 +19,7 @@ export interface LeadList {
   phone: string | null;
   stage: LeadStage;
   source: LeadSource;
-  language: Language;
+  modality: Modality;
   converted_student_id: number | null;
   created_at: string;
 }
@@ -39,7 +39,7 @@ export interface LeadCreate {
   phone?: string;
   stage?: LeadStage;
   source?: LeadSource;
-  language?: Language;
+  modality?: Modality;
   notes?: string;
 }
 
@@ -55,7 +55,7 @@ export interface LeadConvertRequest {
   first_due_date: string;
   billing_type?: BillingType;
   num_invoices?: number;
-  level?: LanguageLevel;
+  belt?: Belt;
   weekly_frequency?: number;
 }
 
@@ -67,7 +67,7 @@ export interface ListLeadsParams {
   search?: string;
   stage?: LeadStage;
   source?: LeadSource;
-  language?: Language;
+  modality?: Modality;
   skip?: number;
   limit?: number;
 }
@@ -77,7 +77,7 @@ export function listLeads(params: ListLeadsParams = {}): Promise<Page<LeadList>>
   if (params.search)   qs.set('search', params.search);
   if (params.stage)    qs.set('stage', params.stage);
   if (params.source)   qs.set('source', params.source);
-  if (params.language) qs.set('language', params.language);
+  if (params.modality) qs.set('modality', params.modality);
   if (params.skip !== undefined) qs.set('skip', String(params.skip));
   if (params.limit !== undefined) qs.set('limit', String(params.limit));
   return api.get<Page<LeadList>>(`/api/v1/crm/?${qs}`);

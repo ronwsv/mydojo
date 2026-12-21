@@ -12,10 +12,10 @@ Pré-requisito: o backend já ter reiniciado com o modelo novo (o startup cria
 a tabela platform_posts; este script não faz DDL).
 
 Uso:
-    docker exec bizcore_backend python scripts/import_platform_blog_md.py --dry-run
-    docker exec bizcore_backend python scripts/import_platform_blog_md.py
+    docker exec mydojo_backend python scripts/import_platform_blog_md.py --dry-run
+    docker exec mydojo_backend python scripts/import_platform_blog_md.py
     # outra pasta:
-    docker exec bizcore_backend python scripts/import_platform_blog_md.py --dir /caminho/dos/md
+    docker exec mydojo_backend python scripts/import_platform_blog_md.py --dir /caminho/dos/md
 """
 
 import argparse

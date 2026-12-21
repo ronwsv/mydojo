@@ -89,7 +89,7 @@
       class="rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
     >
       <option value="">Todos os planos</option>
-      <option value="basic">Bazarof Complete</option>
+      <option value="basic">MyDojo Complete</option>
       <option value="standard">Profissional (legado)</option>
       <option value="pro">Escola (legado)</option>
     </select>

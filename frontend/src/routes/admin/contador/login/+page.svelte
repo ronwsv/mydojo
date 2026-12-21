@@ -27,7 +27,7 @@
 </script>
 
 <svelte:head>
-  <title>Acesso Contador — Bazarof</title>
+  <title>Acesso Contador — MyDojo</title>
 </svelte:head>
 
 <div class="min-h-screen flex items-center justify-center" style="background-color: #111827;">
@@ -41,7 +41,7 @@
         </svg>
       </div>
       <h1 class="text-xl font-bold text-white">Portal do Contador</h1>
-      <p class="mt-1 text-sm" style="color: rgba(255,255,255,0.45);">Bazarof — Acesso Parceiro</p>
+      <p class="mt-1 text-sm" style="color: rgba(255,255,255,0.45);">MyDojo — Acesso Parceiro</p>
     </div>
 
     <!-- Card -->

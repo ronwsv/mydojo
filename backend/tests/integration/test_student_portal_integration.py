@@ -10,7 +10,7 @@ Testa os endpoints HTTP reais:
   GET  /api/v1/student-portal/materials
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.integration.test_student_portal_integration -v
+  docker exec mydojo_backend python -m unittest tests.integration.test_student_portal_integration -v
 """
 
 import unittest

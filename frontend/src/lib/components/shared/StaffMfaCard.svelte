@@ -112,7 +112,7 @@
 
   function downloadBackupCodes() {
     const txt =
-      `Bazarof — códigos de recuperação MFA\n` +
+      `MyDojo — códigos de recuperação MFA\n` +
       `Usuário: ${$currentUser?.email ?? ''}\n` +
       `Gerados em: ${new Date().toLocaleString('pt-BR')}\n\n` +
       backupCodesShown.join('\n') + '\n';
@@ -120,7 +120,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `bazarof-backup-codes-${new Date().toISOString().slice(0, 10)}.txt`;
+    a.download = `mydojo-backup-codes-${new Date().toISOString().slice(0, 10)}.txt`;
     a.click();
     URL.revokeObjectURL(url);
   }

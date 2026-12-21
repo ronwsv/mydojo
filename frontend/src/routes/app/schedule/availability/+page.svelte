@@ -194,7 +194,7 @@
   }
 </script>
 
-<svelte:head><title>Disponibilidade — Bazarof</title></svelte:head>
+<svelte:head><title>Disponibilidade — MyDojo</title></svelte:head>
 
 <div class="mx-auto max-w-2xl">
 

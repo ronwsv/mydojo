@@ -5,7 +5,7 @@ Sem rede: assinatura e montagem são puras; as chamadas ao Resend usam
 httpx.MockTransport; o endpoint roda com a task do Celery substituída.
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.test_inbound_email -v
+  docker exec mydojo_backend python -m unittest tests.test_inbound_email -v
 """
 import base64
 import hashlib
@@ -65,7 +65,7 @@ class SignatureTests(unittest.TestCase):
 EMAIL = {
     "id": "e1",
     "from": "Maria <maria@exemplo.com>",
-    "to": ["contato@bazarof.com.br"],
+    "to": ["contato@mydojo.com.br"],
     "cc": [],
     "reply_to": [],
     "subject": "Dúvida <b>preço</b>",
@@ -80,15 +80,15 @@ EMAIL = {
 class PayloadTests(unittest.TestCase):
     def build(self, email=None, atts=None, skipped=None):
         return ie.build_forward_payload(
-            email or EMAIL, atts or [], skipped or [], "dest@gmail.com", "noreply@bazarof.com.br"
+            email or EMAIL, atts or [], skipped or [], "dest@gmail.com", "noreply@mydojo.com.br"
         )
 
     def test_basics(self):
         p = self.build()
         self.assertEqual(p["to"], ["dest@gmail.com"])
         self.assertEqual(p["reply_to"], ["Maria <maria@exemplo.com>"])
-        self.assertEqual(p["subject"], "[contato@bazarof.com.br] Dúvida <b>preço</b>")
-        self.assertIn("noreply@bazarof.com.br", p["from"])
+        self.assertEqual(p["subject"], "[contato@mydojo.com.br] Dúvida <b>preço</b>")
+        self.assertIn("noreply@mydojo.com.br", p["from"])
         self.assertEqual(p["headers"][ie.FORWARD_MARK_HEADER], "1")
         # Cabeçalho que nós montamos é escapado; o corpo original segue intacto.
         self.assertIn("Dúvida &lt;b&gt;preço&lt;/b&gt;", p["html"])
@@ -160,7 +160,7 @@ class ForwardTests(unittest.TestCase):
     def test_skips_our_own_forward(self):
         def handler(req, sent):
             if str(req.url).endswith("/emails/receiving/e1"):
-                return httpx.Response(200, json={**EMAIL, "headers": {"X-Bazarof-Forwarded": "1"}})
+                return httpx.Response(200, json={**EMAIL, "headers": {"X-MyDojo-Forwarded": "1"}})
             sent.append(1)
             return httpx.Response(200, json={"id": "x"})
 
@@ -178,7 +178,7 @@ class ForwardTests(unittest.TestCase):
         self.assertFalse(ctx.exception.transient)
 
     def test_refuses_forward_to_own_domain(self):
-        with _settings(INBOUND_FORWARD_TO="x@bazarof.com.br"):
+        with _settings(INBOUND_FORWARD_TO="x@mydojo.com.br"):
             with self.assertRaises(ie.ForwardError) as ctx:
                 ie.forward_received_email("e1")
         self.assertFalse(ctx.exception.transient)

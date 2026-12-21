@@ -74,7 +74,6 @@
     { href: '/admin/whatsapp',       label: 'WhatsApp',       icon: '💬' },
     { href: '/admin/notificacoes',   label: 'Notificações',   icon: '🔔' },
     { href: '/admin/blog',           label: 'Blog',           icon: '📝' },
-    { href: '/admin/leads',          label: 'Leads',          icon: '📬' },
     { href: '/admin/support',        label: 'Suporte',        icon: '🎫' },
     { href: '/admin/tasks',          label: 'Tarefas',        icon: '⚙️' },
     { href: '/admin/profile',        label: 'Perfil',         icon: '🔒' },
@@ -118,7 +117,7 @@
     <aside class="flex w-56 flex-col border-r border-gray-800 bg-gray-900">
       <div class="border-b border-gray-800 px-5 py-4">
         <p class="text-xs font-semibold uppercase tracking-widest" style="color: {kind === 'accountant' ? '#d97706' : '#818cf8'};">
-          Bazarof
+          MyDojo
         </p>
         <p class="mt-0.5 text-sm font-bold text-white">
           {kind === 'accountant' ? 'Portal Contador' : 'Painel Admin'}

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import LevelEquivalenceInfo from '$lib/components/shared/LevelEquivalenceInfo.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/stores';
   import { onMount, onDestroy } from 'svelte';
@@ -11,13 +10,13 @@
     getStudent,
     BILLING_TYPE_LABELS,
     CONTRACT_LABELS,
-    LANGUAGE_LABELS,
-    LEVEL_LABELS,
+    MODALITY_LABELS,
+    BELT_LABELS,
     type BillingType,
     type ContractType,
     type EnrollRequest,
-    type Language,
-    type LanguageLevel,
+    type Modality,
+    type Belt,
     type StudentList,
   } from '$lib/api/students';
   import { listUsers, type UserRead } from '$lib/api/users';
@@ -50,8 +49,8 @@
   let s_rg = '';
   let s_email = '';
   let s_birth = '';
-  let s_language: Language = 'english';
-  let s_level: LanguageLevel = 'A1';
+  let s_modality: Modality = 'jiu_jitsu';
+  let s_belt: Belt = 'branca';
 
   // Responsável financeiro
   let hasResponsible = false;
@@ -314,7 +313,7 @@
   function getDraft() {
     return {
       step,
-      s_name, s_phone, s_cpf, s_rg, s_email, s_birth, s_language, s_level,
+      s_name, s_phone, s_cpf, s_rg, s_email, s_birth, s_modality, s_belt,
       hasResponsible, r_name, r_cpf, r_phone, r_email,
       showAddress, a_zip, a_street, a_number, a_neighborhood, a_complement, a_city, a_state,
       m_start, m_frequency, m_contract, m_monthly_value, m_lesson_value,
@@ -342,8 +341,8 @@
       s_rg = d.s_rg ?? '';
       s_email = d.s_email ?? '';
       s_birth = d.s_birth ?? '';
-      if (d.s_language) s_language = d.s_language;
-      if (d.s_level) s_level = d.s_level;
+      if (d.s_modality) s_modality = d.s_modality;
+      if (d.s_belt) s_belt = d.s_belt;
       hasResponsible = !!d.hasResponsible;
       r_name = d.r_name ?? '';
       r_cpf = d.r_cpf ?? '';
@@ -406,7 +405,7 @@
   $: if (browser && !pendingStudent && !enrolledStudent) {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const readState = [
-      step, s_name, s_phone, s_cpf, s_email, s_birth, s_language, s_level,
+      step, s_name, s_phone, s_cpf, s_email, s_birth, s_modality, s_belt,
       hasResponsible, r_name, r_cpf, r_phone, r_email,
       showAddress, a_zip, a_street, a_number, a_neighborhood, a_complement, a_city, a_state,
       m_start, m_frequency, m_contract, m_monthly_value, m_lesson_value,
@@ -427,12 +426,12 @@
 
   // Para alunos existentes, usa os dados do aluno selecionado; para novos, usa o formulário
   $: displayLanguage = isExistingStudent
-    ? (selectedStudent ? LANGUAGE_LABELS[selectedStudent.language as Language] : '—')
-    : LANGUAGE_LABELS[s_language];
+    ? (selectedStudent ? MODALITY_LABELS[selectedStudent.modality as Modality] : '—')
+    : MODALITY_LABELS[s_modality];
 
   $: displayLevel = isExistingStudent
-    ? (selectedStudent?.level ?? '—')
-    : s_level;
+    ? (selectedStudent?.belt ?? '—')
+    : s_belt;
 
   // Valor da fatura: package = total (lesson_value × package_lessons)
   $: invoiceAmount = m_contract === 'monthly'
@@ -480,8 +479,8 @@
         cpf: isExistingStudent ? undefined : (s_cpf.replace(/\D/g, '') || undefined),
         rg: isExistingStudent ? undefined : (s_rg.trim() || undefined),
         birth_date: isExistingStudent ? undefined : (s_birth || undefined),
-        language: s_language,
-        level: s_level,
+        modality: s_modality,
+        belt: s_belt,
         // Endereço
         address_zip: a_zip.replace(/\D/g, '') || undefined,
         address_street: a_street.trim() || undefined,
@@ -623,7 +622,7 @@
 </script>
 
 <svelte:head>
-  <title>Nova Matrícula — Bazarof</title>
+  <title>Nova Matrícula — MyDojo</title>
 </svelte:head>
 
 <div class="mx-auto max-w-2xl space-y-6">
@@ -851,10 +850,10 @@
           </div>
 
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Idioma</label>
-            <select bind:value={s_language}
+            <label class="block text-sm font-medium text-gray-700 mb-1">Modalidade</label>
+            <select bind:value={s_modality}
               class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100">
-              {#each Object.entries(LANGUAGE_LABELS) as [val, label]}
+              {#each Object.entries(MODALITY_LABELS) as [val, label]}
                 <option value={val}>{label}</option>
               {/each}
             </select>
@@ -862,12 +861,11 @@
 
           <div>
             <div class="mb-1 flex items-center justify-between gap-2">
-              <label class="block text-sm font-medium text-gray-700">Nível (CEFR)</label>
-              <LevelEquivalenceInfo />
+              <label class="block text-sm font-medium text-gray-700">Faixa</label>
             </div>
-            <select bind:value={s_level}
+            <select bind:value={s_belt}
               class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100">
-              {#each Object.entries(LEVEL_LABELS) as [val, label]}
+              {#each Object.entries(BELT_LABELS) as [val, label]}
                 <option value={val}>{label}</option>
               {/each}
             </select>
@@ -1167,7 +1165,7 @@
             <p class="font-medium text-gray-800">{summary.responsavel}</p>
           </div>
           <div>
-            <p class="text-gray-500 text-xs">Idioma / Nível</p>
+            <p class="text-gray-500 text-xs">Modalidade / Faixa</p>
             <p class="font-medium text-gray-800">{summary.idioma} · {summary.nivel}</p>
           </div>
           <div>

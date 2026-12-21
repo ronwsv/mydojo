@@ -10,7 +10,7 @@ Cobre:
   - Body inteiro > 1MB
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.security.test_input_validation -v
+  docker exec mydojo_backend python -m unittest tests.security.test_input_validation -v
 """
 import json
 import unittest

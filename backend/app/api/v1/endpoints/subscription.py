@@ -259,7 +259,7 @@ async def upgrade_plan(
             billing_type=body.billing_type,
             value=amount,
             due_date=due_date,
-            description=f"Bazarof — Plano {PLAN_NAMES[body.plan.value]} ({reference_month})",
+            description=f"MyDojo — Plano {PLAN_NAMES[body.plan.value]} ({reference_month})",
             external_reference=str(platform_payment.id),
             split=build_platform_split(),
         )

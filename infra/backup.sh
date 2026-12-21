@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Backup diário de produção — rodado pelo cron /etc/cron.d/bazarof-backup (root).
+# Backup diário de produção — rodado pelo cron /etc/cron.d/mydojo-backup (root).
 #
 # O que entra (por ordem de dor se perder):
-#   - Postgres: bizcore_db (tudo da aplicação), umami e os roles (senhas SCRAM)
+#   - Postgres: mydojo_db (tudo da aplicação), umami e os roles (senhas SCRAM)
 #   - DocuSeal: SQLite (cópia consistente via backup API, com ele rodando) +
 #     anexos dos contratos assinados + docuseal.env
 #   - backend/uploads (fotos/avatares/imagens de suporte)
@@ -17,8 +17,8 @@
 # sobrevive ao rebrand dos container_name.
 #
 # Restauração (exemplo, num banco novo pra conferir antes de sobrescrever):
-#   docker compose exec -T db createdb -U bizcore restore_teste
-#   docker compose exec -T db pg_restore -U bizcore -d restore_teste < bizcore_db.dump
+#   docker compose exec -T db createdb -U mydojo restore_teste
+#   docker compose exec -T db pg_restore -U mydojo -d restore_teste < mydojo_db.dump
 
 set -euo pipefail
 
@@ -37,12 +37,12 @@ cd "$APP_DIR"
 
 compose() { docker compose --project-directory "$APP_DIR" "$@"; }
 
-compose exec -T db pg_dump -U bizcore -Fc bizcore_db > "$OUT/bizcore_db.dump"
-compose exec -T db pg_dump -U bizcore -Fc umami > "$OUT/umami.dump"
-compose exec -T db pg_dumpall -U bizcore --roles-only > "$OUT/roles.sql"
+compose exec -T db pg_dump -U mydojo -Fc mydojo_db > "$OUT/mydojo_db.dump"
+compose exec -T db pg_dump -U mydojo -Fc umami > "$OUT/umami.dump"
+compose exec -T db pg_dumpall -U mydojo --roles-only > "$OUT/roles.sql"
 
 # Dump truncado (disco cheio, container caiu no meio) não pode passar como bom.
-for db in bizcore_db umami; do
+for db in mydojo_db umami; do
     compose exec -T db pg_restore -l < "$OUT/$db.dump" > /dev/null
 done
 

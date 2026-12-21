@@ -1,4 +1,4 @@
-# Desenvolvimento local — Bazarof
+# Desenvolvimento local — MyDojo
 
 Ambiente completo na sua máquina (banco, Redis, API, worker e front) com
 `docker-compose.dev.yml`. Banco vazio, **nenhuma chave de produção**: e-mail e
@@ -16,8 +16,8 @@ WhatsApp só aparecem no log, nada é enviado a aluno.
 ## 2. Primeira vez
 
 ```powershell
-git clone git@github.com:ronwsv/mybusiness.git
-cd mybusiness
+git clone git@github.com:ronwsv/mydojo.git
+cd mydojo
 
 # variáveis de dev (arquivo fica fora do git)
 Copy-Item backend\.env.dev.example backend\.env.dev
@@ -45,7 +45,7 @@ As tabelas são criadas sozinhas quando o backend sobe.
 |---|---|
 | Sistema (front) | http://localhost:5173 — login `admin@demo.com` / `Demo@2025#` |
 | API + Swagger | http://localhost:8000/docs |
-| Banco (DBeaver etc.) | `localhost:5433`, banco `bazarof_dev`, usuário `bazarof`, senha `bazarof_dev` |
+| Banco (DBeaver etc.) | `localhost:5433`, banco `mydojo_dev`, usuário `mydojo`, senha `mydojo_dev` |
 
 Super-admin (painel `/admin`): `docker compose -f docker-compose.dev.yml exec backend python scripts/create_superadmin.py`
 
@@ -92,7 +92,7 @@ testes) — não é problema do ambiente.
 1. Trabalhe numa branch e dê push para o GitHub.
 2. Merge no `master`.
 3. No servidor: `git pull` e depois
-   - backend/worker/beat: `docker restart bizcore_backend bizcore_worker bizcore_beat`
-   - front: `docker exec bizcore_frontend npm run build` **e só depois que terminar** `docker restart bizcore_frontend`
+   - backend/worker/beat: `docker restart mydojo_backend mydojo_worker mydojo_beat`
+   - front: `docker exec mydojo_frontend npm run build` **e só depois que terminar** `docker restart mydojo_frontend`
 
 **Não edite código direto no servidor** — foi assim que o GitHub ficou 3 meses atrás da produção.

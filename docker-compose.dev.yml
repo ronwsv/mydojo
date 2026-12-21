@@ -1,4 +1,4 @@
-# Ambiente de DESENVOLVIMENTO LOCAL do Bazarof.
+# Ambiente de DESENVOLVIMENTO LOCAL do MyDojo.
 #
 #   docker compose -f docker-compose.dev.yml up -d
 #
@@ -11,22 +11,22 @@
 #   - sem beat, WAHA, DocuSeal e Umami (ver DESENVOLVIMENTO.md)
 #
 # Nome de projeto próprio: nunca reaproveita containers/volumes de produção.
-name: bazarof-dev
+name: mydojo-dev
 
 services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: bazarof
-      POSTGRES_PASSWORD: bazarof_dev
-      POSTGRES_DB: bazarof_dev
+      POSTGRES_USER: mydojo
+      POSTGRES_PASSWORD: mydojo_dev
+      POSTGRES_DB: mydojo_dev
     ports:
       # 5433 pra não colidir com um Postgres instalado na máquina.
       - '127.0.0.1:5433:5432'
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U bazarof -d bazarof_dev']
+      test: ['CMD-SHELL', 'pg_isready -U mydojo -d mydojo_dev']
       interval: 5s
       timeout: 5s
       retries: 10
@@ -46,7 +46,7 @@ services:
     env_file:
       - ./backend/.env.dev
     environment:
-      DATABASE_URL: postgresql://bazarof:bazarof_dev@db:5432/bazarof_dev
+      DATABASE_URL: postgresql://mydojo:mydojo_dev@db:5432/mydojo_dev
       REDIS_URL: redis://redis:6379/0
       ENVIRONMENT: development
       # Docker Desktop no Windows não repassa eventos de arquivo do bind mount;
@@ -69,7 +69,7 @@ services:
     env_file:
       - ./backend/.env.dev
     environment:
-      DATABASE_URL: postgresql://bazarof:bazarof_dev@db:5432/bazarof_dev
+      DATABASE_URL: postgresql://mydojo:mydojo_dev@db:5432/mydojo_dev
       REDIS_URL: redis://redis:6379/0
       ENVIRONMENT: development
     volumes:

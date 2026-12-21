@@ -135,7 +135,7 @@
   }
 </script>
 
-<svelte:head><title>Importar contrato — Bazarof</title></svelte:head>
+<svelte:head><title>Importar contrato — MyDojo</title></svelte:head>
 
 <div class="mx-auto max-w-3xl space-y-6">
 

@@ -16,25 +16,25 @@ x-log-config: &log-config
       max-size: '10m'
       max-file: '5'
 
-# C1 (checklist-maturidade-bazarof.md): senhas do banco/Redis vêm do .env da
+# C1 (checklist-maturidade-sistema.md): senhas do banco/Redis vêm do .env da
 # raiz — estavam inline num arquivo versionado no GitHub. `:?` faz o compose
 # RECUSAR subir sem a variável definida (fail-closed). Usar só letras/números
 # na senha: ela entra na URL de conexão sem escape (@ : / # quebram a URL).
-x-db-url: &db-url postgresql://bizcore:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env da raiz}@db:5432/bizcore_db
+x-db-url: &db-url postgresql://mydojo:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env da raiz}@db:5432/mydojo_db
 x-redis-url: &redis-url redis://:${REDIS_PASSWORD:?defina REDIS_PASSWORD no .env da raiz}@redis:6379/0
 
 services:
   db:
     <<: *log-config
     image: postgres:16-alpine
-    container_name: bizcore_db
+    container_name: mydojo_db
     restart: unless-stopped
     environment:
-      POSTGRES_USER: bizcore
+      POSTGRES_USER: mydojo
       # POSTGRES_PASSWORD só vale no primeiro initdb do volume; num banco JÁ
       # criado a troca é com ALTER USER — runbook em infra/C1-BANCO-REDIS-LOCKDOWN.md.
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env da raiz}
-      POSTGRES_DB: bizcore_db
+      POSTGRES_DB: mydojo_db
     ports:
       # Bind em localhost: o Docker publica por DNAT/forward e ignora o ufw —
       # sem o 127.0.0.1 o Postgres fica acessível da internet (achado C1).
@@ -42,7 +42,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U bizcore']
+      test: ['CMD-SHELL', 'pg_isready -U mydojo']
       interval: 10s
       timeout: 5s
       retries: 5
@@ -50,7 +50,7 @@ services:
   redis:
     <<: *log-config
     image: redis:7-alpine
-    container_name: bizcore_redis
+    container_name: mydojo_redis
     restart: unless-stopped
     # C1: Redis na internet sem senha = qualquer um lê as chaves (blacklist,
     # rate limit) e enfileira tasks. requirepass vem do .env da raiz.
@@ -73,7 +73,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: bizcore_backend
+    container_name: mydojo_backend
     restart: unless-stopped
     ports:
       # Bind em localhost: Caddy é o único que acessa externamente.
@@ -82,12 +82,12 @@ services:
       - ./backend/.env
     environment:
       # RLS fase 1 (infra/RLS-FASE1-SERVIDOR.md): APP_DATABASE_URL no .env da raiz liga o papel
-      # bazarof_app (sem superuser). Vazio = continua como bizcore (comportamento anterior).
-      DATABASE_URL: ${APP_DATABASE_URL:-postgresql://bizcore:${POSTGRES_PASSWORD}@db:5432/bizcore_db}
+      # mydojo_app (sem superuser). Vazio = continua como mydojo (comportamento anterior).
+      DATABASE_URL: ${APP_DATABASE_URL:-postgresql://mydojo:${POSTGRES_PASSWORD}@db:5432/mydojo_db}
       MIGRATION_DATABASE_URL: *db-url
       REDIS_URL: *redis-url
-      ALLOWED_ORIGINS: '["https://bazarof.com.br","https://www.bazarof.com.br","http://localhost:5173","http://localhost:5174","http://127.0.0.1:5173","http://127.0.0.1:5174"]'
-      SUPPORT_EMAIL: contato.bazarof@gmail.com
+      ALLOWED_ORIGINS: '["https://mydojo.com.br","https://www.mydojo.com.br","http://localhost:5173","http://localhost:5174","http://127.0.0.1:5173","http://127.0.0.1:5174"]'
+      SUPPORT_EMAIL: contato.mydojo@gmail.com
     depends_on:
       db:
         condition: service_healthy
@@ -102,13 +102,13 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: bizcore_worker
+    container_name: mydojo_worker
     restart: unless-stopped
     command: celery -A app.worker.celery_app worker --loglevel=info
     env_file:
       - ./backend/.env
     environment:
-      DATABASE_URL: ${APP_DATABASE_URL:-postgresql://bizcore:${POSTGRES_PASSWORD}@db:5432/bizcore_db}
+      DATABASE_URL: ${APP_DATABASE_URL:-postgresql://mydojo:${POSTGRES_PASSWORD}@db:5432/mydojo_db}
       REDIS_URL: *redis-url
     depends_on:
       db:
@@ -125,14 +125,14 @@ services:
   # container (não suja o bind-mount) — perder ele num recreate é inofensivo.
   beat:
     <<: *log-config
-    image: mybusiness-worker
-    container_name: bizcore_beat
+    image: mydojo-worker
+    container_name: mydojo_beat
     restart: unless-stopped
     command: celery -A app.worker.celery_app beat --loglevel=info --schedule /tmp/celerybeat-schedule
     env_file:
       - ./backend/.env
     environment:
-      DATABASE_URL: ${APP_DATABASE_URL:-postgresql://bizcore:${POSTGRES_PASSWORD}@db:5432/bizcore_db}
+      DATABASE_URL: ${APP_DATABASE_URL:-postgresql://mydojo:${POSTGRES_PASSWORD}@db:5432/mydojo_db}
       REDIS_URL: *redis-url
     depends_on:
       redis:
@@ -143,7 +143,7 @@ services:
   frontend:
     <<: *log-config
     image: node:20-alpine
-    container_name: bizcore_frontend
+    container_name: mydojo_frontend
     working_dir: /app
     restart: unless-stopped
     ports:
@@ -157,12 +157,12 @@ services:
     # Sem dev mode = sem <script> inline injetado pelo Vite = passa pela CSP.
     command: sh -c "npm install && ([ -d build ] || npm run build) && node build/"
     environment:
-      VITE_API_BASE_URL: https://api.bazarof.com.br
+      VITE_API_BASE_URL: https://api.mydojo.com.br
       # Leitura do blog no SSR (/blog, sitemap, RSS, llms.txt) pela rede interna
       # do compose, sem dar a volta por Caddy/internet. Lida em runtime
       # ($env/dynamic/private): mudar exige recriar o container, não rebuild.
       API_INTERNAL_URL: http://backend:8000
-      ORIGIN: https://bazarof.com.br
+      ORIGIN: https://mydojo.com.br
       HOST: 0.0.0.0
       PORT: '3000'
     depends_on:
@@ -171,7 +171,7 @@ services:
   waha:
     <<: *log-config
     image: devlikeapro/waha:latest
-    container_name: bizcore_waha
+    container_name: mydojo_waha
     restart: unless-stopped
     environment:
       WHATSAPP_API_KEY: ${WAHA_API_KEY}
@@ -181,19 +181,19 @@ services:
     expose:
       - '3000'
 
-  # Analytics self-hosted. Servido pelo Caddy em bazarof.com.br/stats — no
+  # Analytics self-hosted. Servido pelo Caddy em mydojo.com.br/stats — no
   # MESMO origin do site de propósito: o script de tracking vira 'self' e a
   # CSP continua fechada, sem exceção para domínio de terceiro. Cookieless,
   # então também não exige banner de consentimento nem novo operador na
   # política de privacidade.
   #
   # Banco: database 'umami' dedicado, com papel próprio que NÃO tem CONNECT
-  # em bizcore_db (revogado do PUBLIC). Reaproveita a instância Postgres em
+  # em mydojo_db (revogado do PUBLIC). Reaproveita a instância Postgres em
   # vez de subir outra.
   umami:
     <<: *log-config
     image: ghcr.io/umami-software/umami:postgresql-v2.15.1
-    container_name: bizcore_umami
+    container_name: mydojo_umami
     restart: unless-stopped
     ports:
       - '127.0.0.1:3091:3000'
@@ -214,7 +214,7 @@ services:
     build:
       context: .
       dockerfile: docuseal.Dockerfile
-    container_name: bizcore_docuseal
+    container_name: mydojo_docuseal
     restart: unless-stopped
     ports:
       - '127.0.0.1:3090:3000'

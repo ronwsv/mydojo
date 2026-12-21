@@ -1,5 +1,5 @@
 <!--
-  Editor de artigo do blog da plataforma (bazarof.com.br/blog).
+  Editor de artigo do blog da plataforma (mydojo.com.br/blog).
   Porte do editor das escolas (/app/artigos/[id]) para o painel super-admin:
   mesmo checklist de SEO/GEO, FAQ, capa e pré-visualização, mais o autor.
 -->
@@ -418,7 +418,7 @@
                       {#if coverUrl}
                         <img src={coverUrl} alt={coverAlt} class="mt-8 aspect-[1200/630] w-full rounded-2xl object-cover" />
                       {/if}
-                      <div class="prose-bazarof mt-8">{@html previewHtml}</div>
+                      <div class="prose-mydojo mt-8">{@html previewHtml}</div>
                       {#if faq.some((f) => f.q.trim() && f.a.trim())}
                         <h2 class="mt-12 text-2xl font-semibold text-white">Perguntas frequentes</h2>
                         {#each faq.filter((f) => f.q.trim() && f.a.trim()) as item}

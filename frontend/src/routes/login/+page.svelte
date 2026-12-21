@@ -55,7 +55,7 @@
 </script>
 
 <svelte:head>
-  <title>Login — Bazarof</title>
+  <title>Login — MyDojo</title>
 </svelte:head>
 
 <div class="flex min-h-screen">
@@ -68,10 +68,10 @@
     <a href="/" class="flex items-center gap-3">
       <div class="flex h-9 w-9 items-center justify-center rounded-xl p-1"
            style="background-color: #f07b30;">
-        <img src="/logo.svg" alt="Bazarof" class="h-full w-full object-contain"/>
+        <img src="/logo.svg" alt="MyDojo" class="h-full w-full object-contain"/>
       </div>
       <span class="text-lg tracking-tight text-white">
-        <span class="font-bold">Bazarof</span>
+        <span class="font-bold">MyDojo</span>
       </span>
     </a>
 
@@ -82,7 +82,7 @@
         Foque no que faz de melhor.
       </h2>
       <p class="mt-4 text-base leading-relaxed" style="color: rgba(255,255,255,0.65);">
-        Gestão completa de alunos, agenda, finanças e site vitrine — tudo em um só lugar para professores de idiomas.
+        Gestão completa de alunos, turmas, finanças e site vitrine — tudo em um só lugar para sua academia.
       </p>
 
       <!-- Três pilares da plataforma -->
@@ -107,7 +107,7 @@
 
     <!-- Rodapé do painel -->
     <p class="text-xs" style="color: rgba(255,255,255,0.3);">
-      © {new Date().getFullYear()} Bazarof — Plataforma para professores de idiomas
+      © {new Date().getFullYear()} MyDojo — Gestão para academias de artes marciais
     </p>
   </div>
 
@@ -118,10 +118,10 @@
     <a href="/" class="mb-8 flex items-center gap-2.5 lg:hidden">
       <div class="flex h-9 w-9 items-center justify-center rounded-xl p-1"
            style="background-color: #f07b30;">
-        <img src="/logo.svg" alt="Bazarof" class="h-full w-full object-contain"/>
+        <img src="/logo.svg" alt="MyDojo" class="h-full w-full object-contain"/>
       </div>
       <span class="text-xl tracking-tight text-gray-900">
-        <span class="font-bold">Bazarof</span>
+        <span class="font-bold">MyDojo</span>
       </span>
     </a>
 

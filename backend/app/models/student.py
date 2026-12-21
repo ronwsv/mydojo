@@ -10,23 +10,31 @@ if TYPE_CHECKING:
     from app.models.user import User
 
 
-class Language(str, Enum):
-    ENGLISH = "english"
-    SPANISH = "spanish"
-    FRENCH = "french"
-    GERMAN = "german"
-    ITALIAN = "italian"
-    PORTUGUESE = "portuguese"
+class Modality(str, Enum):
+    JIU_JITSU = "jiu_jitsu"
+    JUDO = "judo"
+    KARATE = "karate"
+    MUAY_THAI = "muay_thai"
+    TAEKWONDO = "taekwondo"
+    BOXE = "boxe"
+    MMA = "mma"
+    KUNG_FU = "kung_fu"
+    CAPOEIRA = "capoeira"
     OTHER = "other"
 
 
-class LanguageLevel(str, Enum):
-    A1 = "A1"
-    A2 = "A2"
-    B1 = "B1"
-    B2 = "B2"
-    C1 = "C1"
-    C2 = "C2"
+class Belt(str, Enum):
+    # shortcut: lista única de cores para todas as artes; trocar por tabela de graduação configurável por escola
+    BRANCA = "branca"
+    CINZA = "cinza"
+    AMARELA = "amarela"
+    LARANJA = "laranja"
+    VERDE = "verde"
+    AZUL = "azul"
+    ROXA = "roxa"
+    VERMELHA = "vermelha"
+    MARROM = "marrom"
+    PRETA = "preta"
 
 
 class ContractType(str, Enum):
@@ -44,7 +52,7 @@ class StudentStatus(str, Enum):
 
 class Student(SQLModel, table=True):
     """
-    Aluno vinculado a um tenant da plataforma My Business.
+    Aluno vinculado a um tenant da plataforma MyDojo.
     Isolamento total por tenant_id — nunca expor dados entre tenants.
     """
 
@@ -62,10 +70,10 @@ class Student(SQLModel, table=True):
     avatar_url: Optional[str] = None
     birth_date: Optional[date] = None
 
-    # Idioma e nível
-    language: Language = Field(default=Language.ENGLISH)
-    level: LanguageLevel = Field(default=LanguageLevel.A1)
-    level_updated_at: Optional[datetime] = None  # Para rastrear evolução
+    # Modalidade e graduação
+    modality: Modality = Field(default=Modality.JIU_JITSU)
+    belt: Belt = Field(default=Belt.BRANCA)
+    belt_updated_at: Optional[datetime] = None  # Para rastrear evolução
 
     # Contrato
     contract_type: ContractType = Field(default=ContractType.MONTHLY)

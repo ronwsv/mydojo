@@ -259,13 +259,13 @@
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="mb-1 block text-xs font-semibold text-gray-600">Nível antes (CEFR)</label>
-            <input type="text" bind:value={form.level_before} placeholder="A2"
+            <label class="mb-1 block text-xs font-semibold text-gray-600">Faixa antes</label>
+            <input type="text" bind:value={form.level_before} placeholder="Branca"
               class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"/>
           </div>
           <div>
-            <label class="mb-1 block text-xs font-semibold text-gray-600">Nível depois (CEFR)</label>
-            <input type="text" bind:value={form.level_after} placeholder="B2"
+            <label class="mb-1 block text-xs font-semibold text-gray-600">Faixa depois</label>
+            <input type="text" bind:value={form.level_after} placeholder="Azul"
               class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"/>
           </div>
         </div>

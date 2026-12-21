@@ -1,9 +1,8 @@
 <script lang="ts">
-  import LevelEquivalenceInfo from '$lib/components/shared/LevelEquivalenceInfo.svelte';
   import { createEventDispatcher } from 'svelte';
   import {
-    createStudent, updateStudent,
-    type StudentRead, type Language, type LanguageLevel, type ContractType,
+    createStudent, updateStudent, MODALITY_LABELS, BELT_LABELS,
+    type StudentRead, type Modality, type Belt, type ContractType,
   } from '$lib/api/students';
   import { LEGAL_DEFAULT_POLICY } from '$lib/util/billing-policy';
   import { isBillingValid } from '$lib/util/student-billing';
@@ -21,8 +20,8 @@
     email: '',
     phone: '',
     birth_date: '',
-    language: 'english' as Language,
-    level: 'A1' as LanguageLevel,
+    modality: 'jiu_jitsu' as Modality,
+    belt: 'branca' as Belt,
     contract_type: 'monthly' as ContractType,
     monthly_value: '',
     lesson_value: '',
@@ -57,8 +56,8 @@
     email:             editingStudent.email ?? '',
     phone:             editingStudent.phone ?? '',
     birth_date:        editingStudent.birth_date ?? '',
-    language:          editingStudent.language,
-    level:             editingStudent.level,
+    modality:          editingStudent.modality,
+    belt:             editingStudent.belt,
     contract_type:     editingStudent.contract_type,
     monthly_value:     editingStudent.monthly_value ? String(editingStudent.monthly_value) : '',
     lesson_value:      editingStudent.lesson_value ? String(editingStudent.lesson_value) : '',
@@ -196,8 +195,8 @@
         email:            form.email || undefined,
         phone:            form.phone || undefined,
         birth_date:       form.birth_date || undefined,
-        language:         form.language,
-        level:            form.level,
+        modality:         form.modality,
+        belt:            form.belt,
         contract_type:    form.contract_type,
         monthly_value:    form.monthly_value ? Number(form.monthly_value) : undefined,
         lesson_value:     form.lesson_value ? Number(form.lesson_value) : undefined,
@@ -286,27 +285,22 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label class="block text-sm font-medium text-gray-700">Idioma</label>
-          <select bind:value={form.language}
+          <label class="block text-sm font-medium text-gray-700">Modalidade</label>
+          <select bind:value={form.modality}
             class="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
-            <option value="english">Inglês</option>
-            <option value="spanish">Espanhol</option>
-            <option value="french">Francês</option>
-            <option value="german">Alemão</option>
-            <option value="italian">Italiano</option>
-            <option value="portuguese">Português</option>
-            <option value="other">Outro</option>
+            {#each Object.entries(MODALITY_LABELS) as [val, label]}
+              <option value={val}>{label}</option>
+            {/each}
           </select>
         </div>
         <div>
           <div class="flex items-center justify-between gap-2">
-            <label class="block text-sm font-medium text-gray-700">Nível (CEFR)</label>
-            <LevelEquivalenceInfo />
+            <label class="block text-sm font-medium text-gray-700">Faixa</label>
           </div>
-          <select bind:value={form.level}
+          <select bind:value={form.belt}
             class="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
-            {#each ['A1','A2','B1','B2','C1','C2'] as lvl}
-              <option value={lvl}>{lvl}</option>
+            {#each Object.entries(BELT_LABELS) as [val, label]}
+              <option value={val}>{label}</option>
             {/each}
           </select>
         </div>
@@ -568,7 +562,7 @@
 
 {#if showIncompleteWarning}
   <!-- Confirmação ao salvar edição com dados de cobrança incompletos.
-       Evita travar o owner em fricção (caso real Bazarof: alunos legados sem
+       Evita travar o owner em fricção (caso real MyDojo: alunos legados sem
        CPF/endereço completos quebravam o save porque canSave bloqueava o botão). -->
   <div class="fixed inset-0 z-[60] flex items-end justify-center bg-black/40 sm:items-center sm:p-4">
     <div class="flex w-full flex-col overflow-hidden bg-white shadow-2xl

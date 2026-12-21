@@ -29,7 +29,7 @@ export async function GET({ fetch }) {
     <title>Blog do ${esc(SITE_NAME)}</title>
     <link>${SITE_URL}/blog</link>
     <atom:link href="${SITE_URL}/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Textos práticos sobre a parte administrativa de dar aula de idiomas: cobrança, contratos, agenda e previsibilidade.</description>
+    <description>Textos práticos sobre a gestão de academias de artes marciais: cobrança, contratos, turmas e previsibilidade.</description>
     <language>pt-BR</language>${posts.length ? `
     <lastBuildDate>${rfc822(posts[0].content_updated_at ?? posts[0].published_at)}</lastBuildDate>` : ''}
 ${items.join('\n')}

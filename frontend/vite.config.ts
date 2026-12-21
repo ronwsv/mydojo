@@ -8,9 +8,9 @@ export default defineConfig({
     // Hosts permitidos no dev server (Vite bloqueia por DNS rebinding por padrão).
     // Inclui o domínio público + IP do servidor pra dev e produção (atrás do Caddy).
     allowedHosts: [
-      'bazarof.com.br',
-      'www.bazarof.com.br',
-      '.bazarof.com.br',           // wildcard → subdomínios futuros (escola1, escola2...)
+      'mydojo.com.br',
+      'www.mydojo.com.br',
+      '.mydojo.com.br',           // wildcard → subdomínios futuros (escola1, escola2...)
       'localhost',
       '127.0.0.1',
       '187.127.251.125',

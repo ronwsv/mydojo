@@ -62,7 +62,7 @@ def _send_verification_email(user: User) -> None:
     link = f"{settings.APP_BASE_URL}/verify-email?token={token}"
     html = f"""
     <p>Olá, <strong>{html_escape(user.full_name)}</strong>!</p>
-    <p>Obrigado por criar sua conta no <strong>Bazarof</strong>. Para ativar seu acesso, confirme seu e-mail clicando no botão abaixo:</p>
+    <p>Obrigado por criar sua conta no <strong>MyDojo</strong>. Para ativar seu acesso, confirme seu e-mail clicando no botão abaixo:</p>
     <div style="margin:32px 0;text-align:center;">
       <a href="{link}" style="background-color:#1e3a5f;color:white;padding:12px 28px;border-radius:8px;font-weight:600;text-decoration:none;font-size:15px;">
         Verificar e-mail
@@ -79,7 +79,7 @@ def _send_verification_email(user: User) -> None:
     """
     email_service.send_raw(
         to=user.email,
-        subject="Bazarof — Confirme seu e-mail para ativar sua conta",
+        subject="MyDojo — Confirme seu e-mail para ativar sua conta",
         html=html,
     )
 
@@ -584,7 +584,7 @@ def verify_email(token: str, session: SessionDep):
         session.commit()
         session.refresh(user)
 
-        # Boas-vindas do Bazarof para o owner. Disparado só uma vez por user
+        # Boas-vindas do MyDojo para o owner. Disparado só uma vez por user
         # (no momento que confirma o e-mail) e best-effort: falhas viram log
         # warning e não bloqueiam o login. Dedup natural pelo ref_id=user.id.
         if user.role == UserRole.OWNER and user.tenant_id:
@@ -606,7 +606,7 @@ def verify_email(token: str, session: SessionDep):
                             owner_name=user.full_name,
                             tenant_name=tenant.name,
                             app_url=settings.APP_BASE_URL,
-                            support_email=settings.SUPPORT_EMAIL or "suporte@bazarof.com.br",
+                            support_email=settings.SUPPORT_EMAIL or "suporte@mydojo.com.br",
                         )
                         session.add(NotificationLog(
                             tenant_id=tenant.id,
@@ -716,7 +716,7 @@ def forgot_password(request: Request, payload: ForgotPasswordRequest, session: S
 
         html = f"""
         <p>Olá, <strong>{user.full_name}</strong>!</p>
-        <p>Recebemos uma solicitação para redefinir a senha da sua conta no <strong>Bazarof</strong>.</p>
+        <p>Recebemos uma solicitação para redefinir a senha da sua conta no <strong>MyDojo</strong>.</p>
         <div style="margin:24px 0;text-align:center;">
           <span style="font-size:36px;font-weight:bold;letter-spacing:8px;color:#1e3a5f;">{code}</span>
         </div>
@@ -727,7 +727,7 @@ def forgot_password(request: Request, payload: ForgotPasswordRequest, session: S
         """
         email_service.send_raw(
             to=user.email,
-            subject="Bazarof — Código para redefinir sua senha",
+            subject="MyDojo — Código para redefinir sua senha",
             html=html,
         )
 

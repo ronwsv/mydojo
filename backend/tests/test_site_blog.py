@@ -1,7 +1,7 @@
 """
 Testes do app.services.site_blog — slug, Markdown seguro, JSON-LD, sitemap/RSS.
 
-Roda com: docker exec bizcore_backend python -m unittest tests.test_site_blog -v
+Roda com: docker exec mydojo_backend python -m unittest tests.test_site_blog -v
 """
 
 import json

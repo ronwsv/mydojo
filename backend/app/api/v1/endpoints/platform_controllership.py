@@ -2,7 +2,7 @@
 Módulo Controladoria da Plataforma — acesso cross-tenant para contadores.
 
 Acesso:
-  - DRE/despesas da plataforma (financeiro da Bazarof): SUPERADMIN apenas.
+  - DRE/despesas da plataforma (financeiro da MyDojo): SUPERADMIN apenas.
   - DRE/financeiro por escola (/controllership/tenant/{id}/*): PlatformAccountant
     restrito às escolas a que tem vínculo ativo, OU SUPERADMIN.
 
@@ -223,7 +223,7 @@ def _platform_dre(year: int, month: int, session) -> PlatformDREMonth:
     )
 
 
-# O DRE da plataforma (MRR vs. despesas da Bazarof) é financeiro da empresa-mãe
+# O DRE da plataforma (MRR vs. despesas da MyDojo) é financeiro da empresa-mãe
 # — exclusivo dos sócios. Contador parceiro NÃO acessa: ele só vê o DRE das
 # escolas a que está vinculado, via /controllership/tenant/{id}/dre.
 @router.get("/controllership/dre", response_model=PlatformDREMonth)

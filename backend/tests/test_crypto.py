@@ -1,7 +1,7 @@
 """
 Testes do app.core.crypto — encrypt/decrypt round-trip e tamper detection.
 
-Roda com: docker exec bizcore_backend python -m unittest tests.test_crypto -v
+Roda com: docker exec mydojo_backend python -m unittest tests.test_crypto -v
 """
 
 import os

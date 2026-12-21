@@ -6,7 +6,7 @@
     listNotes, createNote, deleteNote,
     listMaterials, createMaterial, deleteMaterial,
     setPortalAccess, revokePortalAccess,
-    LANGUAGE_LABELS, CONTRACT_LABELS, STATUS_LABELS,
+    MODALITY_LABELS, CONTRACT_LABELS, STATUS_LABELS,
     type StudentRead, type StudentNote, type StudentMaterial, type StudentStatus, type StudentList,
   } from '$lib/api/students';
   import {
@@ -364,8 +364,8 @@
     { label: 'CPF',          value: formatCpf(student.cpf) },
     { label: 'Endereço',     value: formatAddressShort(student) },
     { label: 'Nascimento',   value: formatDate(student.birth_date) },
-    { label: 'Idioma',       value: LANGUAGE_LABELS[student.language] },
-    { label: 'Nível',        value: student.level },
+    { label: 'Modalidade',       value: MODALITY_LABELS[student.modality] },
+    { label: 'Faixa',        value: student.belt },
     { label: 'Contrato',     value: CONTRACT_LABELS[student.contract_type] },
     { label: 'Valor',        value: formatValue(student) },
     { label: 'Dia cobrança', value: student.contract_type === 'monthly' ? `Dia ${student.billing_day}` : '—' },

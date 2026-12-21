@@ -2,7 +2,7 @@
 Testes do módulo app.core.timezone.
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.test_timezone -v
+  docker exec mydojo_backend python -m unittest tests.test_timezone -v
 """
 import unittest
 from datetime import date, datetime, time, timezone

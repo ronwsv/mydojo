@@ -37,7 +37,7 @@
     },
     {
       q: 'Preciso de uma conta Asaas para receber dos meus alunos?',
-      a: 'Sim. O Bazarof é multi-tenant: você conecta sua própria conta Asaas e recebe direto. Não há repasse pela plataforma — taxas Asaas vão direto para você.',
+      a: 'Sim. O MyDojo é multi-tenant: você conecta sua própria conta Asaas e recebe direto. Não há repasse pela plataforma — taxas Asaas vão direto para você.',
     },
     {
       q: 'O preço vai mudar?',
@@ -55,8 +55,8 @@
 </script>
 
 <SeoHead
-  title="Preços do Bazarof — R$ 97/mês, alunos ilimitados"
-  description="Plano Bazarof Professor por R$ 97/mês, sem cobrança por aluno. Site, contratos, cobrança, agenda e portal do aluno inclusos. 7 dias grátis, sem cartão."
+  title="Preços do MyDojo — R$ 97/mês, alunos ilimitados"
+  description="Plano MyDojo Professor por R$ 97/mês, sem cobrança por aluno. Site, contratos, cobrança, agenda e portal do aluno inclusos. 7 dias grátis, sem cartão."
   path="/precos"
   {schemas}
 />
@@ -70,7 +70,7 @@
       Um plano. Tudo incluso.
     </h1>
     <p class="mx-auto mt-4 max-w-xl text-base text-white/60">
-      Um único aluno cobrado automaticamente pelo Bazarof já paga o plano do mês inteiro. 7 dias grátis, sem cartão de crédito.
+      Um único aluno cobrado automaticamente pelo MyDojo já paga o plano do mês inteiro. 7 dias grátis, sem cartão de crédito.
     </p>
   </header>
 
@@ -179,7 +179,7 @@
     </a>
     <p class="mt-3 text-xs text-white/40">
       Tem dúvidas? <a href="/faq" class="text-accent-400 hover:underline">Veja a FAQ</a> ou
-      <a href="/sobre" class="text-accent-400 hover:underline">leia sobre o Bazarof</a>.
+      <a href="/sobre" class="text-accent-400 hover:underline">leia sobre o MyDojo</a>.
     </p>
   </section>
 

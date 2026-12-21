@@ -1,4 +1,4 @@
-# Matriz de permissões (RBAC) — Bazarof
+# Matriz de permissões (RBAC) — MyDojo
 
 > Fonte da verdade: o código. Guardas em [`backend/app/api/deps.py`](../backend/app/api/deps.py)
 > (`OwnerOrAdmin`, `FinancialReader`, `StaffUser`) e dependência por router em

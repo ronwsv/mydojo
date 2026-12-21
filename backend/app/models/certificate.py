@@ -23,7 +23,7 @@ class Certificate(SQLModel, table=True):
     # Snapshot dos dados no momento da emissão (editáveis antes de gerar)
     student_name: str
     course_name: str       # ex: "Inglês"
-    level: str             # ex: "B1"
+    belt: str             # ex: "B1"
     issued_by: str         # professor ou razao_social da escola
 
     course_start: date

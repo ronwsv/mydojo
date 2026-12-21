@@ -1,6 +1,6 @@
-# Infra — Caddy + HTTPS para `bazarof.com.br`
+# Infra — Caddy + HTTPS para `mydojo.com.br`
 
-Esta pasta tem tudo pra colocar o Bazarof atrás de um reverse proxy com
+Esta pasta tem tudo pra colocar o MyDojo atrás de um reverse proxy com
 HTTPS automático via Caddy.
 
 ## Arquivos
@@ -27,9 +27,9 @@ docuseal    IN A    187.127.251.125
 
 **Validar propagação** (de qualquer máquina):
 ```bash
-dig +short bazarof.com.br
-dig +short api.bazarof.com.br
-dig +short docuseal.bazarof.com.br
+dig +short mydojo.com.br
+dig +short api.mydojo.com.br
+dig +short docuseal.mydojo.com.br
 ```
 
 Cada uma tem que retornar `187.127.251.125`. Se não voltar, espere mais (até 2h).
@@ -37,7 +37,7 @@ Cada uma tem que retornar `187.127.251.125`. Se não voltar, espere mais (até 2
 ### 2. Instalar Caddy
 
 ```bash
-sudo bash /var/www/mybusiness/infra/install_caddy.sh
+sudo bash /var/www/mydojo/infra/install_caddy.sh
 ```
 
 O script:
@@ -49,9 +49,9 @@ O script:
 ### 3. Validar HTTPS
 
 ```bash
-curl -I https://bazarof.com.br
-curl -I https://api.bazarof.com.br
-curl -I https://docuseal.bazarof.com.br
+curl -I https://mydojo.com.br
+curl -I https://api.mydojo.com.br
+curl -I https://docuseal.mydojo.com.br
 ```
 
 Primeira request demora ~30s (Caddy negocia cert Let's Encrypt). Depois é rápido.
@@ -65,7 +65,7 @@ Veja [env.patch.md](env.patch.md). Resumo:
 #   APP_BASE_URL, PUBLIC_API_URL, BASE_DOMAIN, DOCUSEAL_PUBLIC_URL, RESEND_FROM_ADDRESS
 
 # Recreate (env_file só carrega na criação, não em restart):
-cd /var/www/mybusiness
+cd /var/www/mydojo
 docker compose up -d --force-recreate
 ```
 
@@ -74,32 +74,32 @@ O `docker-compose.override.yml` é carregado automaticamente — passa as portas
 
 ### 5. Testes ponta-a-ponta
 
-- [ ] `https://bazarof.com.br` abre a landing
-- [ ] `https://bazarof.com.br/login` faz login do owner (admin@demo.com)
-- [ ] `https://bazarof.com.br/admin/login` faz login do super-admin
-- [ ] `https://bazarof.com.br/demo` mostra site vitrine (path-based)
-- [ ] `https://bazarof.com.br/demo/portal/login` portal aluno
-- [ ] `https://api.bazarof.com.br/openapi.json` retorna JSON
-- [ ] `https://docuseal.bazarof.com.br` abre admin do DocuSeal
+- [ ] `https://mydojo.com.br` abre a landing
+- [ ] `https://mydojo.com.br/login` faz login do owner (admin@demo.com)
+- [ ] `https://mydojo.com.br/admin/login` faz login do super-admin
+- [ ] `https://mydojo.com.br/demo` mostra site vitrine (path-based)
+- [ ] `https://mydojo.com.br/demo/portal/login` portal aluno
+- [ ] `https://api.mydojo.com.br/openapi.json` retorna JSON
+- [ ] `https://docuseal.mydojo.com.br` abre admin do DocuSeal
 
 ### 6. Atualizar webhook do Asaas (cada escola)
 
 Após HTTPS funcionar, em cada escola conectada ao Asaas:
 - Painel da escola → Configurações → Financeiro → copiar **nova URL de webhook**
-  (vai aparecer como `https://api.bazarof.com.br/...` automaticamente porque
+  (vai aparecer como `https://api.mydojo.com.br/...` automaticamente porque
   `PUBLIC_API_URL` mudou)
 - Colar no painel Asaas da escola, substituindo a URL antiga (ngrok)
 
-## Migração futura: wildcard `*.bazarof.com.br`
+## Migração futura: wildcard `*.mydojo.com.br`
 
-Pra que cada escola tenha `escola1.bazarof.com.br`:
+Pra que cada escola tenha `escola1.mydojo.com.br`:
 
 1. **DNS no Registro.br:** adicionar `* IN A 187.127.251.125`
 2. **Caddyfile:** descomentar o bloco no final do arquivo. Sem DNS-01 challenge,
    Caddy emite cert sob demanda no 1º acesso a cada subdomínio (lento na 1ª vez).
 3. Pra wildcard cert real (rápido), usar Cloudflare como DNS e habilitar DNS-01:
    ```caddy
-   *.bazarof.com.br {
+   *.mydojo.com.br {
        tls {
            dns cloudflare {env.CLOUDFLARE_API_TOKEN}
        }
@@ -121,7 +121,7 @@ caddy validate --config /etc/caddy/Caddyfile
 
 # Logs em tempo real:
 sudo journalctl -u caddy -f
-sudo tail -f /var/log/caddy/bazarof-front.log
+sudo tail -f /var/log/caddy/mydojo-front.log
 
 # Cert files:
 ls /var/lib/caddy/.local/share/caddy/certificates/
@@ -129,12 +129,12 @@ ls /var/lib/caddy/.local/share/caddy/certificates/
 
 ## Backup
 
-`infra/backup.sh` roda todo dia às 03:15 (São Paulo) via `/etc/cron.d/bazarof-backup`
+`infra/backup.sh` roda todo dia às 03:15 (São Paulo) via `/etc/cron.d/mydojo-backup`
 e guarda 14 dias em `/var/www/backups/auto/<data>/`:
 
 | Arquivo | Conteúdo |
 |---|---|
-| `bizcore_db.dump` | banco da aplicação (`pg_restore`) |
+| `mydojo_db.dump` | banco da aplicação (`pg_restore`) |
 | `umami.dump` | analytics |
 | `roles.sql` | usuários/senhas do Postgres |
 | `docuseal.sqlite3` | banco do DocuSeal (contratos) |
@@ -144,7 +144,7 @@ O backup fica no **mesmo disco** do servidor. Para ter cópia fora, baixe no seu
 computador (só traz o que é novo):
 
 ```bash
-rsync -av ubuntu@187.127.251.125:/var/www/backups/auto/ ./bazarof-backups/
+rsync -av ubuntu@187.127.251.125:/var/www/backups/auto/ ./mydojo-backups/
 ```
 
-Log: `sudo tail /var/log/bazarof-backup.log`. Rodar na hora: `sudo infra/backup.sh`.
+Log: `sudo tail /var/log/mydojo-backup.log`. Rodar na hora: `sudo infra/backup.sh`.

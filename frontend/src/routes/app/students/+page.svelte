@@ -4,9 +4,9 @@
   import { currentUser } from '$lib/stores/auth';
   import {
     listStudents, getStudentStats, getStudent, archiveStudent, reactivateStudent, getBirthdays,
-    LANGUAGE_LABELS, STATUS_LABELS,
+    MODALITY_LABELS, BELT_LABELS, STATUS_LABELS,
     type StudentList, type StudentRead, type StudentStats,
-    type StudentStatus, type Language, type LanguageLevel,
+    type StudentStatus, type Modality, type Belt,
     type BirthdayStudent,
   } from '$lib/api/students';
   import { api } from '$lib/api/client';
@@ -34,7 +34,7 @@
   // - signupHintOpen: aberto/colapsado (estado UI, não persistido — abre/fecha
   //   com clique na sessão atual)
   // - signupHintHidden: "Já entendi" — esconde permanentemente via localStorage.
-  const SIGNUP_HINT_KEY = 'bizcore_signup_hint_dismissed';
+  const SIGNUP_HINT_KEY = 'mydojo_signup_hint_dismissed';
   let signupHintOpen = false;
   let signupHintHidden = false;
 
@@ -43,8 +43,8 @@
   // is_active=True pra is_active=False. Mantido no mesmo <select> de status
   // pra reusar UI e estado existente (loadStudentsFromFirst, paginação, etc).
   let statusFilter: StudentStatus | 'archived' | '' = '';
-  let languageFilter: Language | '' = '';
-  let levelFilter: LanguageLevel | '' = '';
+  let modalityFilter: Modality | '' = '';
+  let beltFilter: Belt | '' = '';
   let searchTimer: ReturnType<typeof setTimeout>;
 
   $: viewingArchived = statusFilter === 'archived';
@@ -217,8 +217,8 @@
         // só é enviado pros outros valores. Mutuamente exclusivo no backend.
         status:   isArchived ? undefined : (statusFilter || undefined),
         archived: isArchived || undefined,
-        language: languageFilter || undefined,
-        level:    levelFilter || undefined,
+        modality: modalityFilter || undefined,
+        belt:    beltFilter || undefined,
         skip,
         limit,
       });
@@ -275,7 +275,7 @@
 </script>
 
 <svelte:head>
-  <title>Alunos — Bazarof</title>
+  <title>Alunos — MyDojo</title>
 </svelte:head>
 
 <!-- Modelo Relatórios: nada de altura/overflow travado. Página cresce natural e
@@ -466,22 +466,18 @@
         <option value="inactive">Inativos</option>
         <option value="archived">🗄️ Arquivados</option>
       </select>
-      <select bind:value={languageFilter} on:change={loadStudentsFromFirst}
+      <select bind:value={modalityFilter} on:change={loadStudentsFromFirst}
         class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
-        <option value="">Todos os idiomas</option>
-        <option value="english">Inglês</option>
-        <option value="spanish">Espanhol</option>
-        <option value="french">Francês</option>
-        <option value="german">Alemão</option>
-        <option value="italian">Italiano</option>
-        <option value="portuguese">Português</option>
-        <option value="other">Outro</option>
+        <option value="">Todas as modalidades</option>
+        {#each Object.entries(MODALITY_LABELS) as [val, label]}
+          <option value={val}>{label}</option>
+        {/each}
       </select>
-      <select bind:value={levelFilter} on:change={loadStudentsFromFirst}
+      <select bind:value={beltFilter} on:change={loadStudentsFromFirst}
         class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
-        <option value="">Todos os níveis</option>
-        {#each ['A1','A2','B1','B2','C1','C2'] as lvl}
-          <option value={lvl}>{lvl}</option>
+        <option value="">Todas as faixas</option>
+        {#each Object.entries(BELT_LABELS) as [val, label]}
+          <option value={val}>{label}</option>
         {/each}
       </select>
     </div>
@@ -501,9 +497,9 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
           </svg>
           <p class="text-sm font-medium text-gray-400">Nenhum aluno encontrado</p>
-          {#if search || statusFilter || languageFilter || levelFilter}
+          {#if search || statusFilter || modalityFilter || beltFilter}
             <button
-              on:click={() => { search = ''; statusFilter = ''; languageFilter = ''; levelFilter = ''; loadStudents(); }}
+              on:click={() => { search = ''; statusFilter = ''; modalityFilter = ''; beltFilter = ''; loadStudents(); }}
               class="text-xs text-blue-600 hover:underline">Limpar filtros</button>
           {/if}
         </div>
@@ -514,7 +510,7 @@
               <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-gray-400">Nome</th>
               <th class="hidden px-4 py-3 text-xs font-semibold uppercase tracking-wide text-gray-400 md:table-cell">Responsável</th>
               <th class="hidden px-4 py-3 text-xs font-semibold uppercase tracking-wide text-gray-400 sm:table-cell">Telefone</th>
-              <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-gray-400">Idioma / Nível</th>
+              <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-gray-400">Modalidade / Faixa</th>
               <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-gray-400">Status</th>
               <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-gray-400 text-right">Ações</th>
             </tr>
@@ -559,8 +555,8 @@
                 </td>
 
                 <td class="px-4 py-3">
-                  <span class="text-sm text-gray-700">{LANGUAGE_LABELS[student.language]}</span>
-                  <span class="ml-1.5 rounded bg-blue-50 px-1.5 py-0.5 text-xs font-medium text-blue-600">{student.level}</span>
+                  <span class="text-sm text-gray-700">{MODALITY_LABELS[student.modality]}</span>
+                  <span class="ml-1.5 rounded bg-blue-50 px-1.5 py-0.5 text-xs font-medium text-blue-600">{student.belt}</span>
                 </td>
 
                 <td class="px-4 py-3">

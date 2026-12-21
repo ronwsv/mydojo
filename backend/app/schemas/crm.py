@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from app.models.financial import BillingType
 from app.models.lead import LeadSource, LeadStage
-from app.models.student import ContractType, Language, LanguageLevel
+from app.models.student import ContractType, Modality, Belt
 from app.schemas import TEXT_NAME_MAX, TEXT_PARAGRAPH_MAX, TEXT_SHORT_MAX, sanitize_text
 
 
@@ -15,7 +15,7 @@ class LeadCreate(BaseModel):
     phone: Optional[str] = Field(default=None, max_length=TEXT_SHORT_MAX)
     stage: LeadStage = LeadStage.NOVO
     source: LeadSource = LeadSource.OUTRO
-    language: Language = Language.ENGLISH
+    modality: Modality = Modality.JIU_JITSU
     notes: Optional[str] = Field(default=None, max_length=TEXT_PARAGRAPH_MAX)
 
     @field_validator("full_name")
@@ -38,7 +38,7 @@ class LeadUpdate(BaseModel):
     phone: Optional[str] = Field(default=None, max_length=TEXT_SHORT_MAX)
     stage: Optional[LeadStage] = None
     source: Optional[LeadSource] = None
-    language: Optional[Language] = None
+    modality: Optional[Modality] = None
     notes: Optional[str] = Field(default=None, max_length=TEXT_PARAGRAPH_MAX)
 
     @field_validator("full_name")
@@ -64,7 +64,7 @@ class LeadRead(BaseModel):
     phone: Optional[str]
     stage: LeadStage
     source: LeadSource
-    language: Language
+    modality: Modality
     notes: Optional[str]
     contact_message_id: Optional[int]
     converted_student_id: Optional[int]
@@ -84,7 +84,7 @@ class LeadList(BaseModel):
     phone: Optional[str]
     stage: LeadStage
     source: LeadSource
-    language: Language
+    modality: Modality
     converted_student_id: Optional[int]
     created_at: datetime
 
@@ -102,7 +102,7 @@ class LeadConvertRequest(BaseModel):
     first_due_date: date
     billing_type: BillingType = BillingType.PIX
     num_invoices: int = 1
-    level: LanguageLevel = LanguageLevel.A1
+    belt: Belt = Belt.BRANCA
     weekly_frequency: int = 2
 
     @field_validator("billing_day")

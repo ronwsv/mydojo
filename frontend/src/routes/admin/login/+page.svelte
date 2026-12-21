@@ -47,7 +47,7 @@
 <div class="flex min-h-screen items-center justify-center bg-gray-950 px-4">
   <div class="w-full max-w-sm">
     <div class="mb-8 text-center">
-      <p class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Bazarof</p>
+      <p class="text-xs font-semibold uppercase tracking-widest text-indigo-400">MyDojo</p>
       <h1 class="mt-1 text-2xl font-bold text-white">Painel Admin</h1>
       <p class="mt-1 text-sm text-gray-500">Acesso restrito aos donos da plataforma</p>
     </div>

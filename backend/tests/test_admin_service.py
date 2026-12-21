@@ -2,7 +2,7 @@
 Testes do admin_service — helpers de cálculo, dashboard, distribuições.
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.test_admin_service -v
+  docker exec mydojo_backend python -m unittest tests.test_admin_service -v
 """
 
 import unittest

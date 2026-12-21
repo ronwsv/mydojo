@@ -10,7 +10,7 @@ Testa os endpoints HTTP reais:
   DELETE /api/v1/admin/tenants/{id}
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.integration.test_admin_integration -v
+  docker exec mydojo_backend python -m unittest tests.integration.test_admin_integration -v
 """
 
 import unittest

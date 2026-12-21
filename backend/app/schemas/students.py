@@ -6,8 +6,8 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 from app.models.financial import BillingType
 from app.models.student import (
     ContractType,
-    Language,
-    LanguageLevel,
+    Modality,
+    Belt,
     StudentStatus,
 )
 from app.schemas import (
@@ -96,8 +96,8 @@ class StudentCreate(BaseModel):
     responsible_phone: Optional[str] = Field(default=None, max_length=TEXT_SHORT_MAX)
     responsible_email: Optional[str] = Field(default=None, max_length=TEXT_NAME_MAX)
 
-    language: Language = Language.ENGLISH
-    level: LanguageLevel = LanguageLevel.A1
+    modality: Modality = Modality.JIU_JITSU
+    belt: Belt = Belt.BRANCA
 
     contract_type: ContractType = ContractType.MONTHLY
     monthly_value: Optional[float] = None
@@ -241,8 +241,8 @@ class StudentUpdate(BaseModel):
     responsible_phone: Optional[str] = Field(default=None, max_length=TEXT_SHORT_MAX)
     responsible_email: Optional[str] = Field(default=None, max_length=TEXT_NAME_MAX)
 
-    language: Optional[Language] = None
-    level: Optional[LanguageLevel] = None
+    modality: Optional[Modality] = None
+    belt: Optional[Belt] = None
 
     contract_type: Optional[ContractType] = None
     monthly_value: Optional[float] = None
@@ -323,9 +323,9 @@ class StudentRead(BaseModel):
     responsible_phone: Optional[str]
     responsible_email: Optional[str]
 
-    language: Language
-    level: LanguageLevel
-    level_updated_at: Optional[datetime]
+    modality: Modality
+    belt: Belt
+    belt_updated_at: Optional[datetime]
     contract_type: ContractType
     monthly_value: Optional[float]
     lesson_value: Optional[float]
@@ -363,8 +363,8 @@ class StudentList(BaseModel):
     phone: Optional[str]
     responsible_name: Optional[str]
     responsible_phone: Optional[str]
-    language: Language
-    level: LanguageLevel
+    modality: Modality
+    belt: Belt
     status: StudentStatus
     contract_type: ContractType
     monthly_value: Optional[float]
@@ -428,7 +428,7 @@ class StudentNoteRead(BaseModel):
 
 
 class LevelUpdateRequest(BaseModel):
-    level: LanguageLevel
+    belt: Belt
 
 
 class StudentMaterialCreate(BaseModel):
@@ -531,8 +531,8 @@ class EnrollRequest(BaseModel):
     responsible_phone: Optional[str] = None
     responsible_email: Optional[str] = None
 
-    language: Language = Language.ENGLISH
-    level: LanguageLevel = LanguageLevel.A1
+    modality: Modality = Modality.JIU_JITSU
+    belt: Belt = Belt.BRANCA
 
     # --- Etapa 2: Matrícula ---------------------------------------------
     start_date: date

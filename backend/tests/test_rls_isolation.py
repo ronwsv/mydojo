@@ -18,7 +18,7 @@ from app.database import engine as _default_engine
 
 PG = _default_engine.dialect.name == "postgresql"
 DB = "rls_isolation_test"
-APP_ROLE = "rls_test_app"  # papel próprio do teste: nunca mexe no bazarof_app do cluster
+APP_ROLE = "rls_test_app"  # papel próprio do teste: nunca mexe no mydojo_app do cluster
 APP_PW = "rls_test_pw"
 
 

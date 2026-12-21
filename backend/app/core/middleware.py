@@ -56,8 +56,8 @@ class TenantMiddleware(BaseHTTPMiddleware):
     Extrai o subdomínio do header Host e injeta o tenant em request.state.tenant.
 
     Exemplos:
-      - app.bazarof.com.br  → subdomínio reservado, passa sem tenant
-      - maria.bazarof.com.br → busca tenant com subdomain="maria"
+      - app.mydojo.com.br  → subdomínio reservado, passa sem tenant
+      - maria.mydojo.com.br → busca tenant com subdomain="maria"
       - localhost:8000      → sem subdomínio, passa sem tenant (dev)
       - 187.127.251.125     → IP literal, sem subdomínio (acesso direto em dev)
     """
@@ -89,7 +89,7 @@ class TenantMiddleware(BaseHTTPMiddleware):
         host = request.headers.get("host", "").split(":")[0]  # remove porta
         parts = host.split(".")
 
-        # Em produção: maria.bazarof.com.br → parts = ["maria", "bazarof", "com", "br"]
+        # Em produção: maria.mydojo.com.br → parts = ["maria", "mydojo", "com", "br"]
         # Em dev:      localhost            → parts = ["localhost"]
         # Em dev IP:   187.127.251.125      → IP literal, NÃO é subdomínio
         if _is_ip_host(host):
@@ -224,7 +224,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
     - X-Content-Type-Options: nosniff — bloqueia MIME sniffing por browsers.
     - X-Frame-Options: DENY — antifurto de clickjacking em qualquer página.
-      Bazarof não tem caso de uso de embed em iframe; quando precisar (ex:
+      MyDojo não tem caso de uso de embed em iframe; quando precisar (ex:
       DocuSeal incorporado), trocar pra SAMEORIGIN ou usar CSP frame-ancestors.
     - Referrer-Policy — não vaza URL completa pra origens externas (querystring
       pode conter token de verificação de email/reset de senha).
@@ -265,9 +265,9 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
             # form de aluno e nas configurações da escola. Sem isso, fetch
             # cross-origin é bloqueado pelo navegador (mesmo problema do
             # Caddyfile — fix duplicado pra defesa em profundidade).
-            "connect-src 'self' https://api.bazarof.com.br https://bazarof.com.br https://viacep.com.br",
+            "connect-src 'self' https://api.mydojo.com.br https://mydojo.com.br https://viacep.com.br",
             # blob: necessário pra preview de PDF (URL.createObjectURL).
-            "frame-src 'self' https://docuseal.bazarof.com.br https://www.youtube.com https://www.google.com https://maps.google.com blob:",
+            "frame-src 'self' https://docuseal.mydojo.com.br https://www.youtube.com https://www.google.com https://maps.google.com blob:",
             # Defesa em profundidade contra clickjacking (X-Frame-Options DENY é a primária).
             "frame-ancestors 'none'",
             "form-action 'self'",

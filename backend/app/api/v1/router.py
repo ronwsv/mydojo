@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 
-from app.api.v1.endpoints import auth, tenants, students, financial, schedule, site_content, site_posts, dashboard, notifications, users, reports, student_portal, ai_feedback, tasks, contracts, public_signup, contract_modalities, admin, asaas_settings, controllership, platform_controllership, admin_notifications, crm, subscription, support, certificates, platform_blog, inbound_email, tool_leads
+from app.api.v1.endpoints import auth, tenants, students, financial, schedule, site_content, site_posts, dashboard, notifications, users, reports, student_portal, ai_feedback, tasks, contracts, public_signup, contract_modalities, admin, asaas_settings, controllership, platform_controllership, admin_notifications, crm, subscription, support, certificates, platform_blog, inbound_email
 
 from app.api.deps import require_role
 from app.models.user import UserRole
@@ -86,13 +86,10 @@ api_router.include_router(support.router, prefix="/support", tags=["Suporte"])
 # Módulo 24: Certificados de conclusão
 api_router.include_router(certificates.router, prefix="/certificates", tags=["Certificados"])
 
-# Módulo 25: Blog da plataforma (bazarof.com.br/blog) — editor do super-admin + leitura pública
+# Módulo 25: Blog da plataforma (mydojo.com.br/blog) — editor do super-admin + leitura pública
 api_router.include_router(platform_blog.admin_router, prefix="/admin/blog", tags=["Blog (Plataforma)"])
 api_router.include_router(platform_blog.public_router, prefix="/public/blog", tags=["Blog (Plataforma)"])
 
-# Módulo 26: e-mail recebido em @bazarof.com.br (Resend Receiving) → encaminhado ao Gmail
+# Módulo 26: e-mail recebido em @mydojo.com.br (Resend Receiving) → encaminhado ao Gmail
 api_router.include_router(inbound_email.router, prefix="/public/inbound-email", tags=["E-mail recebido"])
 
-# Módulo 27: ferramentas grátis do site — "Receber por e-mail" + lista de leads
-api_router.include_router(tool_leads.public_router, prefix="/public/tools", tags=["Ferramentas (leads)"])
-api_router.include_router(tool_leads.admin_router, prefix="/admin/tool-leads", tags=["Ferramentas (leads)"])

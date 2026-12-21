@@ -12,7 +12,7 @@
 </script>
 
 <svelte:head>
-  <title>{title} — Bazarof</title>
+  <title>{title} — MyDojo</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 

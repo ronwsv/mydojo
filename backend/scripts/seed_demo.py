@@ -23,7 +23,7 @@ from sqlmodel import Session, select
 from app.database import engine, create_db_and_tables
 from app.models.tenant import Tenant, PlanType, SubscriptionStatus
 from app.models.user import User, UserRole
-from app.models.student import Student, Language, LanguageLevel, ContractType, StudentStatus
+from app.models.student import Student, Modality, Belt, ContractType, StudentStatus
 from app.models.financial import Invoice, Expense, InvoiceType, InvoiceStatus, BillingType, ExpenseCategory, CostType
 from app.models.schedule import AvailabilitySlot
 
@@ -140,8 +140,8 @@ def main():
             email="carlos.mendes@email.com",
             phone="11988881111",
             birth_date=date(1992, 6, 15),
-            language=Language.ENGLISH,
-            level=LanguageLevel.B1,
+            modality=Modality.JIU_JITSU,
+            belt=Belt.AZUL,
             contract_type=ContractType.MONTHLY,
             monthly_value=480.0,
             billing_day=5,
@@ -164,8 +164,8 @@ def main():
             email="maria.costa@email.com",
             phone="11977772222",
             birth_date=date(1998, 11, 23),
-            language=Language.ENGLISH,
-            level=LanguageLevel.A2,
+            modality=Modality.JIU_JITSU,
+            belt=Belt.AMARELA,
             contract_type=ContractType.PACKAGE,
             lesson_value=120.0,
             package_lessons=8,

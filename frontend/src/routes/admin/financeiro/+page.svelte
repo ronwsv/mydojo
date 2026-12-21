@@ -106,7 +106,7 @@
       <div class="rounded-xl border border-gray-800 bg-gray-900 p-5">
         <p class="mb-3 text-sm font-semibold text-gray-300">Assinantes por plano</p>
         <div class="space-y-2 text-sm">
-          <div class="flex justify-between"><span class="text-gray-400">Bazarof Complete (R$ 97,00)</span><span class="text-white">{financial.tenants_by_plan.basic}</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">MyDojo Complete (R$ 97,00)</span><span class="text-white">{financial.tenants_by_plan.basic}</span></div>
           {#if financial.tenants_by_plan.standard > 0}
             <div class="flex justify-between"><span class="text-gray-500">Profissional <span class="text-xs text-gray-600">(legado)</span></span><span class="text-white">{financial.tenants_by_plan.standard}</span></div>
           {/if}

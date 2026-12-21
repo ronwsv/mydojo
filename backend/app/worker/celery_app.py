@@ -53,7 +53,7 @@ class GatedCrontab(crontab):
         return super().is_due(last_run_at)
 
 celery_app = Celery(
-    "bazarof",
+    "mydojo",
     broker=settings.REDIS_URL,
     backend=settings.REDIS_URL,
     include=["app.worker.tasks"],

@@ -140,8 +140,8 @@ _TEMPLATE_META = {
             {"key": "dias_restantes", "desc": "Dias restantes no trial"},
             {"key": "data_expiracao", "desc": "Data de expiração do trial"},
         ],
-        "default_email_subject": "[Bazarof] Seu período de teste expira em {dias_restantes} dia(s)",
-        "default_whatsapp_text": "Olá, {nome_usuario}! ⏳\n\nSeu período de teste da *{escola}* no Bazarof expira em *{dias_restantes} dia(s)* ({data_expiracao}).\n\nFaça upgrade para continuar usando sem interrupção. Acesse o painel para escolher seu plano.",
+        "default_email_subject": "[MyDojo] Seu período de teste expira em {dias_restantes} dia(s)",
+        "default_whatsapp_text": "Olá, {nome_usuario}! ⏳\n\nSeu período de teste da *{escola}* no MyDojo expira em *{dias_restantes} dia(s)* ({data_expiracao}).\n\nFaça upgrade para continuar usando sem interrupção. Acesse o painel para escolher seu plano.",
     },
     NotificationTemplate.CONTRACT_SIGNATURE_REQUEST: {
         "label": "Solicitação de assinatura",
@@ -158,8 +158,8 @@ _TEMPLATE_META = {
         "default_whatsapp_text": "Olá, {nome_aluno}! ✍️\n\nVocê tem um contrato pra assinar em *{escola}*:\n\n📋 *{titulo_contrato}*\n\nAssine pelo link: {link_assinatura}\n\nQualquer dúvida fale com seu professor.",
     },
     NotificationTemplate.PLATFORM_PAYMENT_FAILED: {
-        "label": "Pagamento Bazarof em atraso",
-        "description": "Enviado ao proprietário da escola quando a mensalidade Bazarof vence sem pagamento.",
+        "label": "Pagamento MyDojo em atraso",
+        "description": "Enviado ao proprietário da escola quando a mensalidade MyDojo vence sem pagamento.",
         "icon": "🚨",
         "color": "red",
         "variables": [
@@ -168,11 +168,11 @@ _TEMPLATE_META = {
             {"key": "vencimento",  "desc": "Data de vencimento"},
             {"key": "link_fatura", "desc": "Link Asaas para renegociar/pagar"},
         ],
-        "default_email_subject": "[Bazarof] Sua mensalidade está em atraso",
+        "default_email_subject": "[MyDojo] Sua mensalidade está em atraso",
         "default_whatsapp_text": "",
     },
     NotificationTemplate.PLATFORM_WELCOME: {
-        "label": "Boas-vindas Bazarof",
+        "label": "Boas-vindas MyDojo",
         "description": "Enviado ao proprietário da escola após verificar o e-mail no cadastro.",
         "icon": "🎉",
         "color": "indigo",
@@ -180,9 +180,9 @@ _TEMPLATE_META = {
             {"key": "nome_owner",    "desc": "Nome do proprietário da escola"},
             {"key": "nome_escola",   "desc": "Nome da escola"},
             {"key": "link_painel",   "desc": "URL do painel da escola"},
-            {"key": "email_suporte", "desc": "E-mail de suporte Bazarof"},
+            {"key": "email_suporte", "desc": "E-mail de suporte MyDojo"},
         ],
-        "default_email_subject": "[Bazarof] Bem-vindo(a) à plataforma 🎉",
+        "default_email_subject": "[MyDojo] Bem-vindo(a) à plataforma 🎉",
         "default_whatsapp_text": "",
     },
 }
@@ -478,4 +478,4 @@ def _build_default_html(event_type: NotificationTemplate, vars: dict) -> str:
     <p style="color:#374151;line-height:1.6;">Olá, <strong>{nome}</strong>!</p>
     <table style="width:100%;border-collapse:collapse;margin:16px 0;">{var_rows}</table>
     <p style="color:#6b7280;font-size:13px;margin-top:24px;">— {vars.get('escola', '{escola}')}</p>"""
-    return _base_layout(content, vars.get("escola", "Bazarof"))
+    return _base_layout(content, vars.get("escola", "MyDojo"))

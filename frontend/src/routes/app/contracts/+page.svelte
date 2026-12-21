@@ -9,7 +9,7 @@
     type ContractList, type ContractStatus,
   } from '$lib/api/contracts';
   import {
-    listStudents, LANGUAGE_LABELS, TERMINATION_REASON_LABELS,
+    listStudents, MODALITY_LABELS, TERMINATION_REASON_LABELS,
     type StudentList, type TerminationReason,
   } from '$lib/api/students';
   import { ApiError } from '$lib/api/client';
@@ -175,7 +175,7 @@
 </script>
 
 <svelte:head>
-  <title>Contratos — Bazarof</title>
+  <title>Contratos — MyDojo</title>
 </svelte:head>
 
 <div class="space-y-6">
@@ -239,7 +239,7 @@
                 <tr class="bg-white/60">
                   <td class="px-4 py-2.5 font-medium text-gray-800">{s.full_name}</td>
                   <td class="px-4 py-2.5 text-gray-500 hidden sm:table-cell">
-                    {LANGUAGE_LABELS[s.language]} · {s.level}
+                    {MODALITY_LABELS[s.modality]} · {s.belt}
                   </td>
                   <td class="px-4 py-2.5 text-right">
                     <a

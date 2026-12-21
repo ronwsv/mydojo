@@ -35,7 +35,7 @@ REQUIRED_EVENTS = (
     "PAYMENT_DELETED",
     "PAYMENT_REFUNDED",
 )
-WEBHOOK_NAME = "Bazarof"
+WEBHOOK_NAME = "MyDojo"
 
 SyncStatus = Literal["created", "updated", "skipped", "failed"]
 

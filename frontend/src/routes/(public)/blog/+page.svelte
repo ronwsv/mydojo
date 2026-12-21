@@ -35,8 +35,8 @@
 </svelte:head>
 
 <SeoHead
-  title="Blog do Bazarof — gestão para professores de idiomas"
-  description="Textos práticos sobre cobrar sem desgastar a relação, organizar a agenda, formalizar contratos e ter previsibilidade dando aula de idiomas."
+  title="Blog do MyDojo — gestão para academias de artes marciais"
+  description="Textos práticos sobre cobrança, contratos, turmas e organização de academias de artes marciais."
   path="/blog"
   schemas={[blogSchema, breadcrumbListSchema([
     { name: 'Início', path: '/' },
@@ -80,7 +80,7 @@
             />
           {:else}
             <div class="cover-fallback absolute inset-0 flex items-end p-6" aria-hidden="true">
-              <span class="font-display text-2xl font-semibold leading-tight text-white/90">{featured.category ?? 'Blog do Bazarof'}</span>
+              <span class="font-display text-2xl font-semibold leading-tight text-white/90">{featured.category ?? 'Blog do MyDojo'}</span>
             </div>
           {/if}
         </div>
@@ -126,7 +126,7 @@
                     />
                   {:else}
                     <div class="cover-fallback absolute inset-0 flex items-end p-5" aria-hidden="true">
-                      <span class="font-display text-lg font-semibold leading-tight text-white/90">{post.category ?? 'Blog do Bazarof'}</span>
+                      <span class="font-display text-lg font-semibold leading-tight text-white/90">{post.category ?? 'Blog do MyDojo'}</span>
                     </div>
                   {/if}
                 </div>

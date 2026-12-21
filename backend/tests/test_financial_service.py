@@ -2,7 +2,7 @@
 Testes do financial_service — state machine de webhook e geração de mensalidades.
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.test_financial_service -v
+  docker exec mydojo_backend python -m unittest tests.test_financial_service -v
 """
 
 import unittest

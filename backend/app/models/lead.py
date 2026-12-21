@@ -4,7 +4,7 @@ from typing import Optional
 
 from sqlmodel import Field, SQLModel
 
-from app.models.student import Language
+from app.models.student import Modality
 
 
 class LeadSource(str, Enum):
@@ -42,7 +42,7 @@ class Lead(SQLModel, table=True):
 
     stage: LeadStage = Field(default=LeadStage.NOVO, index=True)
     source: LeadSource = Field(default=LeadSource.OUTRO)
-    language: Language = Field(default=Language.ENGLISH)
+    modality: Modality = Field(default=Modality.JIU_JITSU)
 
     notes: Optional[str] = None
 

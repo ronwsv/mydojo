@@ -9,7 +9,7 @@ Cobre:
   - Anonymize idempotente (chamar 2x não corrompe)
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.security.test_business_rules -v
+  docker exec mydojo_backend python -m unittest tests.security.test_business_rules -v
 """
 import unittest
 

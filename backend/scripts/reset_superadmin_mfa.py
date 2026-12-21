@@ -6,7 +6,7 @@ self-service via `/admin/profile` precisa de senha + TOTP/backup code, que
 ele não tem mais).
 
 Uso:
-    docker exec -it bizcore_backend python scripts/reset_superadmin_mfa.py <email>
+    docker exec -it mydojo_backend python scripts/reset_superadmin_mfa.py <email>
 
 Ou localmente com PYTHONPATH configurado:
     cd backend && python scripts/reset_superadmin_mfa.py <email>

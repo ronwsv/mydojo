@@ -678,7 +678,7 @@ def expire_trials(self):
     expired_count = emails_sent = 0
 
     # /app/upgrade é rota do FRONTEND (APP_BASE_URL). Antes usava PUBLIC_API_URL
-    # (api.bazarof.com.br) e o link dos e-mails de trial dava 404.
+    # (api.mydojo.com.br) e o link dos e-mails de trial dava 404.
     upgrade_url = f"{settings.APP_BASE_URL.rstrip('/')}/app/upgrade"
 
     with system_session() as session:
@@ -1255,7 +1255,7 @@ def generate_platform_invoices(self):
                         billing_type="PIX",
                         value=amount,
                         due_date=due,
-                        description=f"Bazarof — Plano {PLAN_NAMES.get(plan_key, plan_key)} ({reference_month})",
+                        description=f"MyDojo — Plano {PLAN_NAMES.get(plan_key, plan_key)} ({reference_month})",
                         external_reference=str(payment.id),
                         split=build_platform_split(),
                     )
@@ -1311,7 +1311,7 @@ def broadcast_platform_announcement(self, subject: str, body: str, channels: lis
         for tenant in tenants:
             try:
                 if want_email and tenant.contact_email:
-                    ok, error = email_service.send_raw(tenant.contact_email, f"[Bazarof] {subject}", email_html)
+                    ok, error = email_service.send_raw(tenant.contact_email, f"[MyDojo] {subject}", email_html)
                     _log_notification(
                         session, tenant.id, NotificationChannel.EMAIL, NotificationTemplate.PLATFORM_BROADCAST,
                         ok, error, ref_type="broadcast", ref_id=0, recipient_email=tenant.contact_email,
@@ -1480,7 +1480,7 @@ def retry_failed_whatsapp(self, max_retry: int = 6, min_age_minutes: int = 5, li
 
 
 # ---------------------------------------------------------------------------
-# E-mail recebido em @bazarof.com.br → encaminhar para INBOUND_FORWARD_TO
+# E-mail recebido em @mydojo.com.br → encaminhar para INBOUND_FORWARD_TO
 # ---------------------------------------------------------------------------
 
 @celery_app.task(name="app.worker.tasks.forward_inbound_email", bind=True, max_retries=6)
@@ -1499,30 +1499,4 @@ def forward_inbound_email(self, email_id: str):
             raise self.retry(exc=exc, countdown=60 * (2 ** self.request.retries))
         logger.error("forward_inbound_email %s falhou (definitivo): %s", email_id, exc)
         return ""
-
-
-# ---------------------------------------------------------------------------
-# Ferramentas grátis do site: "Receber por e-mail"
-# ---------------------------------------------------------------------------
-
-@celery_app.task(name="app.worker.tasks.send_tool_policy_email")
-def send_tool_policy_email(lead_id: int, politica: dict):
-    """Envia a política gerada no site (ver app/services/tool_leads.py).
-
-    Sem retry da task: o envio já tenta 3 vezes em erro transitório, e quem
-    pediu pode pedir de novo (ou copiar/baixar na própria página).
-    """
-    from app.services.tool_leads import send_policy_email
-
-    with system_session() as session:
-        return send_policy_email(session, lead_id, politica)
-
-
-@celery_app.task(name="app.worker.tasks.send_tool_calc_email")
-def send_tool_calc_email(lead_id: int, calculo: dict):
-    """Envia o resultado da calculadora de faturamento (mesma política de retry acima)."""
-    from app.services.tool_leads import send_calculo_email
-
-    with system_session() as session:
-        return send_calculo_email(session, lead_id, calculo)
 

@@ -1,6 +1,6 @@
 """
 Honeypot routes — paths comumente probados por scanners (WordPress,
-phpMyAdmin, .env leaks) que não existem no Bazarof.
+phpMyAdmin, .env leaks) que não existem no MyDojo.
 
 Implementado como middleware leve: intercepta o request ANTES do
 routing, loga IP + path + user-agent em formato estruturado, e
@@ -28,7 +28,7 @@ from app.core.security_log import log_security_event
 import logging
 
 
-# Paths que NUNCA existem legitimamente no Bazarof.
+# Paths que NUNCA existem legitimamente no MyDojo.
 # Match exato OU prefixo (`/wp-` cobre /wp-admin, /wp-content, /wp-login.php
 # etc. — economiza enumerar todos os subpaths).
 #

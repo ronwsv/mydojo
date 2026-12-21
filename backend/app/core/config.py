@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    APP_NAME: str = "Bazarof"  # nome do remetente de TODOS os e-mails
+    APP_NAME: str = "MyDojo"  # nome do remetente de TODOS os e-mails
     DEBUG: bool = False
     # Ambiente onde a aplicação está rodando. Aceitos: "development" | "staging"
     # | "production". Controla o fechamento do /docs, headers de segurança e
@@ -34,11 +34,11 @@ class Settings(BaseSettings):
     EMAIL_DNS_TIMEOUT_SECONDS: float = 3.0
 
     # URL pública do frontend (usada para montar links em e-mails)
-    # Ex: "https://app.bazarof.com.br" em produção
+    # Ex: "https://app.mydojo.com.br" em produção
     APP_BASE_URL: str = "http://localhost:5173"
 
     # Banco de dados
-    DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/bazarof"
+    DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/mydojo"
     # Conexão do DONO do schema, usada só no startup (create_all/ALTER). Vazio = usa DATABASE_URL.
     # Permite o app rodar com um papel sem superuser/DDL (plano RLS, fase 1).
     MIGRATION_DATABASE_URL: str = ""
@@ -55,7 +55,7 @@ class Settings(BaseSettings):
         "http://localhost:5174",
         "http://localhost:3000",
     ]
-    BASE_DOMAIN: str = "localhost"  # ex: "bazarof.com.br" em produção
+    BASE_DOMAIN: str = "localhost"  # ex: "mydojo.com.br" em produção
 
     # Subdomínios reservados (não são tenants)
     RESERVED_SUBDOMAINS: list[str] = ["app", "api", "www", "admin", "mail", "static"]
@@ -85,7 +85,7 @@ class Settings(BaseSettings):
     ASAAS_SPLIT_PERCENT_OWNER2: float = 0.0
 
     # Domínio público usado para montar a URL de webhook mostrada para as escolas.
-    # Ex: "https://api.bazarof.com.br". Em dev pode ficar vazio.
+    # Ex: "https://api.mydojo.com.br". Em dev pode ficar vazio.
     PUBLIC_API_URL: str = ""
 
     # Artigos do site: avisa o IndexNow (Bing) ao publicar/editar. Desligar em
@@ -94,7 +94,7 @@ class Settings(BaseSettings):
 
     # Site de marketing da plataforma (blog em /blog, servido pelo SvelteKit).
     # Usado nas URLs públicas dos artigos da plataforma e no ping do IndexNow.
-    PLATFORM_SITE_URL: str = "https://bazarof.com.br"
+    PLATFORM_SITE_URL: str = "https://mydojo.com.br"
 
     # Token para autenticar o webhook Asaas de cobranças da plataforma (escola → plataforma).
     # Gere com: python -c "import secrets; print(secrets.token_urlsafe(32))"
@@ -105,14 +105,14 @@ class Settings(BaseSettings):
 
     # Resend (e-mail transacional)
     RESEND_API_KEY: str = ""
-    RESEND_FROM_ADDRESS: str = "noreply@bazarof.com.br"
+    RESEND_FROM_ADDRESS: str = "noreply@mydojo.com.br"
 
-    # Recebimento de e-mail (@bazarof.com.br → Resend Receiving → webhook → Gmail).
+    # Recebimento de e-mail (@mydojo.com.br → Resend Receiving → webhook → Gmail).
     # Chave SEPARADA da de envio: ler e-mail recebido exige "Full access" no Resend,
     # e a RESEND_API_KEY continua restrita a envio. Qualquer um vazio = desligado.
     RESEND_INBOUND_API_KEY: str = ""
     RESEND_INBOUND_WEBHOOK_SECRET: str = ""  # whsec_... (painel Resend → Webhooks)
-    INBOUND_FORWARD_TO: str = ""             # ex.: contato.bazarof@gmail.com
+    INBOUND_FORWARD_TO: str = ""             # ex.: contato.mydojo@gmail.com
 
     # Suporte interno — destino dos tickets abertos via /app/support
     # Vazio = grava no banco mas não envia email (logado como warning).
@@ -120,7 +120,7 @@ class Settings(BaseSettings):
 
     # Alerta de erro 500 (só em ENVIRONMENT=production). Vazio = desligado.
     # Leva só código/rota/exceção — nunca mensagem da exceção nem dados do usuário.
-    ERROR_ALERT_EMAIL: str = "bazaroftech@gmail.com"
+    ERROR_ALERT_EMAIL: str = "mydojotech@gmail.com"
     # No máximo 1 e-mail por (método + rota) nesta janela.
     ERROR_ALERT_THROTTLE_SECONDS: int = 3600
 

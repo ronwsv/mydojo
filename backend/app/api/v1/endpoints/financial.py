@@ -566,7 +566,7 @@ async def generate_monthly_invoices(body: GenerateMonthlyRequest, current_user: 
         and body.billing_type not in (BillingType.MANUAL, BillingType.PRO_BONO)
     ):
         # Inclui as pendentes pré-existentes do mês que NUNCA foram enviadas
-        # ao Asaas (asaas_payment_id IS NULL). Caso real Bazarof 26/06: usuário
+        # ao Asaas (asaas_payment_id IS NULL). Caso real MyDojo 26/06: usuário
         # clicou "Gerar mensalidades" várias vezes sem marcar "Enviar ao Asaas",
         # acumulando faturas locais sem cobrança. Agora a próxima geração com
         # checkbox marcado também resgata o backlog do mês.

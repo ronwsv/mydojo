@@ -112,7 +112,7 @@
   };
 </script>
 
-<svelte:head><title>Tarefas — Bazarof</title></svelte:head>
+<svelte:head><title>Tarefas — MyDojo</title></svelte:head>
 
 <div class="mx-auto max-w-2xl space-y-6">
 

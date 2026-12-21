@@ -141,7 +141,7 @@
 </script>
 
 <svelte:head>
-  <title>Modalidades de Contrato — Bazarof</title>
+  <title>Modalidades de Contrato — MyDojo</title>
 </svelte:head>
 
 <div class="mx-auto max-w-2xl space-y-6">

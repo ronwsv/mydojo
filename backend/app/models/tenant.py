@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 
 
 class PlanType(str, Enum):
-    BASIC = "basic"        # R$ 97,00 — Bazarof Complete (único plano vendido hoje, tudo ilimitado)
+    BASIC = "basic"        # R$ 97,00 — MyDojo Complete (único plano vendido hoje, tudo ilimitado)
     STANDARD = "standard"  # R$ 147,00 — Profissional (legado/grandfather, não vendido)
     PRO = "pro"            # R$ 197,00 — Escola (legado/grandfather, não vendido)
 
@@ -32,7 +32,7 @@ class AsaasEnvironment(str, Enum):
 
 class Tenant(SQLModel, table=True):
     """
-    Representa um professor/escola cadastrado na plataforma My Business.
+    Representa um professor/escola cadastrado na plataforma MyDojo.
     Cada tenant tem subdomínio único e dados isolados por tenant_id.
     """
 

@@ -5,6 +5,7 @@
   import { isBillingValid } from '$lib/util/student-billing';
   import { isValidCPF, isValidEmail } from '$lib/util/validators';
   import EmailSuggestion from '$lib/components/shared/EmailSuggestion.svelte';
+  import { MODALITY_LABELS, BELT_LABELS } from '$lib/api/students';
 
   // ---------------------------------------------------------------------------
   // Tipos
@@ -14,30 +15,14 @@
     school_name: string;
     logo_url: string | null;
     tagline: string | null;
-    languages: string[];
+    modalities: string[];
   }
 
   type Step = 'loading' | 'invalid' | 'form' | 'success' | 'disabled';
   type FormStep = 1 | 2;
 
-  const LANGUAGE_OPTIONS = [
-    { value: 'english',    label: 'Inglês' },
-    { value: 'spanish',   label: 'Espanhol' },
-    { value: 'french',    label: 'Francês' },
-    { value: 'german',    label: 'Alemão' },
-    { value: 'italian',   label: 'Italiano' },
-    { value: 'portuguese',label: 'Português' },
-    { value: 'other',     label: 'Outro' },
-  ];
-
-  const LEVEL_OPTIONS = [
-    { value: 'A1', label: 'A1 — Iniciante' },
-    { value: 'A2', label: 'A2 — Básico' },
-    { value: 'B1', label: 'B1 — Intermediário' },
-    { value: 'B2', label: 'B2 — Intermediário avançado' },
-    { value: 'C1', label: 'C1 — Avançado' },
-    { value: 'C2', label: 'C2 — Fluente' },
-  ];
+  const MODALITY_OPTIONS = Object.entries(MODALITY_LABELS).map(([value, label]) => ({ value, label }));
+  const BELT_OPTIONS = Object.entries(BELT_LABELS).map(([value, label]) => ({ value, label }));
 
   // ---------------------------------------------------------------------------
   // Estado
@@ -69,8 +54,8 @@
   let addressState = '';
   let cepLoading = false;
 
-  let language = 'english';
-  let level = 'A1';
+  let modality = 'jiu_jitsu';
+  let belt = 'branca';
   let message = '';
 
   const today = new Date().toISOString().split('T')[0];
@@ -174,8 +159,8 @@
         address_complement: addressComplement.trim() || null,
         address_city: addressCity.trim(),
         address_state: addressState.trim().toUpperCase(),
-        language,
-        level,
+        modality,
+        belt,
         message: message.trim() || null,
       });
       step = 'success';
@@ -411,18 +396,18 @@
             </div>
 
             <div>
-              <label for="language" class="block text-sm font-medium text-gray-700">Idioma de interesse *</label>
-              <select id="language" bind:value={language} class="inp">
-                {#each LANGUAGE_OPTIONS as opt}
+              <label for="modality" class="block text-sm font-medium text-gray-700">Modalidade de interesse *</label>
+              <select id="modality" bind:value={modality} class="inp">
+                {#each MODALITY_OPTIONS as opt}
                   <option value={opt.value}>{opt.label}</option>
                 {/each}
               </select>
             </div>
 
             <div>
-              <label for="level" class="block text-sm font-medium text-gray-700">Nível atual aproximado</label>
-              <select id="level" bind:value={level} class="inp">
-                {#each LEVEL_OPTIONS as opt}
+              <label for="belt" class="block text-sm font-medium text-gray-700">Faixa atual</label>
+              <select id="belt" bind:value={belt} class="inp">
+                {#each BELT_OPTIONS as opt}
                   <option value={opt.value}>{opt.label}</option>
                 {/each}
               </select>
@@ -437,7 +422,7 @@
                 id="msg"
                 bind:value={message}
                 rows="3"
-                placeholder="Conte um pouco sobre seus objetivos com o idioma..."
+                placeholder="Conte um pouco sobre seus objetivos no treino..."
                 class="inp resize-none"
               ></textarea>
             </div>

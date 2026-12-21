@@ -19,7 +19,7 @@ class UserRole(str, Enum):
 
 class User(SQLModel, table=True):
     """
-    Usuário da plataforma My Business.
+    Usuário da plataforma MyDojo.
     Vinculado a um tenant (escola/professor). Um usuário pertence a um único tenant.
     Exceção: role=SUPERADMIN tem tenant_id=None (dono da plataforma).
     """

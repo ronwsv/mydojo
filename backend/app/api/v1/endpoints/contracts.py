@@ -755,7 +755,7 @@ def send_contract_for_signing(
     response = build_contract_read(contract, student)
 
     # Notifica o aluno com o link de assinatura (DocuSeal está com send_email=False;
-    # o Bazarof envia email + WhatsApp brandeados). Best-effort: falha em um canal
+    # o MyDojo envia email + WhatsApp brandeados). Best-effort: falha em um canal
     # não aborta o outro, e nenhum dos dois aborta a operação. O operador pode
     # desligar canais via query params (notify_email / notify_whatsapp).
     if notify_email:

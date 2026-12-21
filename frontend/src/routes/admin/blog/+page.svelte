@@ -103,7 +103,7 @@
     {:else if posts.length === 0}
       <div class="rounded-xl border border-gray-800 bg-gray-900 p-10 text-center">
         <p class="font-medium text-white">Nenhum artigo ainda</p>
-        <p class="mt-1 text-sm text-gray-400">Cada artigo é uma porta de entrada para quem procura no Google o problema que o Bazarof resolve.</p>
+        <p class="mt-1 text-sm text-gray-400">Cada artigo é uma porta de entrada para quem procura no Google o problema que o MyDojo resolve.</p>
       </div>
     {:else}
       <p class="mb-3 text-xs text-gray-500">{published} publicado(s) · {posts.length - published} rascunho(s)</p>

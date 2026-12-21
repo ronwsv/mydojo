@@ -1,8 +1,8 @@
 """
-Encaminhamento de e-mail recebido em @bazarof.com.br para uma caixa externa (Gmail).
+Encaminhamento de e-mail recebido em @mydojo.com.br para uma caixa externa (Gmail).
 
 Fluxo:
-  1. MX do bazarof.com.br aponta para o Resend Receiving.
+  1. MX do mydojo.com.br aponta para o Resend Receiving.
   2. O Resend chama POST /api/v1/public/inbound-email/resend (evento `email.received`)
      com SÓ os metadados — o webhook não traz corpo nem anexos.
   3. O endpoint confere a assinatura (Svix) e enfileira `forward_inbound_email`.
@@ -39,7 +39,7 @@ SIGNATURE_TOLERANCE_S = 5 * 60
 # Limite do Resend é 40 MB por e-mail DEPOIS do base64 (~4/3). 25 MB de binário
 # deixa folga; o que passar disso vai como aviso no corpo, não como anexo.
 MAX_ATTACHMENTS_BYTES = 25 * 1024 * 1024
-FORWARD_MARK_HEADER = "X-Bazarof-Forwarded"
+FORWARD_MARK_HEADER = "X-MyDojo-Forwarded"
 
 
 class ForwardError(Exception):
@@ -151,7 +151,7 @@ def build_forward_payload(
         '<div style="font-family:Arial,sans-serif;font-size:13px;border:1px solid #e5e7eb;'
         'border-radius:8px;padding:12px 14px;margin:0 0 16px;background:#f9fafb;">'
         '<p style="margin:0 0 6px;font-weight:bold;color:#111827;">'
-        "Mensagem recebida em " + esc(to or "bazarof.com.br") + "</p>"
+        "Mensagem recebida em " + esc(to or "mydojo.com.br") + "</p>"
         f'<table style="border-collapse:collapse;font-size:13px;">{header_html}</table>'
         + note
         + '<p style="margin:8px 0 0;color:#6b7280;">Responda normalmente: a resposta vai para o remetente.</p>'
@@ -165,9 +165,9 @@ def build_forward_payload(
 
     text_banner = "\n".join(f"{k}: {v}" for k, v in rows if v)
     payload: dict[str, Any] = {
-        "from": f"Bazarof (encaminhado) <{from_address}>",
+        "from": f"MyDojo (encaminhado) <{from_address}>",
         "to": [forward_to],
-        "subject": f"[{to or 'bazarof.com.br'}] {subject}"[:998],
+        "subject": f"[{to or 'mydojo.com.br'}] {subject}"[:998],
         "html": banner + body_html,
         "text": f"Mensagem recebida\n{text_banner}\n\n{email.get('text') or ''}",
         "headers": {FORWARD_MARK_HEADER: "1"},
@@ -204,9 +204,9 @@ def forward_received_email(email_id: str) -> str:
     """
     if not is_configured():
         raise ForwardError("encaminhamento não configurado", transient=False)
-    if settings.INBOUND_FORWARD_TO.lower().endswith("@bazarof.com.br"):
+    if settings.INBOUND_FORWARD_TO.lower().endswith("@mydojo.com.br"):
         # Encaminhar para o próprio domínio faria o e-mail voltar ao webhook: loop.
-        raise ForwardError("INBOUND_FORWARD_TO não pode ser @bazarof.com.br", transient=False)
+        raise ForwardError("INBOUND_FORWARD_TO não pode ser @mydojo.com.br", transient=False)
 
     auth = {"Authorization": f"Bearer {settings.RESEND_INBOUND_API_KEY}"}
     try:

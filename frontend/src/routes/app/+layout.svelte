@@ -47,7 +47,7 @@
 
   let sidebarOpen = false;  // controla translate-x em <md (drawer)
   let sidebarCollapsed = false;  // controla width em md+ (60 ↔ 16)
-  const SIDEBAR_COLLAPSED_KEY = 'bazarof_sidebar_collapsed';
+  const SIDEBAR_COLLAPSED_KEY = 'mydojo_sidebar_collapsed';
 
   function toggleSidebar() { sidebarOpen = !sidebarOpen; }
   function closeSidebar() { sidebarOpen = false; }
@@ -326,14 +326,14 @@
            style="border-bottom: 1px solid rgba(255,255,255,0.08);">
         <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg overflow-hidden"
              style="background-color: #f07b30;">
-          <img src="/logo.svg" alt="Bazarof" class="h-5 w-5 object-contain" style="filter: brightness(0) invert(1);" />
+          <img src="/logo.svg" alt="MyDojo" class="h-5 w-5 object-contain" style="filter: brightness(0) invert(1);" />
         </div>
         <div class="min-w-0 {sidebarCollapsed ? 'md:hidden' : ''}">
           <p class="truncate text-sm font-semibold text-white">
-            {$currentTenant?.name ?? 'Bazarof'}
+            {$currentTenant?.name ?? 'MyDojo'}
           </p>
           <p class="truncate text-xs" style="color: rgba(255,255,255,0.45);">
-            {$currentTenant?.subdomain ? `${$currentTenant.subdomain}.bazarof.com.br` : 'bazarof.com.br'}
+            {$currentTenant?.subdomain ? `${$currentTenant.subdomain}.mydojo.com.br` : 'mydojo.com.br'}
           </p>
         </div>
       </div>
@@ -445,7 +445,7 @@
               <div class="flex items-center gap-2.5">
                 <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg overflow-hidden"
                      style="background-color: #1e3a5f;">
-                  <img src="/logo.svg" alt="Bazarof" class="h-5 w-5 object-contain" style="filter: brightness(0) invert(1);" />
+                  <img src="/logo.svg" alt="MyDojo" class="h-5 w-5 object-contain" style="filter: brightness(0) invert(1);" />
                 </div>
                 <div class="min-w-0">
                   <p class="truncate text-xs font-semibold text-gray-800">
@@ -581,7 +581,7 @@
 
           <!-- Breadcrumb -->
           <nav class="flex items-center gap-2 text-sm">
-            <span class="text-gray-400">Bazarof</span>
+            <span class="text-gray-400">MyDojo</span>
             {#if activeItem}
               <svg class="h-3.5 w-3.5 text-gray-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
@@ -600,7 +600,7 @@
               {#if isOwner}
                 <strong>Sua assinatura está inativa.</strong> Seus dados estão preservados — assine para voltar a usar o sistema.
               {:else}
-                <strong>A assinatura da escola está inativa.</strong> Peça ao responsável pela escola para assinar o Bazarof.
+                <strong>A assinatura da escola está inativa.</strong> Peça ao responsável pela escola para assinar o MyDojo.
               {/if}
             </p>
             {#if isOwner && !$page.url.pathname.startsWith('/app/upgrade')}

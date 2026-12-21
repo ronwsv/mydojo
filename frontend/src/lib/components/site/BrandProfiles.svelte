@@ -1,5 +1,5 @@
 <!--
-  "Encontre o Bazarof no LinkedIn, YouTube, …" — usado nos dois rodapés.
+  "Encontre o MyDojo no LinkedIn, YouTube, …" — usado nos dois rodapés.
   A lista vem de BRAND_PROFILES (lib/seo/constants.ts), a mesma do `sameAs`.
   rel="me" reforça no HTML que os perfis são da mesma entidade do site.
 -->
@@ -8,7 +8,7 @@
 </script>
 
 <p class="text-xs leading-relaxed text-white/30">
-  Encontre o Bazarof no
+  Encontre o MyDojo no
   {#each BRAND_PROFILES as p, i}<a
       href={p.url}
       target="_blank"

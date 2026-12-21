@@ -15,8 +15,8 @@
 </script>
 
 <SeoHead
-  title="Política de Privacidade — Bazarof"
-  description="Como o Bazarof trata seus dados pessoais conforme a LGPD: dados coletados, base legal, compartilhamento, direitos do titular e contato do DPO."
+  title="Política de Privacidade — MyDojo"
+  description="Como o MyDojo trata seus dados pessoais conforme a LGPD: dados coletados, base legal, compartilhamento, direitos do titular e contato do DPO."
   path="/privacidade"
   {schemas}
 />
@@ -61,7 +61,7 @@
       </p>
       <ul class="ml-5 mt-2 list-disc space-y-1.5">
         <li><strong class="text-white">De professores/escolas (clientes da Plataforma)</strong>: nome completo, e-mail, telefone, CPF/CNPJ, endereço, dados de pagamento (processados pelo Asaas — não armazenamos número de cartão), credenciais de acesso, histórico de uso da Plataforma.</li>
-        <li><strong class="text-white">De alunos cadastrados pelos professores</strong>: nome, e-mail, telefone, data de nascimento, dados do responsável (quando menor), nível de idioma, histórico de aulas, notas pedagógicas, materiais didáticos compartilhados. Esses dados são inseridos pelo professor que é o Controlador dos dados do aluno; {SITE_NAME} atua como Operador.</li>
+        <li><strong class="text-white">De alunos cadastrados pelos professores</strong>: nome, e-mail, telefone, data de nascimento, dados do responsável (quando menor), modalidade e faixa, histórico de aulas, notas pedagógicas, materiais didáticos compartilhados. Esses dados são inseridos pelo professor que é o Controlador dos dados do aluno; {SITE_NAME} atua como Operador.</li>
         <li><strong class="text-white">Dados técnicos</strong>: IP, navegador, dispositivo, logs de acesso. Coletados via cookies essenciais e logs do servidor.</li>
       </ul>
     </section>

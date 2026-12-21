@@ -132,7 +132,7 @@
   };
 </script>
 
-<svelte:head><title>Suporte — Bazarof</title></svelte:head>
+<svelte:head><title>Suporte — MyDojo</title></svelte:head>
 
 <div class="mx-auto max-w-2xl space-y-6">
 

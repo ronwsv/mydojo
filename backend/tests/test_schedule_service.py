@@ -2,7 +2,7 @@
 Testes do schedule_service — detecção de conflitos e geração de recorrências.
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.test_schedule_service -v
+  docker exec mydojo_backend python -m unittest tests.test_schedule_service -v
 """
 
 import unittest

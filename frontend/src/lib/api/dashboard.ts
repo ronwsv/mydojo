@@ -59,13 +59,13 @@ export interface FinancialTrend {
   months: MonthlyRevenue[];
 }
 
-export interface LevelDistribution  { level: string; count: number }
-export interface LanguageDistribution { language: string; count: number }
+export interface BeltDistribution  { belt: string; count: number }
+export interface ModalityDistribution { modality: string; count: number }
 export interface ContractTypeDistribution { contract_type: string; count: number }
 
 export interface StudentBreakdown {
-  by_level: LevelDistribution[];
-  by_language: LanguageDistribution[];
+  by_belt: BeltDistribution[];
+  by_modality: ModalityDistribution[];
   by_contract_type: ContractTypeDistribution[];
 }
 

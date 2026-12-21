@@ -146,22 +146,22 @@
 
   // 07 — Comparativo.
   const comparison = [
-    { others: 'Cobrança por aluno', bazarof: 'Preço fixo' },
-    { others: 'Estruturas complexas', bazarof: 'Feito para professores e escolas em crescimento' },
-    { others: 'Gestão separada em diferentes ferramentas', bazarof: 'Tudo em um só lugar' },
-    { others: 'Cobranças acompanhadas manualmente', bazarof: 'Cobrança integrada' },
-    { others: 'Contador fora da operação', bazarof: 'Portal do contador com DRE' },
+    { others: 'Cobrança por aluno', mydojo: 'Preço fixo' },
+    { others: 'Estruturas complexas', mydojo: 'Feito para academias e dojôs em crescimento' },
+    { others: 'Gestão separada em diferentes ferramentas', mydojo: 'Tudo em um só lugar' },
+    { others: 'Cobranças acompanhadas manualmente', mydojo: 'Cobrança integrada' },
+    { others: 'Contador fora da operação', mydojo: 'Portal do contador com DRE' },
   ];
 
   // 19 — FAQ.
   const faqs = [
-    { q: 'Vou ter que cadastrar meus alunos novamente?', a: 'Não. Você pode enviar sua planilha e a equipe do Bazarof realiza a migração.' },
-    { q: 'O Bazarof é uma ferramenta de captação de alunos?', a: 'Não. O Bazarof oferece ferramentas para gestão da operação e um site vitrine para apresentação do negócio.' },
+    { q: 'Vou ter que cadastrar meus alunos novamente?', a: 'Não. Você pode enviar sua planilha e a equipe do MyDojo realiza a migração.' },
+    { q: 'O MyDojo é uma ferramenta de captação de alunos?', a: 'Não. O MyDojo oferece ferramentas para gestão da operação e um site vitrine para apresentação do negócio.' },
     { q: 'O preço muda conforme o número de alunos?', a: 'Não. O valor é fixo e os alunos são ilimitados.' },
     { q: 'O aluno tem acesso ao sistema?', a: 'Sim. O aluno possui um portal próprio.' },
     { q: 'O que o aluno consegue consultar?', a: 'Faturas, recibos, contrato, agenda e histórico, conforme as informações disponibilizadas pela operação.' },
-    { q: 'Como funciona a cobrança?', a: 'Você programa as mensalidades e o Bazarof disponibiliza as cobranças por Pix, boleto ou cartão.' },
-    { q: 'Meu contador pode acessar?', a: 'Sim. O Bazarof possui um portal específico para o contador.' },
+    { q: 'Como funciona a cobrança?', a: 'Você programa as mensalidades e o MyDojo disponibiliza as cobranças por Pix, boleto ou cartão.' },
+    { q: 'Meu contador pode acessar?', a: 'Sim. O MyDojo possui um portal específico para o contador.' },
     { q: 'Preciso de cartão para testar?', a: 'Não.' },
     { q: 'Existe fidelidade?', a: 'Não.' },
   ];
@@ -181,7 +181,7 @@
 
   // 17 — Plano do professor.
   const launchPlan = {
-    name: 'Bazarof Professor',
+    name: 'MyDojo Professor',
     description: 'Para professores e profissionais que administram sua própria operação.',
     price: 'R$ 97',
     period: '/mês',
@@ -209,8 +209,8 @@
 </script>
 
 <SeoHead
-  title="Bazarof — gestão para professores de idiomas | R$ 97/mês"
-  description="Alunos, agenda, mensalidades, cobrança automática e contratos com assinatura digital em um só sistema. R$ 97/mês, alunos ilimitados. 7 dias grátis."
+  title="MyDojo — gestão para academias de artes marciais | R$ 97/mês"
+  description="Alunos, turmas, mensalidades, cobrança automática e contratos com assinatura digital em um só sistema. R$ 97/mês, alunos ilimitados. 7 dias grátis."
   path="/"
   schemas={[organizationSchema(), websiteSchema(), softwareApplicationSchema()]}
 />
@@ -345,7 +345,7 @@
         <span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
         <div class="ml-3 flex-1">
           <div class="mx-auto max-w-md rounded-md bg-[#0b1829] px-3 py-1 text-center text-xs text-white/40">
-            bazarof.com.br/sua-escola
+            mydojo.com.br/sua-escola
           </div>
         </div>
       </div>
@@ -364,7 +364,7 @@
         preload="metadata"
         controls
         class="block w-full"
-        aria-label="Demonstração do site vitrine de uma escola no Bazarof"
+        aria-label="Demonstração do site vitrine de uma escola no MyDojo"
       ></video>
     </div>
 
@@ -413,7 +413,7 @@
 
     <!-- Fecho da seção: a promessa, em uma linha. -->
     <p class="mt-12 border-l-2 border-accent-500 py-2 pl-8 font-display text-2xl font-semibold leading-snug text-white md:text-3xl">
-      O Bazarof reúne sua operação em um só lugar.
+      O MyDojo reúne sua operação em um só lugar.
     </p>
 
   </div>
@@ -421,7 +421,7 @@
 
 
 <!-- ====================================================================
-     O QUE O BAZAROF RESOLVE — faixa de transição entre o problema e o
+     O QUE O MYDOJO RESOLVE — faixa de transição entre o problema e o
      catálogo de funcionalidades. Fundo #080f1a para não encostar nos
      vizinhos (#0f1e33 acima, #0b1829 abaixo).
      ==================================================================== -->
@@ -437,7 +437,7 @@
     </p>
     <p class="mt-8 font-display text-xl font-semibold leading-snug text-white md:text-2xl">
       Você centraliza a operação.<br/>
-      <span class="text-accent-400">O Bazarof organiza as informações.</span>
+      <span class="text-accent-400">O MyDojo organiza as informações.</span>
     </p>
   </div>
 </section>
@@ -486,7 +486,7 @@
         Cadastro, gestão e financeiro.<br/>Uma operação.
       </h2>
       <p class="mx-auto mt-4 max-w-xl text-white/50">
-        A maioria das ferramentas resolve apenas uma parte da operação. O Bazarof reúne as
+        A maioria das ferramentas resolve apenas uma parte da operação. O MyDojo reúne as
         principais etapas em um único sistema.
       </p>
     </div>
@@ -549,11 +549,11 @@
     </div>
 
     <!-- 07 — Comparativo -->
-    <p class="mb-4 mt-16 text-center text-sm font-semibold uppercase tracking-widest text-accent-500">Por que Bazarof?</p>
+    <p class="mb-4 mt-16 text-center text-sm font-semibold uppercase tracking-widest text-accent-500">Por que MyDojo?</p>
     <div class="overflow-hidden rounded-2xl border border-white/10">
       <div class="grid grid-cols-2 border-b border-white/10 bg-white/5">
         <div class="px-5 py-4 text-sm font-semibold text-white/50">Outros sistemas</div>
-        <div class="px-5 py-4 text-sm font-semibold text-accent-400">O Bazarof</div>
+        <div class="px-5 py-4 text-sm font-semibold text-accent-400">O MyDojo</div>
       </div>
       {#each comparison as row, i}
         <div class="grid grid-cols-2 {i < comparison.length - 1 ? 'border-b border-white/5' : ''}">
@@ -567,7 +567,7 @@
             <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
             </svg>
-            {row.bazarof}
+            {row.mydojo}
           </div>
         </div>
       {/each}
@@ -841,7 +841,7 @@
       Você não precisa começar do zero.
     </p>
     <p class="mx-auto mt-3 max-w-xl text-base leading-relaxed text-white/50">
-      Envie sua planilha e a equipe do Bazarof realiza a migração dos seus alunos.
+      Envie sua planilha e a equipe do MyDojo realiza a migração dos seus alunos.
     </p>
     <p class="mt-8 font-display text-xl font-semibold text-white md:text-2xl">
       Comece com sua operação <span class="text-accent-400">já organizada.</span>
@@ -863,7 +863,7 @@
       Criado a partir<br/>de uma operação real.
     </h2>
     <p class="mt-6 text-base leading-relaxed text-white/60">
-      O Bazarof nasceu a partir da experiência de uma operação de ensino de idiomas.
+      O MyDojo nasceu a partir da experiência de uma operação de ensino de idiomas.
     </p>
     <p class="mt-4 text-base leading-relaxed text-white/50">
       Cadastro de alunos, agenda, contratos, mensalidades, cobranças e financeiro fazem parte da
@@ -875,64 +875,6 @@
   </div>
 </section>
 
-
-<!-- ====================================================================
-     14 — QUEM CRIOU
-     ==================================================================== -->
-<section class="bg-[#080f1a] py-24">
-  <div class="mx-auto max-w-5xl px-6">
-
-    <div class="grid items-center gap-12 md:grid-cols-[auto_1fr]">
-
-      <!-- Fotos reais dos dois criadores.
-           Imagens 320×320 (1:1) — object-cover puro centra perfeitamente
-           sem precisar de object-position custom. Se trocar por retrato
-           vertical futuramente, voltar a adicionar object-[50%_30%]. -->
-      <div class="flex flex-shrink-0 items-center justify-center gap-3 md:flex-col md:gap-4">
-        <div class="relative">
-          <img src="/dennis.png" alt="Dennis George Viera, fundador do Bazarof"
-            class="h-28 w-28 rounded-full object-cover ring-2 ring-accent-500/30 md:h-32 md:w-32"
-            loading="lazy"/>
-          <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-300">
-            Language Coach
-          </span>
-        </div>
-        <div class="relative">
-          <img src="/ron.jpg" alt="Ron Williams Viera, software engineer do Bazarof"
-            class="h-28 w-28 rounded-full object-cover ring-2 ring-white/20 md:h-32 md:w-32"
-            loading="lazy"/>
-          <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/60">
-            Software Engineer
-          </span>
-        </div>
-      </div>
-
-      <!-- Texto -->
-      <div class="text-center md:text-left">
-        <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-accent-500">Quem criou</p>
-        <h2 class="mb-6 text-3xl font-bold text-white md:text-4xl">
-          Criado por quem vive<br class="hidden md:inline"/>
-          o mercado educacional.
-        </h2>
-        <p class="mb-4 text-base leading-relaxed text-white/60">
-          O Bazarof nasceu da experiência de quem vive diariamente a operação de negócios
-          educacionais. <strong class="text-white">Dennis George Viera</strong>, language coach e
-          empreendedor, idealizou a plataforma para resolver problemas reais — desorganização,
-          cobrança manual, excesso de ferramentas e falta de estrutura operacional.
-          <strong class="text-white">Ron Williams Viera</strong>, software engineer, traduziu essa
-          visão em código, design e infraestrutura técnica que sustenta o produto.
-        </p>
-        <p class="text-sm text-white/40">
-          — Dennis George Viera <span class="text-white/30">(language coach)</span>
-          &nbsp;·&nbsp;
-          Ron Williams Viera <span class="text-white/30">(software engineer)</span>
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
 
 
 <!-- ====================================================================
@@ -951,7 +893,7 @@
         </h2>
         <p class="mb-6 text-base leading-relaxed text-white/60">
           Acesse alunos, agenda, mensalidades e informações da operação pelo celular.
-          O Bazarof pode ser fixado na tela inicial como aplicativo.
+          O MyDojo pode ser fixado na tela inicial como aplicativo.
         </p>
         <ul class="flex flex-col gap-3 text-left md:items-start">
           {#each ['Acesso pelo celular', 'Pode ser instalado como PWA', 'Notificações por WhatsApp (em breve)', 'Portal do aluno adaptado para celular'] as bullet}
@@ -1011,7 +953,7 @@
 
       <div class="text-center sm:text-left">
         <p class="tabular font-display text-4xl font-semibold text-accent-500 sm:text-5xl">R$ 97</p>
-        <p class="mt-2 max-w-[15rem] text-sm leading-relaxed text-white/55">o mês inteiro de Bazarof, com quantos alunos você tiver</p>
+        <p class="mt-2 max-w-[15rem] text-sm leading-relaxed text-white/55">o mês inteiro de MyDojo, com quantos alunos você tiver</p>
       </div>
     </div>
 
@@ -1021,7 +963,7 @@
     </p>
 
     <p class="mx-auto mt-3 max-w-xl text-center text-xs text-white/25">
-      Cálculo sobre uma mensalidade de R$ 480 — a faixa usual de aula particular de idiomas fica entre R$ 300 e R$ 500.
+      Cálculo sobre uma mensalidade de R$ 480.
     </p>
 
   </div>
@@ -1187,19 +1129,19 @@
           Ainda tem dúvidas?<br/>A gente responde.
         </h2>
         <p class="mb-8 text-white/50">
-          Somos dois, e quem responde é o Dennis ou o Ron. Conte quantos alunos você tem e como
-          organiza sua operação. A gente explica como o Bazarof pode se encaixar no seu negócio.
+          Conte quantos alunos você tem e como
+          organiza sua operação. A gente explica como o MyDojo pode se encaixar no seu negócio.
         </p>
 
         <div class="flex flex-col gap-4">
           <!-- Endereço no domínio próprio (mesmo de seo/constants.ts).
                Um @gmail.com numa página que vende profissionalização era a
                contradição mais cara do site. -->
-          <a href="mailto:contato@bazarof.com.br" class="flex items-center gap-3 text-sm text-white/60 transition hover:text-white">
+          <a href="mailto:contato@mydojo.com.br" class="flex items-center gap-3 text-sm text-white/60 transition hover:text-white">
             <svg class="h-5 w-5 text-accent-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
             </svg>
-            contato@bazarof.com.br
+            contato@mydojo.com.br
           </a>
           <div class="flex items-center gap-3 text-sm text-white/60">
             <svg class="h-5 w-5 text-accent-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -1289,7 +1231,7 @@
       <!-- Logo + social -->
       <div class="flex items-center gap-4">
         <a href="/" class="flex items-center gap-2">
-          <img src="/logo.svg" alt="Bazarof" class="h-7 w-7 object-contain" />
+          <img src="/logo.svg" alt="MyDojo" class="h-7 w-7 object-contain" />
           <span class="text-sm font-bold text-white">Bazar<span class="text-accent-500">of</span></span>
         </a>
 
@@ -1298,10 +1240,10 @@
              que buscador e LLM entendem que o site e o perfil são a mesma
              entidade. rel="me" reforça o vínculo do lado do HTML. -->
         <a
-          href="https://www.instagram.com/bazarof.tech/"
+          href="https://www.instagram.com/mydojo.tech/"
           target="_blank"
           rel="me noopener noreferrer"
-          aria-label="Instagram do Bazarof (abre em nova aba)"
+          aria-label="Instagram do MyDojo (abre em nova aba)"
           class="text-white/30 transition hover:text-white"
         >
           <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -1316,7 +1258,6 @@
         <button on:click={() => scrollToSection('plans')} class="transition hover:text-white">Planos</button>
         <button on:click={() => scrollToSection('contact')} class="transition hover:text-white">Contato</button>
         <a href="/blog" class="transition hover:text-white">Blog</a>
-        <a href="/ferramentas" class="transition hover:text-white">Ferramentas grátis</a>
         <a href="/login" class="transition hover:text-white">Login</a>
         <!-- O link para /admin/login foi removido do rodapé público:
              não há motivo para anunciar a porta do super admin numa
@@ -1324,7 +1265,7 @@
       </nav>
 
       <p class="text-xs text-white/20">
-        © {new Date().getFullYear()} Bazarof · Todos os direitos reservados
+        © {new Date().getFullYear()} MyDojo · Todos os direitos reservados
       </p>
 
     </div>

@@ -107,7 +107,7 @@ def student_login(request: Request, payload: StudentLoginRequest, session: Sessi
             reason = "wrong_password"
         log_security_event(
             "login.student_failed",
-            level=logging.WARNING,
+            belt=logging.WARNING,
             request=request,
             email=email_lc[:200],
             tenant_id=tenant.id,
@@ -301,8 +301,8 @@ def export_my_data(request: Request, current_student: CurrentStudent, session: S
             "phone": current_student.responsible_phone,
             "email": current_student.responsible_email,
         },
-        "language": current_student.language.value if current_student.language else None,
-        "level": current_student.level.value if current_student.level else None,
+        "modality": current_student.modality.value if current_student.modality else None,
+        "belt": current_student.belt.value if current_student.belt else None,
         "preferred_schedule": current_student.preferred_schedule,
         "interests": current_student.interests,
         "created_at": current_student.created_at.isoformat() if current_student.created_at else None,
@@ -438,7 +438,7 @@ def anonymize_my_data(
     ):
         log_security_event(
             "lgpd.student_anonymize_failed",
-            level=logging.WARNING,
+            belt=logging.WARNING,
             request=request,
             student_id=current_student.id,
             tenant_id=current_student.tenant_id,

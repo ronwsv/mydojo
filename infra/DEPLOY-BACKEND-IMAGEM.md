@@ -15,12 +15,12 @@
 
 ## Como o deploy funciona aqui (por isso o roteiro tem duas metades)
 
-- `backend`, `worker` e `beat` montam `./backend:/app`: o **código vem do `git pull`**. As **bibliotecas vêm da imagem** (`mybusiness-backend`, `mybusiness-worker`; o `beat` usa a imagem do `worker`). As duas imagens atuais têm 3 semanas.
+- `backend`, `worker` e `beat` montam `./backend:/app`: o **código vem do `git pull`**. As **bibliotecas vêm da imagem** (`mydojo-backend`, `mydojo-worker`; o `beat` usa a imagem do `worker`). As duas imagens atuais têm 3 semanas.
 - Consequência: `git pull` sozinho **não** atualiza as bibliotecas, e é preciso `docker compose build`.
 - Consequência no rollback: voltar só a imagem **não basta**; o código também (bind mount). O roteiro cobre as duas coisas.
 - O `frontend` só roda `npm run build` se a pasta `frontend/build` **não existir**. Depois do `git pull`, é preciso apagá-la.
 - O backend **não tem healthcheck** do Docker: a verificação é manual (abaixo).
-- O startup do backend roda `create_db_and_tables()` como `bizcore` (dono): é ele que cria a coluna nova. **O backend tem que subir antes do worker/beat.**
+- O startup do backend roda `create_db_and_tables()` como `mydojo` (dono): é ele que cria a coluna nova. **O backend tem que subir antes do worker/beat.**
 
 ## Quando
 
@@ -28,7 +28,7 @@
 - Evitar o minuto 0 de cada hora (lembretes de aula) e 15/30/45 (reenvio de cancelamento a cada 15 min e sync do Asaas a cada 30) **no momento exato dos reinícios**. Os reinícios duram segundos; escolha o início do passo 5 num minuto como `:07` ou `:37`.
 - O backup automático roda às 03:15 (Brasília): não conflita.
 - **Duração total: ~25 min.** Indisponibilidade da **API: ~20 s**. Do **site (frontend): ~3 min**.
-- Gate de uso (executar antes e de novo logo antes do passo 5): `docker logs bizcore_backend --since 10m | grep -E '"(GET|POST|PATCH|PUT|DELETE) /api' | grep -v /health | wc -l` — se houver tráfego real, **espere ou adie**.
+- Gate de uso (executar antes e de novo logo antes do passo 5): `docker logs mydojo_backend --since 10m | grep -E '"(GET|POST|PATCH|PUT|DELETE) /api' | grep -v /health | wc -l` — se houver tráfego real, **espere ou adie**.
 
 ## Antes da janela (qualquer dia)
 
@@ -36,11 +36,11 @@
 - [ ] Comparar o escopo: `git log --oneline 9b2a6d4..origin/master` (`9b2a6d4` = commit atual do servidor).
 - [ ] Escolher e avisar a janela (se quiser avisar os donos de escola).
 
-## Roteiro (no servidor: `ssh BZ-ubuntu`, pasta `/var/www/mybusiness`, comandos com `sudo` porque o `.env` é 600)
+## Roteiro (no servidor: `ssh seu-servidor`, pasta `/var/www/mydojo`, comandos com `sudo` porque o `.env` é 600)
 
 ```bash
-cd /var/www/mybusiness
-G="sudo git -c safe.directory=/var/www/mybusiness"
+cd /var/www/mydojo
+G="sudo git -c safe.directory=/var/www/mydojo"
 ```
 
 ### 1. Registrar o ponto de volta
@@ -48,15 +48,15 @@ G="sudo git -c safe.directory=/var/www/mybusiness"
 ```bash
 $G rev-parse --short HEAD                          # anote: deve ser 9b2a6d4
 STAMP=$(date +%Y%m%d-%H%M)
-docker tag mybusiness-backend:latest mybusiness-backend:rollback-$STAMP
-docker tag mybusiness-worker:latest  mybusiness-worker:rollback-$STAMP
+docker tag mydojo-backend:latest mydojo-backend:rollback-$STAMP
+docker tag mydojo-worker:latest  mydojo-worker:rollback-$STAMP
 docker images | grep -E "rollback-$STAMP"          # as duas tags devem aparecer
 ```
 
 ### 2. Backup do banco antes de mexer
 
 ```bash
-sudo sh -c "umask 077; docker exec bizcore_db pg_dump -U bizcore bizcore_db | gzip > /var/www/backups/pre-deploy-$STAMP.sql.gz"
+sudo sh -c "umask 077; docker exec mydojo_db pg_dump -U mydojo mydojo_db | gzip > /var/www/backups/pre-deploy-$STAMP.sql.gz"
 sudo ls -lh /var/www/backups/pre-deploy-$STAMP.sql.gz     # tamanho coerente (não zero)
 ```
 
@@ -80,7 +80,7 @@ sudo docker compose run --rm --no-deps backend sh -c  "pip check && pip list 2>/
 **3.2 Nenhuma biblioteca mudou sem aviso** (compara com o que roda em produção agora):
 
 ```bash
-docker exec bizcore_backend pip freeze 2>/dev/null | tr 'A-Z' 'a-z' | sort > /tmp/pip-prod.txt
+docker exec mydojo_backend pip freeze 2>/dev/null | tr 'A-Z' 'a-z' | sort > /tmp/pip-prod.txt
 sudo docker compose run --rm --no-deps -T backend pip freeze 2>/dev/null | tr 'A-Z' 'a-z' | sort > /tmp/pip-novo.txt
 diff /tmp/pip-prod.txt /tmp/pip-novo.txt
 ```
@@ -104,33 +104,33 @@ Rode o comando de tráfego da seção "Quando". Se há usuário ativo, espere.
 
 ```bash
 sudo docker compose up -d backend
-docker logs -f bizcore_backend --tail 30          # esperar "Application startup complete."; Ctrl+C
+docker logs -f mydojo_backend --tail 30          # esperar "Application startup complete."; Ctrl+C
 ```
 
 Verificar:
 
 ```bash
 # coluna nova criada pelo startup (dono):
-docker exec bizcore_db psql -U bizcore -d bizcore_db -Atc \
+docker exec mydojo_db psql -U mydojo -d mydojo_db -Atc \
   "select column_name, data_type, is_nullable, column_default from information_schema.columns where table_name='users' and column_name='must_change_password'"
 # esperado: must_change_password|boolean|NO|false
 
-# API responde e o app segue como bazarof_app:
+# API responde e o app segue como mydojo_app:
 curl -s -o /dev/null -w "health=%{http_code}\n" http://127.0.0.1:8020/health
 curl -s -o /dev/null -w "plans=%{http_code}\n"  http://127.0.0.1:8020/api/v1/subscription/plans
-docker exec bizcore_db psql -U bizcore -d bizcore_db -Atc \
-  "select usename, count(*) from pg_stat_activity where datname='bizcore_db' group by 1"
-docker logs bizcore_backend --since 2m 2>&1 | grep -iE "error|traceback|permission denied|email_validator|ModuleNotFound" | head
+docker exec mydojo_db psql -U mydojo -d mydojo_db -Atc \
+  "select usename, count(*) from pg_stat_activity where datname='mydojo_db' group by 1"
+docker logs mydojo_backend --since 2m 2>&1 | grep -iE "error|traceback|permission denied|email_validator|ModuleNotFound" | head
 ```
 
-Esperado: 200, 200, `bazarof_app` presente e **nenhuma** linha de erro. **Qualquer erro → rollback.**
+Esperado: 200, 200, `mydojo_app` presente e **nenhuma** linha de erro. **Qualquer erro → rollback.**
 
 ### 6. Worker e beat (só depois do backend de pé)
 
 ```bash
 sudo docker compose up -d worker beat
-docker logs bizcore_worker --tail 15 | grep -iE "ready|error|traceback"
-docker logs bizcore_beat   --tail 10 | grep -iE "Starting|error|traceback"
+docker logs mydojo_worker --tail 15 | grep -iE "ready|error|traceback"
+docker logs mydojo_beat   --tail 10 | grep -iE "Starting|error|traceback"
 ```
 
 ### 7. Frontend (site fora do ar por ~3 min)
@@ -139,7 +139,7 @@ docker logs bizcore_beat   --tail 10 | grep -iE "Starting|error|traceback"
 sudo docker compose stop frontend
 sudo rm -rf frontend/build
 sudo docker compose up -d frontend                 # roda npm install + npm run build + node build/
-docker logs -f bizcore_frontend --tail 20          # esperar "Listening on"; Ctrl+C
+docker logs -f mydojo_frontend --tail 20          # esperar "Listening on"; Ctrl+C
 curl -s -o /dev/null -w "front=%{http_code}\n" http://127.0.0.1:5174/
 ```
 
@@ -148,9 +148,9 @@ Se o build do frontend falhar, o **backend segue servindo a API**; use o rollbac
 ## Verificação final (≈10 min)
 
 Automática (eu faço):
-- [ ] Fila: `docker exec bizcore_worker celery -A app.worker.celery_app inspect ping` → `pong`.
+- [ ] Fila: `docker exec mydojo_worker celery -A app.worker.celery_app inspect ping` → `pong`.
 - [ ] Rotas sem token respondem 401; tenant inexistente 404; `/uploads/contracts/...` 404; CORS preflight com a origem do site libera e uma origem estranha dá 400.
-- [ ] `pg_stat_activity`: API, worker e beat como `bazarof_app`.
+- [ ] `pg_stat_activity`: API, worker e beat como `mydojo_app`.
 - [ ] Logs do backend, worker e beat sem `Traceback`/`permission denied`.
 
 Manual (você):
@@ -161,22 +161,22 @@ Manual (você):
 
 ## Observação (48 h)
 
-- [ ] E-mail de alerta de erro 500 (bazaroftech@gmail.com): nenhum esperado.
-- [ ] `docker logs bizcore_backend --since 24h 2>&1 | grep -iE "Erro não tratado|Traceback" | head`
+- [ ] E-mail de alerta de erro 500 (mydojotech@gmail.com): nenhum esperado.
+- [ ] `docker logs mydojo_backend --since 24h 2>&1 | grep -iE "Erro não tratado|Traceback" | head`
 - [ ] Depois da primeira execução de cada tarefa do beat (03:00 `mark_overdue_invoices`, 04:00 `generate_platform_invoices`), conferir nos logs do worker que concluíram.
-- [ ] Marcar no [checklist](../checklist-maturidade-bazarof.md) os pilares 3 e 10 como em produção.
+- [ ] Marcar no [checklist](../checklist-maturidade-sistema.md) os pilares 3 e 10 como em produção.
 
 ## Rollback (≈5 min) — **código E imagem**, porque o código vem de bind mount
 
 ```bash
-cd /var/www/mybusiness
-G="sudo git -c safe.directory=/var/www/mybusiness"
+cd /var/www/mydojo
+G="sudo git -c safe.directory=/var/www/mydojo"
 PREV=9b2a6d4          # o hash anotado no passo 1
 STAMP=<o carimbo do passo 1>
 
 $G checkout --detach $PREV                                   # código anterior
-docker tag mybusiness-backend:rollback-$STAMP mybusiness-backend:latest
-docker tag mybusiness-worker:rollback-$STAMP  mybusiness-worker:latest
+docker tag mydojo-backend:rollback-$STAMP mydojo-backend:latest
+docker tag mydojo-worker:rollback-$STAMP  mydojo-worker:latest
 sudo docker compose up -d --no-build backend                 # API volta em segundos
 sudo docker compose up -d --no-build worker beat
 

@@ -148,9 +148,9 @@
     contract_renewal: 'Contrato',
     trial_expiring: 'Trial expirando',
     announcement: 'Comunicado (escola)',
-    platform_payment_failed: 'Pagamento Bazarof',
-    platform_welcome: 'Boas-vindas Bazarof',
-    platform_broadcast: 'Comunicado Bazarof',
+    platform_payment_failed: 'Pagamento MyDojo',
+    platform_welcome: 'Boas-vindas MyDojo',
+    platform_broadcast: 'Comunicado MyDojo',
   };
 
   // ---------------------------------------------------------------------------

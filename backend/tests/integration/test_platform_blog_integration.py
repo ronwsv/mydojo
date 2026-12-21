@@ -1,11 +1,11 @@
 """
-Testes de integração — blog da plataforma (bazarof.com.br/blog).
+Testes de integração — blog da plataforma (mydojo.com.br/blog).
 
   Super-admin:  /api/v1/admin/blog/...
   Público:      /api/v1/public/blog/...
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.integration.test_platform_blog_integration -v
+  docker exec mydojo_backend python -m unittest tests.integration.test_platform_blog_integration -v
 """
 
 import tempfile
@@ -90,7 +90,7 @@ class TestCrudEPublicacao(_Base):
         post = self.create()
         self.assertEqual(post["slug"], "como-cobrar-aluno-atrasado-sem-estragar-a-relacao")
         self.assertEqual(post["status"], "draft")
-        self.assertEqual(post["author_name"], "Equipe Bazarof")
+        self.assertEqual(post["author_name"], "Equipe MyDojo")
         self.assertIsNone(post["public_url"])
 
     def test_rascunho_nao_aparece_no_publico(self):
@@ -103,7 +103,7 @@ class TestCrudEPublicacao(_Base):
                            faq=[{"q": "Posso cobrar juros?", "a": "Sim, 1% ao mês é o padrão."}])
         r = self.publish(post["id"])
         self.assertEqual(r.status_code, 200, r.text)
-        self.assertEqual(r.json()["public_url"], f"https://bazarof.com.br/blog/{post['slug']}")
+        self.assertEqual(r.json()["public_url"], f"https://mydojo.com.br/blog/{post['slug']}")
         self.ping.assert_called_once()
 
         lst = self.client.get(f"{PUBLIC}/").json()

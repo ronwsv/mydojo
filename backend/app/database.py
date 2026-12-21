@@ -220,7 +220,7 @@ _ADD_TABLES = [
         created_by   INTEGER NOT NULL REFERENCES users(id),
         student_name TEXT NOT NULL,
         course_name  TEXT NOT NULL,
-        level        VARCHAR(4) NOT NULL,
+        belt         TEXT NOT NULL,
         issued_by    TEXT NOT NULL,
         course_start DATE NOT NULL,
         course_end   DATE NOT NULL,

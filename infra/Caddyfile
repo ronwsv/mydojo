@@ -1,5 +1,5 @@
 # =========================================================================
-# Caddyfile — Bazarof (produção em servidor único)
+# Caddyfile — MyDojo (produção em servidor único)
 # =========================================================================
 # Caddy emite e renova certs Let's Encrypt automaticamente (HTTP-01 challenge).
 # Requer:
@@ -13,7 +13,7 @@
 # Defaults globais
 {
     # Email pra avisos de cert (Let's Encrypt). Mantenha um email real.
-    email contato.bazarof@gmail.com
+    email contato.mydojo@gmail.com
 }
 
 # -------------------------------------------------------------------------
@@ -38,7 +38,7 @@
         # connect-src inclui viacep.com.br: autofill de endereço em /app/students
         # e /app/settings → Escola faz fetch direto pra ViaCEP (API pública,
         # sem auth, retorna logradouro/bairro/cidade/UF a partir do CEP).
-        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.bazarof.com.br https://bazarof.com.br wss://bazarof.com.br https://viacep.com.br; frame-src 'self' https://docuseal.bazarof.com.br https://www.youtube.com https://www.google.com https://maps.google.com blob:; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.mydojo.com.br https://mydojo.com.br wss://mydojo.com.br https://viacep.com.br; frame-src 'self' https://docuseal.mydojo.com.br https://www.youtube.com https://www.google.com https://maps.google.com blob:; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
         X-Content-Type-Options "nosniff"
         X-Frame-Options "DENY"
         Referrer-Policy "strict-origin-when-cross-origin"
@@ -55,14 +55,14 @@
 # Posto ANTES da definição do apex porque Caddy seleciona o handler mais
 # específico — o redirect "ganha" pra www, e o bloco de baixo serve o apex.
 # -------------------------------------------------------------------------
-www.bazarof.com.br {
-    redir https://bazarof.com.br{uri} permanent
+www.mydojo.com.br {
+    redir https://mydojo.com.br{uri} permanent
 }
 
 # -------------------------------------------------------------------------
 # Frontend público (landing + login + painel + portal aluno via path)
 # -------------------------------------------------------------------------
-bazarof.com.br {
+mydojo.com.br {
     encode gzip zstd
     import security_headers
 
@@ -80,7 +80,7 @@ bazarof.com.br {
     # definido em build time e a imagem vem pré-compilada).
     #
     # O PAINEL não abre por aqui — os assets dele apontam pra raiz e dariam
-    # 404. Painel: analytics.bazarof.com.br (bloco abaixo).
+    # 404. Painel: analytics.mydojo.com.br (bloco abaixo).
     # -------------------------------------------------------------------
     handle_path /stats/* {
         reverse_proxy localhost:3091
@@ -94,7 +94,7 @@ bazarof.com.br {
 
     # Logs em arquivo (rotação automática via Caddy).
     log {
-        output file /var/log/caddy/bazarof-front.log
+        output file /var/log/caddy/mydojo-front.log
         format console
     }
 }
@@ -102,7 +102,7 @@ bazarof.com.br {
 # -------------------------------------------------------------------------
 # Backend API
 # -------------------------------------------------------------------------
-api.bazarof.com.br {
+api.mydojo.com.br {
     encode gzip zstd
     import security_headers
 
@@ -110,7 +110,7 @@ api.bazarof.com.br {
     reverse_proxy localhost:8020
 
     log {
-        output file /var/log/caddy/bazarof-api.log
+        output file /var/log/caddy/mydojo-api.log
         format console
     }
 }
@@ -119,7 +119,7 @@ api.bazarof.com.br {
 # Painel do Umami (analytics)
 #
 # Só o painel administrativo vive aqui — a coleta acontece em
-# bazarof.com.br/stats, no mesmo origin do site, pra não abrir exceção na CSP.
+# mydojo.com.br/stats, no mesmo origin do site, pra não abrir exceção na CSP.
 #
 # REQUER um A record `analytics` → 187.127.251.125 no registro.br. Enquanto o
 # DNS não existir, o Caddy não emite certificado e este bloco fica inerte
@@ -127,12 +127,12 @@ api.bazarof.com.br {
 #     ssh -L 3091:127.0.0.1:3091 usuario@servidor
 #     e abrir http://localhost:3091
 # -------------------------------------------------------------------------
-analytics.bazarof.com.br {
+analytics.mydojo.com.br {
     encode gzip zstd
     reverse_proxy localhost:3091
 
     log {
-        output file /var/log/caddy/bazarof-analytics.log
+        output file /var/log/caddy/mydojo-analytics.log
         format console
     }
 }
@@ -140,12 +140,12 @@ analytics.bazarof.com.br {
 # -------------------------------------------------------------------------
 # DocuSeal (assinatura digital)
 # -------------------------------------------------------------------------
-docuseal.bazarof.com.br {
+docuseal.mydojo.com.br {
     encode gzip zstd
     reverse_proxy localhost:3090
 
     log {
-        output file /var/log/caddy/bazarof-docuseal.log
+        output file /var/log/caddy/mydojo-docuseal.log
         format console
     }
 }
@@ -154,16 +154,16 @@ docuseal.bazarof.com.br {
 # 🔮 MIGRAÇÃO FUTURA — wildcard p/ subdomínios de escolas
 # =========================================================================
 # Quando tiver:
-#   1. DNS A record  *.bazarof.com.br  →  187.127.251.125
+#   1. DNS A record  *.mydojo.com.br  →  187.127.251.125
 #   2. (Opcional) cert wildcard via DNS-01. Em HTTP-01 não dá wildcard, mas
 #      cada subdomínio novo recebe cert sob demanda (lento no 1º hit).
 #
 # Descomentar este bloco — middleware do backend já resolve tenant pelo Host:
 #
-# *.bazarof.com.br {
+# *.mydojo.com.br {
 #     reverse_proxy localhost:5174
 #     log {
-#         output file /var/log/caddy/bazarof-tenants.log
+#         output file /var/log/caddy/mydojo-tenants.log
 #         format console
 #     }
 # }

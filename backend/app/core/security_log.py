@@ -3,7 +3,7 @@ Log estruturado para eventos de segurança.
 
 Logger nomeado `security` (separado do raiz pra não afetar logs de
 aplicação normais). Saída JSON-line em `stderr` — mesmo destino do
-uvicorn, fica visível em `docker logs bizcore_backend` sem
+uvicorn, fica visível em `docker logs mydojo_backend` sem
 reconfiguração de hooks. Cada linha é um JSON parseable por jq /
 elasticsearch / loki / qualquer ferramenta forense futura.
 

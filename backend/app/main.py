@@ -41,8 +41,8 @@ async def lifespan(app: FastAPI):
 _is_prod = settings.ENVIRONMENT == "production"
 
 app = FastAPI(
-    title="Bazarof API",
-    description="Plataforma SaaS para professores de idiomas",
+    title="MyDojo API",
+    description="Plataforma SaaS para escolas de artes marciais",
     version="0.1.0",
     lifespan=lifespan,
     docs_url=None if _is_prod else "/docs",
@@ -98,7 +98,7 @@ if _is_prod and _wildcard:
     raise RuntimeError(
         "ALLOWED_ORIGINS contém '*' em produção. CORS wildcard quebra cookies "
         "de autenticação e expõe a API a qualquer site. Liste explicitamente "
-        "os domínios permitidos (ex: [\"https://bazarof.com.br\"])."
+        "os domínios permitidos (ex: [\"https://mydojo.com.br\"])."
     )
 
 _cors_origins = ["*"] if _wildcard else _origins

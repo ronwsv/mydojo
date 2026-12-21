@@ -162,7 +162,7 @@
   }
 </script>
 
-<svelte:head><title>Relatórios — Bazarof</title></svelte:head>
+<svelte:head><title>Relatórios — MyDojo</title></svelte:head>
 
 <div class="mx-auto max-w-2xl space-y-6">
 
@@ -440,7 +440,7 @@
         </span>
         <div>
           <h2 class="text-sm font-semibold text-gray-800">Lista completa de alunos</h2>
-          <p class="text-xs text-gray-400">Nome, contato, nível, plano e status · exporta CSV</p>
+          <p class="text-xs text-gray-400">Nome, contato, faixa, plano e status · exporta CSV</p>
         </div>
       </div>
 

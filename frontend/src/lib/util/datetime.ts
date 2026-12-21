@@ -2,7 +2,7 @@
 // Centralizados aqui porque a tela de Agenda e o wizard de Matrícula compartilham
 // o mesmo form de criação de aulas.
 //
-// REGRA: a Bazarof opera SEMPRE em America/Sao_Paulo (UTC-3 fixo desde 2019
+// REGRA: a MyDojo opera SEMPRE em America/Sao_Paulo (UTC-3 fixo desde 2019
 // — Brasil aboliu o horário de verão). NÃO usamos o fuso do navegador porque:
 //   1. Professor pode estar viajando e ver hora de outro país.
 //   2. SO do user pode estar com fuso configurado errado.

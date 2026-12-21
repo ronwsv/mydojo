@@ -1,11 +1,11 @@
-# Plano RLS (pilar 5) — Bazarof
+# Plano RLS (pilar 5) — MyDojo
 
 > Objetivo: se um endpoint esquecer o `.where(tenant_id == ...)`, o **banco** impede o vazamento entre escolas.
 > Hoje são ~251 filtros manuais; RLS é a rede de segurança.
 > Pré-requisito: C1 aplicado no servidor ([infra/C1-BANCO-REDIS-LOCKDOWN.md](../infra/C1-BANCO-REDIS-LOCKDOWN.md)).
 
 ## Por que ainda não tem efeito
-O app conecta como `bizcore`: superuser, `bypassrls` e dono das tabelas. Superuser e dono ignoram policies. Criar policy sem trocar o usuário não protege nada.
+O app conecta como `mydojo`: superuser, `bypassrls` e dono das tabelas. Superuser e dono ignoram policies. Criar policy sem trocar o usuário não protege nada.
 
 ## O que o código faz hoje (levantado em 04/11)
 - Uma única `engine` (`database.py`), sessão por request via `get_session()`. **Nada define o tenant na sessão.**
@@ -19,8 +19,8 @@ O app conecta como `bizcore`: superuser, `bypassrls` e dono das tabelas. Superus
 
 ## Desenho
 **Dois papéis no Postgres**
-1. `bizcore` (dono): só migrações/startup. Mantém superuser por enquanto.
-2. `bazarof_app` (novo): `NOSUPERUSER NOBYPASSRLS`, só `SELECT/INSERT/UPDATE/DELETE` + `USAGE` nas sequences. Usado por API e worker.
+1. `mydojo` (dono): só migrações/startup. Mantém superuser por enquanto.
+2. `mydojo_app` (novo): `NOSUPERUSER NOBYPASSRLS`, só `SELECT/INSERT/UPDATE/DELETE` + `USAGE` nas sequences. Usado por API e worker.
 
 **Contexto por transação**: variável `app.tenant_id` (e `app.bypass`) definida com `SET LOCAL` / `set_config(..., true)` no início da transação. Pooling seguro porque `LOCAL` morre no commit/rollback.
 
@@ -41,7 +41,7 @@ Sem contexto definido = **zero linhas** (falha fechada). Tabelas com `tenant_id`
 | Fase | O que | Risco |
 |---|---|---|
 | 0 | Subir o C1 no servidor. Medir em produção quais queries rodam sem filtro de tenant (log). | nenhum |
-| 1 | Criar `bazarof_app` + GRANTs; separar `DATABASE_URL` (app) de `MIGRATION_DATABASE_URL` (startup). Sem policies ainda — só prova que app roda sem superuser. | médio: permissões faltando |
+| 1 | Criar `mydojo_app` + GRANTs; separar `DATABASE_URL` (app) de `MIGRATION_DATABASE_URL` (startup). Sem policies ainda — só prova que app roda sem superuser. | médio: permissões faltando |
 | 2 | Dependência/evento que seta `app.tenant_id`; helper `bypass_rls`; marcar login, webhooks, signup, admin, worker. **Policies ainda desligadas.** | baixo |
 | 3 | Teste em Postgres real (container): cada tabela, tenant A não lê/escreve B; sem contexto = vazio; bypass funciona. | nenhum (só teste) |
 | 4 | Ligar policies tabela a tabela, começando por `invoices`/`expenses`/`students`; cada passo com rollback `DISABLE ROW LEVEL SECURITY`. | alto: tela vazia se faltou marcar um caminho |

@@ -71,7 +71,7 @@
       defer
       src="/stats/script.js"
       data-website-id="f944ac59-8ae0-45f3-86f1-61248b74544b"
-      data-domains="bazarof.com.br"
+      data-domains="mydojo.com.br"
       data-auto-track="false"
     ></script>
   {/if}

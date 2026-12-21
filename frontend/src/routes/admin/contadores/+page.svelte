@@ -227,7 +227,7 @@
   }
 </script>
 
-<svelte:head><title>Contadores — Bazarof Admin</title></svelte:head>
+<svelte:head><title>Contadores — MyDojo Admin</title></svelte:head>
 
 <div class="flex h-full flex-col overflow-hidden">
 

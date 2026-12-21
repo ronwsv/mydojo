@@ -24,7 +24,7 @@ const AI_BOTS = [
 
 function buildRobotsTxt(): string {
   const lines: string[] = [
-    '# robots.txt — Bazarof',
+    '# robots.txt — MyDojo',
     `# Última atualização: ${new Date().toISOString().slice(0, 10)}`,
     '',
     'User-agent: *',

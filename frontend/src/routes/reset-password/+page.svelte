@@ -48,7 +48,7 @@
 </script>
 
 <svelte:head>
-  <title>Nova senha — Bazarof</title>
+  <title>Nova senha — MyDojo</title>
 </svelte:head>
 
 <div class="flex min-h-screen items-center justify-center bg-gray-50 px-6 py-12">
@@ -56,10 +56,10 @@
 
     <a href="/login" class="mb-8 flex items-center gap-2.5">
       <div class="flex h-9 w-9 items-center justify-center rounded-xl p-1" style="background-color:#f07b30;">
-        <img src="/logo.svg" alt="Bazarof" class="h-full w-full object-contain"/>
+        <img src="/logo.svg" alt="MyDojo" class="h-full w-full object-contain"/>
       </div>
       <span class="text-xl tracking-tight text-gray-900">
-        <span class="font-bold">Bazarof</span>
+        <span class="font-bold">MyDojo</span>
       </span>
     </a>
 

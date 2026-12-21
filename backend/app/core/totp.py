@@ -23,7 +23,7 @@ import qrcode
 _VALID_WINDOW = 1
 
 # Issuer mostrado no app autenticador (Google Auth, 1Password etc.)
-_ISSUER = "Bazarof"
+_ISSUER = "MyDojo"
 
 
 def generate_secret() -> str:

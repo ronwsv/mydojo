@@ -139,7 +139,7 @@
 </script>
 
 <svelte:head>
-  <title>Criar conta grátis — Bazarof</title>
+  <title>Criar conta grátis — MyDojo</title>
 </svelte:head>
 
 <div class="flex min-h-screen">
@@ -151,10 +151,10 @@
     <a href="/" class="flex items-center gap-3">
       <div class="flex h-9 w-9 items-center justify-center rounded-xl p-1"
            style="background-color: #f07b30;">
-        <img src="/logo.svg" alt="Bazarof" class="h-full w-full object-contain"/>
+        <img src="/logo.svg" alt="MyDojo" class="h-full w-full object-contain"/>
       </div>
       <span class="text-lg tracking-tight">
-        <span class="font-bold">Bazarof</span>
+        <span class="font-bold">MyDojo</span>
       </span>
     </a>
 
@@ -187,7 +187,7 @@
     </div>
 
     <p class="text-xs" style="color: rgba(255,255,255,0.3);">
-      © {new Date().getFullYear()} Bazarof — Plataforma para professores de idiomas
+      © {new Date().getFullYear()} MyDojo — Gestão para academias de artes marciais
     </p>
   </div>
 
@@ -200,9 +200,9 @@
         <a href="/" class="mb-8 flex items-center justify-center gap-2.5 lg:hidden">
           <div class="flex h-9 w-9 items-center justify-center rounded-xl p-1"
                style="background-color: #f07b30;">
-            <img src="/logo.svg" alt="Bazarof" class="h-full w-full object-contain"/>
+            <img src="/logo.svg" alt="MyDojo" class="h-full w-full object-contain"/>
           </div>
-          <span class="text-xl font-bold tracking-tight text-gray-900">Bazarof</span>
+          <span class="text-xl font-bold tracking-tight text-gray-900">MyDojo</span>
         </a>
 
         <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-200/80">
@@ -246,10 +246,10 @@
     <a href="/" class="mb-8 flex items-center gap-2.5 lg:hidden">
       <div class="flex h-9 w-9 items-center justify-center rounded-xl p-1"
            style="background-color: #f07b30;">
-        <img src="/logo.svg" alt="Bazarof" class="h-full w-full object-contain"/>
+        <img src="/logo.svg" alt="MyDojo" class="h-full w-full object-contain"/>
       </div>
       <span class="text-xl tracking-tight text-gray-900">
-        <span class="font-bold">Bazarof</span>
+        <span class="font-bold">MyDojo</span>
       </span>
     </a>
 

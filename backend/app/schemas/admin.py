@@ -82,12 +82,12 @@ class AdminMe(BaseModel):
 # ---------------------------------------------------------------------------
 
 # Fonte única da verdade dos planos. A estratégia comercial atual é PLANO ÚNICO:
-# só `basic` (R$ 97,00, "Bazarof Complete") é contratável — ver AVAILABLE_PLAN_KEYS
+# só `basic` (R$ 97,00, "MyDojo Complete") é contratável — ver AVAILABLE_PLAN_KEYS
 # em endpoints/subscription.py. `standard`/`pro` permanecem aqui apenas como LEGADO
 # (tenants antigos continuam ativos e são cobrados no preço deles); não são oferecidos
 # em /upgrade nem na landing.
 PLAN_NAMES: dict[str, str] = {
-    "basic": "Bazarof Complete",
+    "basic": "MyDojo Complete",
     "standard": "Profissional",   # legado
     "pro": "Escola",              # legado
 }
@@ -103,7 +103,7 @@ PLAN_PRICES: dict[str, float] = {
 # Aplicado no auto-register (/auth/register) e ao mudar plano via super-admin.
 # Edição manual posterior pelo super-admin SOBRESCREVE estes defaults.
 PLAN_LIMITS: dict[str, dict[str, "int | None"]] = {
-    "basic":    {"max_students": None, "max_users": None},  # Bazarof Complete — tudo ilimitado
+    "basic":    {"max_students": None, "max_users": None},  # MyDojo Complete — tudo ilimitado
     "standard": {"max_students": None, "max_users": 5},     # Profissional (legado)
     "pro":      {"max_students": None, "max_users": None},  # Escola (legado)
 }

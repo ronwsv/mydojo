@@ -1,5 +1,5 @@
 """
-Blog da plataforma (https://bazarof.com.br/blog).
+Blog da plataforma (https://mydojo.com.br/blog).
 
   admin_router  → /api/v1/admin/blog/...   CRUD do super-admin
   public_router → /api/v1/public/blog/...  leitura pública (sem auth), consumida

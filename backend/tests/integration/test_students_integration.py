@@ -12,7 +12,7 @@ Testa os endpoints HTTP reais:
   DELETE /api/v1/students/{id}/materials/{mid}
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.integration.test_students_integration -v
+  docker exec mydojo_backend python -m unittest tests.integration.test_students_integration -v
 """
 
 import unittest
@@ -123,8 +123,8 @@ class TestStudentCRUD(unittest.TestCase):
         return {
             "full_name": "Aluno Novo",
             "email": email,
-            "language": "english",
-            "level": "A1",
+            "modality": "jiu_jitsu",
+            "belt": "branca",
             "contract_type": "monthly",
             "monthly_value": 400.0,
             "billing_day": 10,
@@ -227,8 +227,8 @@ class TestStudentEnroll(unittest.TestCase):
 
     def _enroll_payload(self, student_id=None, email="novo@t.com"):
         payload = {
-            "language": "english",
-            "level": "B1",
+            "modality": "jiu_jitsu",
+            "belt": "azul",
             "start_date": str(date.today()),
             "weekly_frequency": 2,
             "contract_type": "monthly",

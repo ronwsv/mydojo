@@ -1,5 +1,5 @@
 # Versões TRAVADAS de todas as bibliotecas (diretas e indiretas) do backend.
-# Gerado do ambiente que roda em produção em 27/11/2026 (docker exec bizcore_backend pip freeze),
+# Gerado do ambiente que roda em produção em 27/11/2026 (docker exec mydojo_backend pip freeze),
 # com PyJWT 2.15.1, fastapi 0.162.0, starlette 1.10.0, kombu 5.6.2 e cryptography 50.0.2.
 #
 # Por que existe: dependência indireta sem versão fixa muda sozinha a cada build da imagem.

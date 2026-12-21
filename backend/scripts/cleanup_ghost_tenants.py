@@ -5,10 +5,10 @@ app/services/ghost_tenant_cleanup.py.
 
 Uso:
     # Só lista o que seria apagado (não altera nada):
-    docker exec bizcore_worker python scripts/cleanup_ghost_tenants.py --dry-run
+    docker exec mydojo_worker python scripts/cleanup_ghost_tenants.py --dry-run
 
     # Apaga de verdade (pede confirmação):
-    docker exec -it bizcore_worker python scripts/cleanup_ghost_tenants.py
+    docker exec -it mydojo_worker python scripts/cleanup_ghost_tenants.py
 
     # Outro corte de idade:
     ... cleanup_ghost_tenants.py --dry-run --min-age-days 14

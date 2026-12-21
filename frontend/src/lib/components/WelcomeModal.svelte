@@ -84,7 +84,7 @@
   class="fixed inset-0 z-50 flex items-end justify-center sm:items-center p-4"
   role="dialog"
   aria-modal="true"
-  aria-label="Bem-vindo à Bazarof"
+  aria-label="Bem-vindo à MyDojo"
 >
   <div
     class="absolute inset-0 bg-black/50 backdrop-blur-sm"
@@ -111,7 +111,7 @@
           Passo {currentStep + 1} de {STEPS.length}
         </p>
         <h2 class="mt-1 text-xl font-bold text-gray-900">
-          {#if currentStep === 0}Bem-vindo à Bazarof 👋{:else}{step.emoji} {step.label}{/if}
+          {#if currentStep === 0}Bem-vindo à MyDojo 👋{:else}{step.emoji} {step.label}{/if}
         </h2>
       </div>
       <button

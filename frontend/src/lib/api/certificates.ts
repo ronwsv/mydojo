@@ -10,7 +10,7 @@ export interface CertificateRead {
   student_id: number;
   student_name: string;
   course_name: string;
-  level: string;
+  belt: string;
   issued_by: string;
   course_start: string;  // ISO date "YYYY-MM-DD"
   course_end: string;
@@ -37,7 +37,7 @@ export interface CertificateCreate {
   student_id: number;
   student_name: string;
   course_name: string;
-  level: string;
+  belt: string;
   issued_by: string;
   course_start: string;
   course_end: string;
@@ -79,21 +79,28 @@ export const sendCertificate = (id: number, payload: CertificateSendPayload): Pr
 // Labels
 // ---------------------------------------------------------------------------
 
-export const LEVEL_LABELS: Record<string, string> = {
-  A1: 'A1 — Iniciante',
-  A2: 'A2 — Básico',
-  B1: 'B1 — Intermediário',
-  B2: 'B2 — Intermediário Avançado',
-  C1: 'C1 — Avançado',
-  C2: 'C2 — Proficiência',
+export const BELT_LABELS: Record<string, string> = {
+  branca:   'Branca',
+  cinza:    'Cinza',
+  amarela:  'Amarela',
+  laranja:  'Laranja',
+  verde:    'Verde',
+  azul:     'Azul',
+  roxa:     'Roxa',
+  vermelha: 'Vermelha',
+  marrom:   'Marrom',
+  preta:    'Preta',
 };
 
-export const LANGUAGE_LABELS: Record<string, string> = {
-  english:    'Inglês',
-  spanish:    'Espanhol',
-  french:     'Francês',
-  german:     'Alemão',
-  italian:    'Italiano',
-  portuguese: 'Português',
-  other:      'Outro',
+export const MODALITY_LABELS: Record<string, string> = {
+  jiu_jitsu: 'Jiu-Jitsu',
+  judo:      'Judô',
+  karate:    'Karatê',
+  muay_thai: 'Muay Thai',
+  taekwondo: 'Taekwondo',
+  boxe:      'Boxe',
+  mma:       'MMA',
+  kung_fu:   'Kung Fu',
+  capoeira:  'Capoeira',
+  other:     'Outra',
 };

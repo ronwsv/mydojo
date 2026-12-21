@@ -83,47 +83,47 @@
 .sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
 
 /* ---------------------------------------------------------------------------
-   prose-bazarof — estilo do HTML gerado a partir do Markdown do blog.
+   prose-mydojo — estilo do HTML gerado a partir do Markdown do blog.
    Vai em CSS global porque conteúdo injetado com {@html} não recebe as
    classes com escopo que o Svelte gera por componente.
    --------------------------------------------------------------------------- */
-.prose-bazarof { color: rgb(255 255 255 / 0.65); line-height: 1.75; }
-.prose-bazarof > * + * { margin-top: 1.25rem; }
-.prose-bazarof h2 {
+.prose-mydojo { color: rgb(255 255 255 / 0.65); line-height: 1.75; }
+.prose-mydojo > * + * { margin-top: 1.25rem; }
+.prose-mydojo h2 {
   margin-top: 2.75rem; margin-bottom: 0.75rem;
   font-family: var(--font-display, inherit);
   font-size: 1.5rem; font-weight: 600; line-height: 1.25;
   color: #fff; letter-spacing: -0.01em;
 }
-.prose-bazarof h3 {
+.prose-mydojo h3 {
   margin-top: 2rem; margin-bottom: 0.5rem;
   font-size: 1.15rem; font-weight: 600; color: rgb(255 255 255 / 0.9);
 }
-.prose-bazarof strong { color: rgb(255 255 255 / 0.92); font-weight: 600; }
-.prose-bazarof a { color: #f89b5f; text-decoration: underline; text-underline-offset: 3px; }
-.prose-bazarof a:hover { color: #fbb987; }
-.prose-bazarof ul, .prose-bazarof ol { padding-left: 1.25rem; }
-.prose-bazarof ul { list-style: disc; }
-.prose-bazarof ol { list-style: decimal; }
-.prose-bazarof li + li { margin-top: 0.5rem; }
-.prose-bazarof li::marker { color: rgb(240 123 48 / 0.6); }
-.prose-bazarof blockquote {
+.prose-mydojo strong { color: rgb(255 255 255 / 0.92); font-weight: 600; }
+.prose-mydojo a { color: #f89b5f; text-decoration: underline; text-underline-offset: 3px; }
+.prose-mydojo a:hover { color: #fbb987; }
+.prose-mydojo ul, .prose-mydojo ol { padding-left: 1.25rem; }
+.prose-mydojo ul { list-style: disc; }
+.prose-mydojo ol { list-style: decimal; }
+.prose-mydojo li + li { margin-top: 0.5rem; }
+.prose-mydojo li::marker { color: rgb(240 123 48 / 0.6); }
+.prose-mydojo blockquote {
   border-left: 3px solid rgb(240 123 48 / 0.5);
   padding-left: 1.25rem; font-style: italic; color: rgb(255 255 255 / 0.75);
 }
-.prose-bazarof code {
+.prose-mydojo code {
   background: rgb(255 255 255 / 0.08); padding: 0.15em 0.4em;
   border-radius: 0.3rem; font-size: 0.9em;
 }
-.prose-bazarof hr { border-color: rgb(255 255 255 / 0.1); margin: 2.5rem 0; }
-.prose-bazarof table { width: 100%; border-collapse: collapse; font-size: 0.925rem; }
-.prose-bazarof th, .prose-bazarof td {
+.prose-mydojo hr { border-color: rgb(255 255 255 / 0.1); margin: 2.5rem 0; }
+.prose-mydojo table { width: 100%; border-collapse: collapse; font-size: 0.925rem; }
+.prose-mydojo th, .prose-mydojo td {
   border-bottom: 1px solid rgb(255 255 255 / 0.08);
   padding: 0.6rem 0.5rem; text-align: left;
 }
-.prose-bazarof th { color: #fff; font-weight: 600; }
+.prose-mydojo th { color: #fff; font-weight: 600; }
 /* No celular, tabela larga rola de lado dentro do texto em vez de vazar a página. */
 @media (max-width: 767px) {
-  .prose-bazarof table { display: block; overflow-x: auto; }
-  .prose-bazarof th, .prose-bazarof td { min-width: 8.5rem; }
+  .prose-mydojo table { display: block; overflow-x: auto; }
+  .prose-mydojo th, .prose-mydojo td { min-width: 8.5rem; }
 }

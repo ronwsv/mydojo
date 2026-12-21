@@ -40,7 +40,7 @@
 </script>
 
 <svelte:head>
-  <title>Verificar e-mail — Bazarof</title>
+  <title>Verificar e-mail — MyDojo</title>
 </svelte:head>
 
 <div class="flex min-h-screen items-center justify-center bg-gray-50 px-4">
@@ -49,9 +49,9 @@
     <a href="/" class="mb-8 flex items-center justify-center gap-2.5">
       <div class="flex h-9 w-9 items-center justify-center rounded-xl p-1"
            style="background-color: #f07b30;">
-        <img src="/logo.svg" alt="Bazarof" class="h-full w-full object-contain"/>
+        <img src="/logo.svg" alt="MyDojo" class="h-full w-full object-contain"/>
       </div>
-      <span class="text-xl font-bold tracking-tight text-gray-900">Bazarof</span>
+      <span class="text-xl font-bold tracking-tight text-gray-900">MyDojo</span>
     </a>
 
     <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-200/80">

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import LevelEquivalenceInfo from '$lib/components/shared/LevelEquivalenceInfo.svelte';
   import { onMount } from 'svelte';
   import { currentUser } from '$lib/stores/auth';
   import {
@@ -8,7 +7,7 @@
     type LeadList, type LeadRead, type LeadCreate, type LeadUpdate, type LeadConvertRequest,
     type LeadStage, type LeadSource,
   } from '$lib/api/crm';
-  import { LANGUAGE_LABELS, type Language, type LanguageLevel, type ContractType, type BillingType } from '$lib/api/students';
+  import { MODALITY_LABELS, BELT_LABELS, type Modality, type Belt, type ContractType, type BillingType } from '$lib/api/students';
   import Paginator from '$lib/components/shared/Paginator.svelte';
 
   // ---------------------------------------------------------------------------
@@ -93,14 +92,14 @@
   let newEmail = '';
   let newPhone = '';
   let newSource: LeadSource = 'outro';
-  let newLanguage: Language = 'english';
+  let newModality: Modality = 'jiu_jitsu';
   let newNotes = '';
   let creating = false;
   let createError = '';
 
   function openCreate() {
     newName = ''; newEmail = ''; newPhone = '';
-    newSource = 'outro'; newLanguage = 'english'; newNotes = '';
+    newSource = 'outro'; newModality = 'jiu_jitsu'; newNotes = '';
     createError = '';
     showCreate = true;
   }
@@ -115,7 +114,7 @@
         email: newEmail || undefined,
         phone: newPhone || undefined,
         source: newSource,
-        language: newLanguage,
+        modality: newModality,
         notes: newNotes || undefined,
       };
       const lead = await createLead(body);
@@ -159,7 +158,7 @@
   let convertBillingDay = '5';
   let convertNumInvoices = '1';
   let convertBillingType: BillingType = 'PIX';
-  let convertLevel: LanguageLevel = 'A1';
+  let convertBelt: Belt = 'branca';
   let convertFreq = '2';
   let converting = false;
   let convertError = '';
@@ -170,7 +169,7 @@
     convertStartDate = ''; convertFirstDue = '';
     convertContractType = 'monthly'; convertMonthly = '';
     convertBillingDay = '5'; convertNumInvoices = '1';
-    convertBillingType = 'PIX'; convertLevel = 'A1'; convertFreq = '2';
+    convertBillingType = 'PIX'; convertBelt = 'branca'; convertFreq = '2';
     convertError = ''; convertedStudentId = null;
   }
 
@@ -188,7 +187,7 @@
         billing_day: parseInt(convertBillingDay),
         num_invoices: parseInt(convertNumInvoices),
         billing_type: convertBillingType,
-        level: convertLevel,
+        belt: convertBelt,
         weekly_frequency: parseInt(convertFreq),
       };
       const result = await convertLead(convertTarget.id, body);
@@ -247,7 +246,7 @@
 </script>
 
 <svelte:head>
-  <title>CRM — Bazarof</title>
+  <title>CRM — MyDojo</title>
 </svelte:head>
 
 <!-- Modelo Relatórios: cresce natural; scroll page-level. -->
@@ -345,7 +344,7 @@
               <th class="px-4 py-3 hidden sm:table-cell">Contato</th>
               <th class="px-4 py-3">Estágio</th>
               <th class="px-4 py-3 hidden md:table-cell">Origem</th>
-              <th class="px-4 py-3 hidden lg:table-cell">Idioma</th>
+              <th class="px-4 py-3 hidden lg:table-cell">Modalidade</th>
               <th class="px-4 py-3 hidden lg:table-cell">Data</th>
               <th class="px-4 py-3 text-right">Ações</th>
             </tr>
@@ -378,7 +377,7 @@
                   </span>
                 </td>
                 <td class="px-4 py-3 text-gray-500 hidden md:table-cell">{SOURCE_LABELS[lead.source]}</td>
-                <td class="px-4 py-3 text-gray-500 hidden lg:table-cell">{LANGUAGE_LABELS[lead.language]}</td>
+                <td class="px-4 py-3 text-gray-500 hidden lg:table-cell">{MODALITY_LABELS[lead.modality]}</td>
                 <td class="px-4 py-3 text-gray-400 hidden lg:table-cell">{fmtDate(lead.created_at)}</td>
                 <td class="px-4 py-3 text-right">
                   <div class="flex items-center justify-end gap-1">
@@ -466,7 +465,7 @@
 
             <div class="space-y-1 text-sm text-gray-600">
               <div><span class="font-medium text-gray-700">Origem:</span> {SOURCE_LABELS[selectedLead.source]}</div>
-              <div><span class="font-medium text-gray-700">Idioma:</span> {LANGUAGE_LABELS[selectedLead.language]}</div>
+              <div><span class="font-medium text-gray-700">Modalidade:</span> {MODALITY_LABELS[selectedLead.modality]}</div>
               {#if selectedLead.converted_student_id}
                 <div class="text-green-600 font-medium">Convertido em aluno (ID {selectedLead.converted_student_id})</div>
               {/if}
@@ -598,16 +597,12 @@
               </select>
             </div>
             <div>
-              <label class="mb-1 block text-xs font-semibold text-gray-500 uppercase tracking-wider">Idioma</label>
-              <select bind:value={newLanguage}
+              <label class="mb-1 block text-xs font-semibold text-gray-500 uppercase tracking-wider">Modalidade</label>
+              <select bind:value={newModality}
                 class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
-                <option value="english">Inglês</option>
-                <option value="spanish">Espanhol</option>
-                <option value="french">Francês</option>
-                <option value="german">Alemão</option>
-                <option value="italian">Italiano</option>
-                <option value="portuguese">Português</option>
-                <option value="other">Outro</option>
+                {#each Object.entries(MODALITY_LABELS) as [val, label]}
+                  <option value={val}>{label}</option>
+                {/each}
               </select>
             </div>
           </div>
@@ -743,17 +738,13 @@
             </div>
             <div>
               <div class="mb-1 flex items-center justify-between gap-2">
-                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Nível</label>
-                <LevelEquivalenceInfo />
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Faixa</label>
               </div>
-              <select bind:value={convertLevel}
+              <select bind:value={convertBelt}
                 class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
-                <option value="A1">A1 — Iniciante</option>
-                <option value="A2">A2 — Básico</option>
-                <option value="B1">B1 — Intermediário</option>
-                <option value="B2">B2 — Intermediário avançado</option>
-                <option value="C1">C1 — Avançado</option>
-                <option value="C2">C2 — Proficiente</option>
+                {#each Object.entries(BELT_LABELS) as [val, label]}
+                  <option value={val}>{label}</option>
+                {/each}
               </select>
             </div>
           </div>

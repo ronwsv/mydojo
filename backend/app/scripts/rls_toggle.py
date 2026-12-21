@@ -1,7 +1,8 @@
 """
-Liga/desliga o RLS por tabela (docs/plano-rls.md, fase 4). Roda COMO DONO (usa MIGRATION_DATABASE_URL).
+Liga/desliga o RLS por tabela (ver README, seção RLS). Roda COMO DONO (usa MIGRATION_DATABASE_URL).
 
     docker compose exec backend python -m app.scripts.rls_toggle status
+    docker compose exec backend python -m app.scripts.rls_toggle on all
     docker compose exec backend python -m app.scripts.rls_toggle on invoices expenses students
     docker compose exec backend python -m app.scripts.rls_toggle off invoices
 
@@ -31,6 +32,8 @@ def main(argv: list[str]) -> int:
         return 2
     cmd, tables = argv[0], argv[1:]
     known = set(tenant_tables(SQLModel.metadata))
+    if tables == ["all"]:
+        tables = sorted(known)
     unknown = [t for t in tables if t not in known]
     if unknown or (cmd != "status" and not tables):
         print(f"Tabela(s) inválida(s) ou ausente(s): {unknown or 'informe ao menos uma'}")

@@ -742,7 +742,7 @@
         </div>
       </div>
       <div class="mt-8 border-t pt-6 text-center text-xs text-white/25" style="border-color:rgba(255,255,255,0.1)">
-        Powered by Bazarof
+        Powered by MyDojo
       </div>
     </div>
   </footer>

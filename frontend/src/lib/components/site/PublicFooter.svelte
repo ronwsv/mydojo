@@ -7,7 +7,6 @@
 <script lang="ts">
   import { SITE_NAME } from '$lib/seo/constants';
   import BrandProfiles from './BrandProfiles.svelte';
-  import { FREE_TOOLS } from '$lib/seo/tools';
 </script>
 
 <footer class="bg-[#080f1a] py-12">
@@ -22,7 +21,7 @@
           <span class="text-sm font-bold text-white">Bazar<span class="text-accent-500">of</span></span>
         </a>
         <p class="mt-3 max-w-xs text-xs leading-relaxed text-white/40">
-          O sistema operacional para professores de idiomas.
+          Gestão para academias de artes marciais.
         </p>
       </div>
 
@@ -37,17 +36,6 @@
         </ul>
       </div>
 
-      <!-- Ferramentas grátis -->
-      <div>
-        <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-white/60">
-          <a href="/ferramentas" class="transition hover:text-white">Ferramentas grátis</a>
-        </h3>
-        <ul class="space-y-2 text-xs text-white/40">
-          {#each FREE_TOOLS as t}
-            <li><a href={t.path} class="transition hover:text-white">{t.short}</a></li>
-          {/each}
-        </ul>
-      </div>
 
       <!-- Empresa -->
       <div>

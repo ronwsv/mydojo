@@ -49,7 +49,7 @@
   }
 </script>
 
-<svelte:head><title>Artigos — Bazarof</title></svelte:head>
+<svelte:head><title>Artigos — MyDojo</title></svelte:head>
 
 <div class="mx-auto max-w-4xl">
   <div class="mb-6 flex flex-wrap items-center justify-between gap-3">

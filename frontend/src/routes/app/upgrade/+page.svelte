@@ -5,7 +5,7 @@
   import { listPlans, upgradePlan, type PlanInfo } from '$lib/api/subscription';
 
   let plans: PlanInfo[] = [];
-  // Estratégia comercial atual: só o plano Bazarof Complete é contratável. Os outros
+  // Estratégia comercial atual: só o plano MyDojo Complete é contratável. Os outros
   // dois aparecem nos cards mas como "em breve" — espelha AVAILABLE_PLAN_KEYS
   // no backend (endpoints/subscription.py).
   const AVAILABLE_PLANS = new Set(['basic']);
@@ -133,7 +133,7 @@
       <p class="font-semibold">Você já está no plano {LEGACY_PLAN_LABELS[legacyPlan] ?? legacyPlan}.</p>
       <p class="mt-0.5 text-xs text-amber-700">
         Para trocar de plano ou cancelar, fale com o suporte —
-        contratar o Bazarof Complete por aqui faria um downgrade e poderia
+        contratar o MyDojo Complete por aqui faria um downgrade e poderia
         afetar os limites da sua conta.
       </p>
     </div>
@@ -288,7 +288,7 @@
     <!-- CTA -->
     <div class="mt-6 flex items-center justify-between">
       <p class="text-xs text-gray-400">
-        Ao continuar, você concorda com os termos de uso da Bazarof.
+        Ao continuar, você concorda com os termos de uso da MyDojo.
         Cancele quando quiser.
       </p>
       <button

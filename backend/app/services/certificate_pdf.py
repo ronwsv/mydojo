@@ -78,14 +78,14 @@ def _build_pdf(cert: Certificate) -> FPDF:
 
     # ── Parágrafo de corpo (Lato, caps, navy) ──────────────────────────────
     course  = _s(cert.course_name).upper()
-    level   = _s(cert.level).upper()
+    belt   = _s(cert.belt).upper()
     issuer  = _s(cert.issued_by).upper()
     d_start = _fmt_date(cert.course_start)
     d_end   = _fmt_date(cert.course_end)
     d_emit  = _fmt_date(cert.issued_at)
 
     body = (
-        f"CONCLUIU COM EXITO O CURSO DE {course}, NO NIVEL {level},\n"
+        f"CONCLUIU COM EXITO O CURSO DE {course}, NA FAIXA {belt},\n"
         f"MINISTRADO POR {issuer},\n"
         f"REALIZADO ENTRE {d_start} E {d_end}.\n"
         f"DURANTE O PERIODO DO CURSO, O(A) ALUNO(A) DEMONSTROU\n"

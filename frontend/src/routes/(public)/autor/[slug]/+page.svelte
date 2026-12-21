@@ -30,7 +30,7 @@
 </script>
 
 <SeoHead
-  title="{f.name} — {f.jobTitle} | Bazarof"
+  title="{f.name} — {f.jobTitle} | MyDojo"
   description={metaDescription(f.bio[0])}
   path="/autor/{f.slug}"
   ogImage={f.image}

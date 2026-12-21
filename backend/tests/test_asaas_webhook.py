@@ -6,7 +6,7 @@ Configuração automática do webhook Asaas da escola.
     (inclui regressão do 500 por asaas_status() sem `response`)
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.test_asaas_webhook -v
+  docker exec mydojo_backend python -m unittest tests.test_asaas_webhook -v
 """
 
 import asyncio

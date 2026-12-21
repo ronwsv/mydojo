@@ -77,7 +77,7 @@ def _base() -> str:
 # Domínios "antigos" que ainda podem aparecer em embed_src se a config interna
 # do DocuSeal não foi atualizada. Lista crescente — sempre que mudarmos o
 # domínio público do projeto, adicionar o antigo aqui.
-_STALE_HOST_TOKENS = ("docuseal.bizcore.com.br", "bizcore.com.br")
+_STALE_HOST_TOKENS = ("docuseal.mydojo.com.br", "mydojo.com.br")
 
 
 def _ensure_public_host(sign_url: str, slug: Optional[str]) -> str:
@@ -852,7 +852,7 @@ def create_submission(
 
         # IMPORTANTE: o `embed_src` que o DocuSeal retorna vem com o host da
         # config global salva DENTRO do DocuSeal (settings → app_url). Esse host
-        # ficou amarrado ao domínio antigo do projeto ("bizcore.com.br") e não
+        # ficou amarrado ao domínio antigo do projeto ("mydojo.com.br") e não
         # acompanha mudanças de DNS / rebranding do nosso lado. Resultado real:
         # contratos enviados com link pra host morto → aluno não consegue assinar.
         #
@@ -871,7 +871,7 @@ def create_submission(
             raise ValueError("DocuSeal não retornou URL de assinatura.")
 
         # Defesa em profundidade: se por qualquer drift de config o sign_url
-        # ainda voltar com host antigo "bizcore", forçamos o rewrite pra
+        # ainda voltar com host antigo "mydojo", forçamos o rewrite pra
         # DOCUSEAL_PUBLIC_URL e logamos. Slug é estável entre hosts da mesma
         # instância DocuSeal — o rewrite é seguro.
         sign_url = _ensure_public_host(sign_url, slug)

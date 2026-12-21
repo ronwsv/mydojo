@@ -1,7 +1,7 @@
 """
 Timezone canônico do app — fixo em America/Sao_Paulo.
 
-Por que fixo e não configurável por tenant: hoje a Bazarof atende só
+Por que fixo e não configurável por tenant: hoje a MyDojo atende só
 professores brasileiros, e cada tenant compartilha agenda/cobrança/notificações
 todas no mesmo fuso. Configurar por tenant teria custo de complexidade alto
 (envio de notificação, batch de mensalidades, cron jobs) sem benefício real.

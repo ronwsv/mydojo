@@ -40,7 +40,7 @@ class CertificateCreate(BaseModel):
     student_id: int
     student_name: str
     course_name: str
-    level: str
+    belt: str
     issued_by: str
     course_start: date
     course_end: date
@@ -53,7 +53,7 @@ class CertificateRead(BaseModel):
     student_id: int
     student_name: str
     course_name: str
-    level: str
+    belt: str
     issued_by: str
     course_start: date
     course_end: date
@@ -91,7 +91,7 @@ def _enrich(cert: Certificate, session) -> CertificateRead:
         student_id=cert.student_id,
         student_name=cert.student_name,
         course_name=cert.course_name,
-        level=cert.level,
+        belt=cert.belt,
         issued_by=cert.issued_by,
         course_start=cert.course_start,
         course_end=cert.course_end,
@@ -186,7 +186,7 @@ def create_certificate(
         created_by=current_user.id,
         student_name=body.student_name,
         course_name=body.course_name,
-        level=body.level,
+        belt=body.belt,
         issued_by=body.issued_by,
         course_start=body.course_start,
         course_end=body.course_end,
@@ -325,13 +325,13 @@ def send_certificate(
         else:
             e_name = html_lib.escape(cert.student_name)
             e_course = html_lib.escape(cert.course_name)
-            e_level = html_lib.escape(cert.level)
+            e_level = html_lib.escape(cert.belt)
             e_issued_by = html_lib.escape(cert.issued_by)
             content = f"""
               <h2 style="margin:0 0 16px;color:#111827">Parabéns, {e_name}! 🎓</h2>
               <p style="font-size:15px;color:#374151;margin:0 0 12px">
                 Você concluiu com êxito o curso de <strong>{e_course}</strong>,
-                nível <strong>{e_level}</strong>.
+                faixa <strong>{e_level}</strong>.
               </p>
               <p style="font-size:14px;color:#374151;margin:0 0 24px">
                 Seu certificado está pronto para download. Clique no botão abaixo para acessá-lo.
@@ -348,7 +348,7 @@ def send_certificate(
               </p>
             """
             html = _base_layout(content, tenant.name)
-            subject = f"Seu certificado de conclusão — {cert.course_name} {cert.level}"
+            subject = f"Seu certificado de conclusão — {cert.course_name} {cert.belt}"
             try:
                 ok, err = email_service.send_raw(to=to_email, subject=subject, html=html)
                 if ok:
@@ -367,7 +367,7 @@ def send_certificate(
         else:
             text = (
                 f"🎉 Parabéns, {cert.student_name}!\n\n"
-                f"Você concluiu com êxito o curso de {cert.course_name}, nível {cert.level}.\n"
+                f"Você concluiu com êxito o curso de {cert.course_name}, faixa {cert.belt}.\n"
                 f"Seu certificado está disponível para download:\n\n"
                 f"{public_url}\n\n"
                 f"— {cert.issued_by}"

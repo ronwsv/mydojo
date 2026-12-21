@@ -9,7 +9,7 @@ Cobre:
     o path foi sinalizado)
 
 Roda com:
-  docker exec bizcore_backend python -m unittest tests.security.test_honeypot -v
+  docker exec mydojo_backend python -m unittest tests.security.test_honeypot -v
 """
 import unittest
 

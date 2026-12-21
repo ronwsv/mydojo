@@ -5,39 +5,39 @@
   // Fonte da verdade: array usado tanto no rendering quanto no FAQPage schema.
   const faqs: FaqItem[] = [
     {
-      question: 'O que é o Bazarof?',
+      question: 'O que é o MyDojo?',
       answer:
-        'Bazarof é um sistema operacional para professores autônomos e pequenas escolas de idiomas. Substitui a combinação de planilhas, Google Calendar, WhatsApp e boletos avulsos por uma plataforma única com CRM educacional, cobrança automática, contratos digitais com assinatura, agenda integrada e portal do aluno.',
+        'MyDojo é um sistema de gestão para academias e dojôs de artes marciais. Reúne cadastro de alunos com modalidade e faixa, turmas e agenda, contratos digitais com assinatura, cobrança automática e portal do aluno em uma plataforma só.',
     },
     {
-      question: 'Para quem é o Bazarof?',
+      question: 'Para quem é o MyDojo?',
       answer:
-        'Professores autônomos de inglês, espanhol, francês e outros idiomas; pequenas escolas de idiomas com até 200 alunos ativos; coordenadores que combinam aulas particulares com gestão administrativa.',
+        'Academias, dojôs e professores de jiu-jitsu, judô, karatê, muay thai, taekwondo e outras artes marciais que querem organizar alunos, mensalidades e contratos.',
     },
     {
       question: 'Preciso instalar algo?',
       answer:
-        'Não. Bazarof é 100% web. Você acessa pelo navegador (computador, tablet ou celular). Seus alunos também — o portal do aluno é web, sem app para baixar.',
+        'Não. MyDojo é 100% web. Você acessa pelo navegador (computador, tablet ou celular). Seus alunos também — o portal do aluno é web, sem app para baixar.',
     },
     {
       question: 'Como funciona a cobrança dos meus alunos?',
       answer:
-        'Bazarof gera automaticamente as mensalidades no 1º dia de cada mês para cada aluno ativo com contrato mensal. As cobranças são enviadas via Asaas (PIX, boleto ou cartão recorrente). O aluno recebe um link de pagamento. Quando paga, o sistema marca como PAGO automaticamente via webhook.',
+        'MyDojo gera automaticamente as mensalidades no 1º dia de cada mês para cada aluno ativo com contrato mensal. As cobranças são enviadas via Asaas (PIX, boleto ou cartão recorrente). O aluno recebe um link de pagamento. Quando paga, o sistema marca como PAGO automaticamente via webhook.',
     },
     {
       question: 'Preciso ter conta no Asaas?',
       answer:
-        'Sim. Bazarof é multi-tenant: cada professor conecta sua própria conta Asaas. As taxas (0,99% no PIX, R$ 1,99 no boleto) vão direto para você, sem repasse pelo Bazarof. Isso significa total transparência financeira.',
+        'Sim. MyDojo é multi-tenant: cada academia conecta sua própria conta Asaas. As taxas (0,99% no PIX, R$ 1,99 no boleto) vão direto para você, sem repasse pelo MyDojo. Isso significa total transparência financeira.',
     },
     {
       question: 'Os contratos digitais têm validade jurídica?',
       answer:
-        'Sim. Bazarof usa DocuSeal para assinatura eletrônica em conformidade com a Lei 14.063/2020 (assinatura eletrônica avançada). Cada contrato gera uma trilha de auditoria com IP, timestamp e hash criptográfico — aceito como prova em juízo.',
+        'Sim. MyDojo usa DocuSeal para assinatura eletrônica em conformidade com a Lei 14.063/2020 (assinatura eletrônica avançada). Cada contrato gera uma trilha de auditoria com IP, timestamp e hash criptográfico — aceito como prova em juízo.',
     },
     {
       question: 'O que acontece se eu cancelar um aluno?',
       answer:
-        'Bazarof permite encerrar o vínculo do aluno em uma única ação: cancela faturas pendentes (com retry automático no Asaas), cancela contratos vigentes (preservando histórico para auditoria) e arquiva o aluno. Você pode reativar depois — nada é deletado, apenas marcado.',
+        'MyDojo permite encerrar o vínculo do aluno em uma única ação: cancela faturas pendentes (com retry automático no Asaas), cancela contratos vigentes (preservando histórico para auditoria) e arquiva o aluno. Você pode reativar depois — nada é deletado, apenas marcado.',
     },
     {
       question: 'E se a cobrança falhar no Asaas?',
@@ -47,7 +47,7 @@
     {
       question: 'O aluno consegue ver as faturas dele?',
       answer:
-        'Sim. Cada aluno tem login próprio no portal do aluno (gerado na matrícula). Ele vê faturas pendentes com link de pagamento direto, histórico de aulas com feedback do professor e materiais didáticos compartilhados.',
+        'Sim. Cada aluno tem login próprio no portal do aluno (gerado na matrícula). Ele vê faturas pendentes com link de pagamento direto, histórico de aulas, contratos e materiais compartilhados.',
     },
     {
       question: 'Como funciona a integração com WhatsApp?',
@@ -55,7 +55,7 @@
         'O envio automático por WhatsApp está em preparação e volta em breve. Enquanto isso, as notificações automáticas (lembrete de aula, fatura, confirmação de pagamento, assinatura e renovação de contrato) saem por e-mail. O painel também mostra os aniversariantes do dia, com um botão para mandar os parabéns pelo WhatsApp.',
     },
     {
-      question: 'O Bazarof é compatível com a LGPD?',
+      question: 'O MyDojo é compatível com a LGPD?',
       answer:
         'Sim. Dados pessoais são tratados conforme art. 7º da LGPD (execução de contrato e legítimo interesse). Senhas armazenadas com bcrypt, chaves Asaas criptografadas com Fernet, todos os endpoints sob HTTPS com HSTS. Política de privacidade detalhada em /privacidade.',
     },
@@ -91,8 +91,8 @@
 </script>
 
 <SeoHead
-  title="FAQ Bazarof — cobrança, contratos e portal do aluno"
-  description="Respostas sobre cobrança automática, contratos com assinatura digital, portal do aluno, WhatsApp, LGPD e migração dos seus alunos para o Bazarof."
+  title="FAQ MyDojo — cobrança, contratos e portal do aluno"
+  description="Respostas sobre cobrança automática, contratos com assinatura digital, portal do aluno, WhatsApp, LGPD e migração dos seus alunos para o MyDojo."
   path="/faq"
   {schemas}
 />

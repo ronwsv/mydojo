@@ -1,5 +1,5 @@
 /**
- * Blog da plataforma (bazarof.com.br/blog) — cliente do painel super-admin.
+ * Blog da plataforma (mydojo.com.br/blog) — cliente do painel super-admin.
  * Espelha backend/app/api/v1/endpoints/platform_blog.py (admin_router).
  */
 import { adminApi, adminFetch, getAdminAccessToken } from './admin-client';
@@ -21,7 +21,7 @@ export interface PlatformPostWrite extends PostWrite {
 }
 
 /** Autores sugeridos no editor (autoria humana pesa para Google e IAs). */
-export const BLOG_AUTHORS = ['Dennis George Viera', 'Ron Williams Viera', 'Equipe Bazarof'];
+export const BLOG_AUTHORS = ['Dennis George Viera', 'Ron Williams Viera', 'Equipe MyDojo'];
 
 const BASE = '/api/v1/admin/blog';
 

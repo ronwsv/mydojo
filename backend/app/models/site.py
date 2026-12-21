@@ -61,7 +61,7 @@ class SiteContent(SQLModel, table=True):
     # Artigos (/artigos/) — URL pública do site próprio da escola, sem barra final
     # (ex: "https://enjoy2learn-idiomas.com.br"). Vazio = artigos públicos desligados.
     # É a base dos canonicals, do sitemap e do IndexNow; requests vindos de outro
-    # host levam 301 pra cá (evita conteúdo duplicado via api.bazarof.com.br).
+    # host levam 301 pra cá (evita conteúdo duplicado via api.mydojo.com.br).
     public_site_url: Optional[str] = None
 
     # Controle
@@ -174,12 +174,12 @@ class SitePost(SQLModel, table=True):
     updated_at: datetime = Field(default_factory=datetime.utcnow)
 
 
-DEFAULT_PLATFORM_AUTHOR = "Equipe Bazarof"
+DEFAULT_PLATFORM_AUTHOR = "Equipe MyDojo"
 
 
 class PlatformPost(SQLModel, table=True):
     """
-    Artigo do blog de marketing da PLATAFORMA (https://bazarof.com.br/blog).
+    Artigo do blog de marketing da PLATAFORMA (https://mydojo.com.br/blog).
 
     Sem tenant_id: quem escreve é o super-admin. Mesmos campos editoriais de
     SitePost (o editor e as regras de slug/dateModified são os mesmos), mais

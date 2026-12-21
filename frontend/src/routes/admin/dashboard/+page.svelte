@@ -36,7 +36,7 @@
   };
 
   const PLAN_LABELS: Record<string, string> = {
-    basic: 'Bazarof Complete',
+    basic: 'MyDojo Complete',
     standard: 'Profissional (legado)',
     pro: 'Escola (legado)',
   };

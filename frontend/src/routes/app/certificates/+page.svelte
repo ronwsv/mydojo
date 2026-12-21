@@ -6,8 +6,8 @@
     deleteCertificate,
     downloadCertificate,
     sendCertificate,
-    LEVEL_LABELS,
-    LANGUAGE_LABELS,
+    BELT_LABELS,
+    MODALITY_LABELS,
     type CertificateRead,
     type CertificateSendPayload,
   } from '$lib/api/certificates';
@@ -32,7 +32,7 @@
   let selectedStudentId = 0;
   let studentName = '';
   let courseName = '';
-  let level = 'B1';
+  let belt = 'azul';
   let issuedBy = '';
   let courseStart = '';
   let courseEnd = '';
@@ -99,8 +99,8 @@
     const s = students.find(s => s.id === Number(selectedStudentId));
     if (!s) return;
     studentName = s.full_name;
-    courseName = s.language ? (LANGUAGE_LABELS[s.language] ?? s.language) : '';
-    level = s.level ?? 'B1';
+    courseName = s.modality ? (MODALITY_LABELS[s.modality] ?? s.modality) : '';
+    belt = s.belt ?? 'azul';
   }
 
   // ---------------------------------------------------------------------------
@@ -123,7 +123,7 @@
         student_id: Number(selectedStudentId) || 0,
         student_name: studentName.trim(),
         course_name: courseName.trim(),
-        level,
+        belt,
         issued_by: issuedBy.trim(),
         course_start: courseStart,
         course_end: courseEnd,
@@ -240,7 +240,7 @@
   }
 </script>
 
-<svelte:head><title>Certificados — Bazarof</title></svelte:head>
+<svelte:head><title>Certificados — MyDojo</title></svelte:head>
 
 <!-- Cabeçalho -->
 <div class="mb-6 flex items-center justify-between">
@@ -295,10 +295,10 @@
         />
       </div>
 
-      <!-- Curso e Nível lado a lado -->
+      <!-- Curso e faixa lado a lado -->
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="block text-xs font-medium text-gray-600 mb-1" for="cert-course">Curso / Idioma</label>
+          <label class="block text-xs font-medium text-gray-600 mb-1" for="cert-course">Curso / Modalidade</label>
           <input
             id="cert-course"
             type="text"
@@ -308,13 +308,13 @@
           />
         </div>
         <div>
-          <label class="block text-xs font-medium text-gray-600 mb-1" for="cert-level">Nível concluído</label>
+          <label class="block text-xs font-medium text-gray-600 mb-1" for="cert-level">Faixa conquistada</label>
           <select
             id="cert-level"
-            bind:value={level}
+            bind:value={belt}
             class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-400 focus:outline-none"
           >
-            {#each Object.entries(LEVEL_LABELS) as [val, label]}
+            {#each Object.entries(BELT_LABELS) as [val, label]}
               <option value={val}>{label}</option>
             {/each}
           </select>
@@ -443,7 +443,7 @@
             <div class="min-w-0 flex-1">
               <p class="truncate text-sm font-medium text-gray-800">{cert.student_name}</p>
               <p class="text-xs text-gray-400">
-                {cert.course_name} · {cert.level} · Emitido em {fmtDate(cert.issued_at)}
+                {cert.course_name} · {cert.belt} · Emitido em {fmtDate(cert.issued_at)}
               </p>
             </div>
 
@@ -562,14 +562,14 @@
           {#if sendChannel === 'whatsapp'}
 🎉 Parabéns, {cert.student_name}!
 
-Você concluiu com êxito o curso de {cert.course_name}, nível {cert.level}.
+Você concluiu com êxito o curso de {cert.course_name}, faixa {cert.belt}.
 Seu certificado está disponível para download no link enviado.
 
 — {cert.issued_by}
           {:else}
-Assunto: Seu certificado de conclusão — {cert.course_name} {cert.level}
+Assunto: Seu certificado de conclusão — {cert.course_name} {cert.belt}
 
-Parabéns, {cert.student_name}! Você concluiu com êxito o curso de {cert.course_name}, nível {cert.level}. Seu certificado está pronto para download.
+Parabéns, {cert.student_name}! Você concluiu com êxito o curso de {cert.course_name}, faixa {cert.belt}. Seu certificado está pronto para download.
           {/if}
         </div>
       </div>

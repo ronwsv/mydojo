@@ -84,8 +84,8 @@ export interface StudentPortalProfileRead {
   email: string | null;
   phone: string | null;
   avatar_url: string | null;
-  language: string;
-  level: string;
+  modality: string;
+  belt: string;
   contract_type: string;
   status: string;
   start_date: string | null;

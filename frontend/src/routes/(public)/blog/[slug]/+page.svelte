@@ -105,10 +105,10 @@
       />
     {/if}
 
-    <!-- `prose-bazarof` vive em app.css: estiliza o HTML vindo do Markdown,
+    <!-- `prose-mydojo` vive em app.css: estiliza o HTML vindo do Markdown,
          que não passa pelo escopo de estilo do Svelte. O HTML já vem
          sanitizado pelo backend (nh3, allowlist de tags). -->
-    <div class="prose-bazarof mt-10 lg:text-[1.0625rem]">
+    <div class="prose-mydojo mt-10 lg:text-[1.0625rem]">
       {@html post.html}
     </div>
 
@@ -165,7 +165,7 @@
         Cansado de administrar no improviso?
       </p>
       <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-white/55">
-        O Bazarof organiza alunos, agenda, contratos e cobrança em um lugar só.
+        O MyDojo organiza alunos, agenda, contratos e cobrança em um lugar só.
         R$ 97 por mês, com quantos alunos você tiver.
       </p>
       <a
@@ -181,7 +181,7 @@
   <!-- Lateral: últimos artigos + atalho para a calculadora. No desktop fica
        à direita e acompanha a rolagem (sticky); no celular aparece depois do
        artigo. -->
-  <aside aria-label="Mais do Bazarof" class="min-w-0 lg:sticky lg:top-24 lg:self-start">
+  <aside aria-label="Mais do MyDojo" class="min-w-0 lg:sticky lg:top-24 lg:self-start">
     {#if data.recent.length}
       <h2 id="recentes-titulo" class="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
         Últimos artigos
@@ -225,76 +225,6 @@
       </a>
     {/if}
 
-    <a
-      href="/ferramentas/calculadora-preco-aula"
-      class="group {data.recent.length ? 'mt-8' : ''} block rounded-2xl border border-accent-500/30 bg-accent-500/5 p-5 transition hover:border-accent-500/60 hover:bg-accent-500/10"
-    >
-      <div class="flex items-center gap-3">
-        <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-accent-500/30 bg-accent-500/10 text-accent-400" aria-hidden="true">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-          </svg>
-        </span>
-        <p class="text-[10px] font-semibold uppercase tracking-wider text-accent-400">Ferramenta grátis</p>
-      </div>
-      <p class="mt-3 font-display text-lg font-semibold leading-snug text-white transition group-hover:text-accent-300">
-        Calculadora de hora-aula
-      </p>
-      <p class="mt-1.5 text-sm leading-relaxed text-white/55">
-        Descubra quanto cobrar por hora ou quanto você vai ganhar com o preço que já cobra.
-      </p>
-      <span class="mt-3 inline-block text-sm font-medium text-accent-400 transition group-hover:text-accent-300">
-        Calcular minha hora-aula →
-      </span>
-    </a>
-
-    <a
-      href="/ferramentas/gerador-politica-cancelamento"
-      class="group mt-4 block rounded-2xl border border-accent-500/30 bg-accent-500/5 p-5 transition hover:border-accent-500/60 hover:bg-accent-500/10"
-    >
-      <div class="flex items-center gap-3">
-        <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-accent-500/30 bg-accent-500/10 text-accent-400" aria-hidden="true">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-          </svg>
-        </span>
-        <p class="text-[10px] font-semibold uppercase tracking-wider text-accent-400">Ferramenta grátis</p>
-      </div>
-      <p class="mt-3 font-display text-lg font-semibold leading-snug text-white transition group-hover:text-accent-300">
-        Gerador de política de cancelamento
-      </p>
-      <p class="mt-1.5 text-sm leading-relaxed text-white/55">
-        Escolha prazos e limites e copie uma política de faltas pronta para o contrato.
-      </p>
-      <span class="mt-3 inline-block text-sm font-medium text-accent-400 transition group-hover:text-accent-300">
-        Gerar minha política →
-      </span>
-    </a>
-
-    {#if post.slug !== 'planilha-controle-aulas-particulares'}
-      <a
-        href="/blog/planilha-controle-aulas-particulares"
-        class="group mt-4 block rounded-2xl border border-accent-500/30 bg-accent-500/5 p-5 transition hover:border-accent-500/60 hover:bg-accent-500/10"
-      >
-        <div class="flex items-center gap-3">
-          <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-accent-500/30 bg-accent-500/10 text-accent-400" aria-hidden="true">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M10 3v18M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-            </svg>
-          </span>
-          <p class="text-[10px] font-semibold uppercase tracking-wider text-accent-400">Modelo grátis</p>
-        </div>
-        <p class="mt-3 font-display text-lg font-semibold leading-snug text-white transition group-hover:text-accent-300">
-          Planilha de controle de aulas particulares
-        </p>
-        <p class="mt-1.5 text-sm leading-relaxed text-white/55">
-          Alunos, faltas, reposições e mensalidades, com o resumo do mês. Excel ou Google Planilhas.
-        </p>
-        <span class="mt-3 inline-block text-sm font-medium text-accent-400 transition group-hover:text-accent-300">
-          Baixar a planilha →
-        </span>
-      </a>
-    {/if}
   </aside>
 
   </div>

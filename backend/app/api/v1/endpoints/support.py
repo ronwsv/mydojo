@@ -339,7 +339,7 @@ def _dispatch_reply(session, ticket: SupportTicket, reply: str) -> None:
         {e_reply}
       </div>
     """
-    html = _base_layout(content, "Suporte Bazarof", footer=FOOTER_SUPPORT)
+    html = _base_layout(content, "Suporte MyDojo", footer=FOOTER_SUPPORT)
     email_subject = f"Re: [Suporte #{ticket.id}] {ticket.subject}"
     try:
         ok, err = email_service.send_raw(to=user.email, subject=email_subject, html=html)

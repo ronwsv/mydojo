@@ -1,5 +1,5 @@
 """
-Webhook do Resend Receiving: e-mail recebido em @bazarof.com.br → encaminhado
+Webhook do Resend Receiving: e-mail recebido em @mydojo.com.br → encaminhado
 para settings.INBOUND_FORWARD_TO (ver app/services/inbound_email.py).
 
 Fica sob /api/v1/public/ porque o TenantMiddleware já pula resolução de tenant

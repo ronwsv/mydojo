@@ -142,8 +142,8 @@ def generate_lesson_feedback(
 
     feedback_text, error = ai_feedback_service.generate_lesson_feedback(
         student_name=student.full_name,
-        language=student.language.value,
-        level=student.level.value,
+        modality=student.modality.value,
+        belt=student.belt.value,
         lesson_date=lesson.scheduled_at.date(),
         lesson_type=lesson.lesson_type.value,
         teacher_notes=lesson.notes,
@@ -245,12 +245,12 @@ def generate_progress_summary(
     period_label = f"{oldest_date.strftime('%d/%m/%Y')} a {newest_date.strftime('%d/%m/%Y')}"
 
     # Nível "inicial" inferido da nota mais antiga vs. nível atual
-    level_start = student.level.value  # sem histórico de nível, usa o atual como referência
-    level_current = student.level.value
+    level_start = student.belt.value  # sem histórico de nível, usa o atual como referência
+    level_current = student.belt.value
 
     summary_text, error = ai_feedback_service.generate_progress_summary(
         student_name=student.full_name,
-        language=student.language.value,
+        modality=student.modality.value,
         level_start=level_start,
         level_current=level_current,
         notes=notes_data,
@@ -339,8 +339,8 @@ def suggest_next_lesson(
 
     suggestion_text, error = ai_feedback_service.suggest_next_lesson(
         student_name=student.full_name,
-        language=student.language.value,
-        level=student.level.value,
+        modality=student.modality.value,
+        belt=student.belt.value,
         interests=student.interests,
         preferred_schedule=student.preferred_schedule,
         recent_notes=notes_data,

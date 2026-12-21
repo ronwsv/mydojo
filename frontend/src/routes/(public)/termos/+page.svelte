@@ -15,8 +15,8 @@
 </script>
 
 <SeoHead
-  title="Termos de Uso — Bazarof | Planos e cancelamento"
-  description="Termos de uso do Bazarof: condições contratuais, planos e preços, período de teste, cancelamento, responsabilidades das partes e suporte."
+  title="Termos de Uso — MyDojo | Planos e cancelamento"
+  description="Termos de uso do MyDojo: condições contratuais, planos e preços, período de teste, cancelamento, responsabilidades das partes e suporte."
   path="/termos"
   noindex={false}
   {schemas}

@@ -57,9 +57,9 @@ def _is_transient_http_status(status_code: int) -> bool:
 
 # Rodapé padrão: e-mails para alunos. Quem escreve para escola/equipe passa o seu.
 FOOTER_STUDENT = "Você está recebendo este e-mail porque tem aulas agendadas com {tenant_name}."
-FOOTER_SUPPORT = "Você está recebendo este e-mail porque abriu um chamado no suporte do Bazarof."
-FOOTER_SCHOOL = "Você está recebendo este e-mail porque sua escola usa o Bazarof."
-FOOTER_INTERNAL = "Alerta interno da plataforma Bazarof."
+FOOTER_SUPPORT = "Você está recebendo este e-mail porque abriu um chamado no suporte do MyDojo."
+FOOTER_SCHOOL = "Você está recebendo este e-mail porque sua escola usa o MyDojo."
+FOOTER_INTERNAL = "Alerta interno da plataforma MyDojo."
 
 
 def _base_layout(content: str, tenant_name: str, footer: str | None = None) -> str:
@@ -651,15 +651,15 @@ class EmailService:
         upgrade_url: str,
     ) -> tuple[bool, Optional[str]]:
         if days_remaining == 0:
-            subject = f"[Bazarof] Seu período de teste encerrou hoje — {tenant_name}"
+            subject = f"[MyDojo] Seu período de teste encerrou hoje — {tenant_name}"
             urgency = "Seu período de teste <strong>encerrou hoje</strong>."
             cta_label = "Escolher meu plano agora"
         elif days_remaining == 1:
-            subject = f"[Bazarof] Último dia de teste — {tenant_name}"
+            subject = f"[MyDojo] Último dia de teste — {tenant_name}"
             urgency = "Seu período de teste encerra <strong>amanhã</strong>."
             cta_label = "Garantir meu acesso"
         else:
-            subject = f"[Bazarof] Seu teste expira em {days_remaining} dias — {tenant_name}"
+            subject = f"[MyDojo] Seu teste expira em {days_remaining} dias — {tenant_name}"
             urgency = f"Seu período de teste expira em <strong>{days_remaining} dias</strong>."
             cta_label = "Ver planos e continuar"
 
@@ -667,7 +667,7 @@ class EmailService:
     <h2 style="margin:0 0 16px;color:#111827;">Atenção, {tenant_name}!</h2>
     <p style="color:#374151;line-height:1.6;">{urgency}</p>
     <p style="color:#374151;line-height:1.6;">
-      Para continuar usando o Bazarof sem interrupção — seus alunos, contratos,
+      Para continuar usando o MyDojo sem interrupção — seus alunos, contratos,
       cobranças e histórico intactos — escolha um plano antes que o acesso seja suspenso.
     </p>
     <div style="margin:28px 0;text-align:center;">
@@ -687,7 +687,7 @@ class EmailService:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bazarof</title>
+  <title>MyDojo</title>
 </head>
 <body style="margin:0;padding:0;background:#f4f4f5;font-family:Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:32px 16px;">
@@ -695,7 +695,7 @@ class EmailService:
       <table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:8px;overflow:hidden;max-width:600px;">
         <tr>
           <td style="background:#0b1829;padding:24px 32px;">
-            <p style="margin:0;color:#fff;font-size:20px;font-weight:bold;">Bazarof</p>
+            <p style="margin:0;color:#fff;font-size:20px;font-weight:bold;">MyDojo</p>
           </td>
         </tr>
         <tr>
@@ -704,7 +704,7 @@ class EmailService:
         <tr>
           <td style="padding:16px 32px;background:#f9fafb;border-top:1px solid #e5e7eb;">
             <p style="margin:0;color:#6b7280;font-size:12px;text-align:center;">
-              Bazarof · O sistema completo para professores de idiomas
+              MyDojo · O sistema completo para professores de idiomas
             </p>
           </td>
         </tr>
@@ -717,7 +717,7 @@ class EmailService:
         return self._send(to=to, subject=subject, html=layout)
 
     # ---------------------------------------------------------------
-    # Plataforma → Escola (Bazarof → Tenant.contact_email)
+    # Plataforma → Escola (MyDojo → Tenant.contact_email)
     # ---------------------------------------------------------------
 
     def send_platform_payment_failed(
@@ -728,7 +728,7 @@ class EmailService:
         invoice_url: Optional[str],
         due_date: Optional[date],
     ) -> tuple[bool, Optional[str]]:
-        """Avisa o owner da escola que a cobrança Bazarof venceu sem pagamento.
+        """Avisa o owner da escola que a cobrança MyDojo venceu sem pagamento.
 
         Disparado pelo webhook Asaas (admin.py:webhook_platform) quando o
         evento PAYMENT_OVERDUE chega. Inclui link da fatura no Asaas para o
@@ -738,7 +738,7 @@ class EmailService:
         due_fmt = due_date.strftime("%d/%m/%Y") if due_date else "—"
         invoice_url_attr = _html.escape(invoice_url, quote=True) if invoice_url else ""
 
-        subject = f"[Bazarof] Sua mensalidade está em atraso — {tenant_name}"
+        subject = f"[MyDojo] Sua mensalidade está em atraso — {tenant_name}"
 
         cta_block = ""
         if invoice_url:
@@ -754,7 +754,7 @@ class EmailService:
         content = f"""
     <h2 style="margin:0 0 16px;color:#111827;">Olá, {tenant_e}</h2>
     <p style="color:#374151;line-height:1.6;">
-      Sua mensalidade do Bazarof venceu em <strong>{due_fmt}</strong> e ainda não
+      Sua mensalidade do MyDojo venceu em <strong>{due_fmt}</strong> e ainda não
       registramos o pagamento de <strong>{amount_fmt}</strong>.
     </p>
     <p style="color:#374151;line-height:1.6;">
@@ -785,12 +785,12 @@ class EmailService:
         app_url_attr = _html.escape(app_url, quote=True)
         support_e = _html.escape(support_email)
 
-        subject = f"[Bazarof] Bem-vindo(a) — {tenant_name} está no ar"
+        subject = f"[MyDojo] Bem-vindo(a) — {tenant_name} está no ar"
 
         content = f"""
     <h2 style="margin:0 0 16px;color:#111827;">Bem-vindo(a), {owner_e}! 🎉</h2>
     <p style="color:#374151;line-height:1.6;">
-      Sua escola <strong>{tenant_e}</strong> já está pronta no Bazarof.
+      Sua escola <strong>{tenant_e}</strong> já está pronta no MyDojo.
       Você tem <strong>7 dias de teste grátis</strong> para conhecer todas
       as funcionalidades antes de escolher um plano.
     </p>
@@ -829,7 +829,7 @@ def _platform_email_layout(content: str) -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bazarof</title>
+  <title>MyDojo</title>
 </head>
 <body style="margin:0;padding:0;background:#f4f4f5;font-family:Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:32px 16px;">
@@ -837,7 +837,7 @@ def _platform_email_layout(content: str) -> str:
       <table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:8px;overflow:hidden;max-width:600px;">
         <tr>
           <td style="background:#0b1829;padding:24px 32px;">
-            <p style="margin:0;color:#fff;font-size:20px;font-weight:bold;">Bazarof</p>
+            <p style="margin:0;color:#fff;font-size:20px;font-weight:bold;">MyDojo</p>
           </td>
         </tr>
         <tr>
@@ -846,7 +846,7 @@ def _platform_email_layout(content: str) -> str:
         <tr>
           <td style="padding:16px 32px;background:#f9fafb;border-top:1px solid #e5e7eb;">
             <p style="margin:0;color:#6b7280;font-size:12px;text-align:center;">
-              Bazarof · O sistema completo para professores de idiomas
+              MyDojo · O sistema completo para professores de idiomas
             </p>
           </td>
         </tr>
