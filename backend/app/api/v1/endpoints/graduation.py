@@ -1,0 +1,304 @@
+"""
+Graduação (Módulo 3) — fatia 1: escada configurável + histórico + promoção + elegibilidade.
+
+  GET    /graduation/ranks?modality=            escada da modalidade (lazy-seed BJJ)
+  POST   /graduation/ranks                       cria rank
+  PATCH  /graduation/ranks/{id}                  edita rank
+  DELETE /graduation/ranks/{id}                  remove rank (histórico usa snapshot, fica intacto)
+  GET    /graduation/students/{id}/history?modality=      timeline + rank atual
+  GET    /graduation/students/{id}/eligibility?modality=  progresso quantitativo (não promove)
+  POST   /graduation/students/{id}/promote               registra promoção (aprovação do mestre)
+
+Gating no router (_STAFF: OWNER/ADMIN/TEACHER). Isolamento: toda query filtra tenant_id.
+Aditivo: não toca Student.belt — rank atual vem do histórico de Graduation.
+"""
+from datetime import date, datetime
+
+from fastapi import APIRouter, HTTPException, Query
+from sqlalchemy import func
+from sqlmodel import select
+
+from app.api.deps import CurrentUser, SessionDep
+from app.core.timezone import today_sp
+from app.models.graduation import Graduation, GraduationRank
+from app.models.group_class import Attendance, GroupClass
+from app.models.student import Student
+from app.schemas.graduation import (
+    CurrentRank,
+    Eligibility,
+    GraduationHistory,
+    GraduationRead,
+    PromoteRequest,
+    RankCreate,
+    RankRead,
+    RankUpdate,
+)
+
+router = APIRouter()
+
+# Escada padrão só do BJJ (lazy-seed). Demais modalidades: a escola configura — o
+# plano é explícito em não impor sequência universal. (name, order, max_degrees).
+_DEFAULT_LADDERS: dict[str, list[tuple[str, int, int]]] = {
+    "jiu_jitsu": [
+        ("Faixa Branca", 0, 4),
+        ("Faixa Azul", 1, 4),
+        ("Faixa Roxa", 2, 4),
+        ("Faixa Marrom", 3, 4),
+        ("Faixa Preta", 4, 6),
+    ],
+}
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def _get_student(student_id: int, tenant_id: int, session) -> Student:
+    s = session.exec(
+        select(Student).where(Student.id == student_id, Student.tenant_id == tenant_id)
+    ).first()
+    if not s:
+        raise HTTPException(status_code=404, detail="Aluno não encontrado.")
+    return s
+
+
+def _current_graduation(student_id: int, tenant_id: int, modality: str, session) -> Graduation | None:
+    """Rank atual = graduação de maior ordem (desempate: data e id mais recentes)."""
+    return session.exec(
+        select(Graduation)
+        .where(
+            Graduation.student_id == student_id,
+            Graduation.tenant_id == tenant_id,
+            Graduation.modality == modality,
+        )
+        .order_by(Graduation.rank_order.desc(), Graduation.graduated_on.desc(), Graduation.id.desc())
+    ).first()
+
+
+def _count_classes_since(student_id: int, tenant_id: int, modality: str, since: date | None, session) -> int:
+    q = (
+        select(func.count(Attendance.id))
+        .join(GroupClass, GroupClass.id == Attendance.class_id)
+        .where(
+            Attendance.tenant_id == tenant_id,
+            Attendance.student_id == student_id,
+            Attendance.present == True,  # noqa: E712
+            GroupClass.modality == modality,
+        )
+    )
+    if since is not None:
+        q = q.where(Attendance.class_date > since)
+    return session.exec(q).one()
+
+
+def _months_between(start: date, end: date) -> int:
+    m = (end.year - start.year) * 12 + (end.month - start.month)
+    if end.day < start.day:
+        m -= 1
+    return max(m, 0)
+
+
+def _ladder(tenant_id: int, modality: str, session) -> list[GraduationRank]:
+    return session.exec(
+        select(GraduationRank)
+        .where(GraduationRank.tenant_id == tenant_id, GraduationRank.modality == modality)
+        .order_by(GraduationRank.order)
+    ).all()
+
+
+# ---------------------------------------------------------------------------
+# Escada (ranks) — CRUD
+# ---------------------------------------------------------------------------
+
+@router.get("/ranks", response_model=list[RankRead])
+def list_ranks(user: CurrentUser, session: SessionDep, modality: str = Query(...)):
+    rows = _ladder(user.tenant_id, modality, session)
+    if not rows and modality in _DEFAULT_LADDERS:
+        rows = _seed_ladder(user.tenant_id, modality, session)
+    return rows
+
+
+def _seed_ladder(tenant_id: int, modality: str, session) -> list[GraduationRank]:
+    # Re-check na mesma transação contra corrida de duas primeiras requisições.
+    if session.exec(
+        select(GraduationRank).where(
+            GraduationRank.tenant_id == tenant_id, GraduationRank.modality == modality
+        )
+    ).first():
+        return _ladder(tenant_id, modality, session)
+    for name, order, max_degrees in _DEFAULT_LADDERS[modality]:
+        session.add(GraduationRank(
+            tenant_id=tenant_id, modality=modality, name=name, order=order, max_degrees=max_degrees,
+        ))
+    session.commit()
+    return _ladder(tenant_id, modality, session)
+
+
+@router.post("/ranks", response_model=RankRead, status_code=201)
+def create_rank(payload: RankCreate, user: CurrentUser, session: SessionDep):
+    clash = session.exec(
+        select(GraduationRank).where(
+            GraduationRank.tenant_id == user.tenant_id,
+            GraduationRank.modality == payload.modality.value,
+            GraduationRank.order == payload.order,
+        )
+    ).first()
+    if clash:
+        raise HTTPException(status_code=409, detail=f"Já existe um rank na posição {payload.order} desta modalidade.")
+    row = GraduationRank(
+        tenant_id=user.tenant_id,
+        modality=payload.modality.value,
+        name=payload.name,
+        order=payload.order,
+        max_degrees=payload.max_degrees,
+        min_classes=payload.min_classes,
+        min_months=payload.min_months,
+        is_active=payload.is_active,
+    )
+    session.add(row)
+    session.commit()
+    session.refresh(row)
+    return row
+
+
+@router.patch("/ranks/{rank_id}", response_model=RankRead)
+def update_rank(rank_id: int, payload: RankUpdate, user: CurrentUser, session: SessionDep):
+    row = session.exec(
+        select(GraduationRank).where(
+            GraduationRank.id == rank_id, GraduationRank.tenant_id == user.tenant_id
+        )
+    ).first()
+    if not row:
+        raise HTTPException(status_code=404, detail="Rank não encontrado.")
+    if payload.order is not None and payload.order != row.order:
+        clash = session.exec(
+            select(GraduationRank).where(
+                GraduationRank.tenant_id == user.tenant_id,
+                GraduationRank.modality == row.modality,
+                GraduationRank.order == payload.order,
+                GraduationRank.id != rank_id,
+            )
+        ).first()
+        if clash:
+            raise HTTPException(status_code=409, detail=f"Já existe um rank na posição {payload.order} desta modalidade.")
+        row.order = payload.order
+    for field in ("name", "max_degrees", "min_classes", "min_months", "is_active"):
+        val = getattr(payload, field)
+        if val is not None:
+            setattr(row, field, val)
+    row.updated_at = datetime.utcnow()
+    session.add(row)
+    session.commit()
+    session.refresh(row)
+    return row
+
+
+@router.delete("/ranks/{rank_id}", status_code=204)
+def delete_rank(rank_id: int, user: CurrentUser, session: SessionDep):
+    row = session.exec(
+        select(GraduationRank).where(
+            GraduationRank.id == rank_id, GraduationRank.tenant_id == user.tenant_id
+        )
+    ).first()
+    if not row:
+        raise HTTPException(status_code=404, detail="Rank não encontrado.")
+    # Histórico (Graduation) guarda snapshot de nome/ordem — remover o rank não o afeta.
+    session.delete(row)
+    session.commit()
+
+
+# ---------------------------------------------------------------------------
+# Histórico, elegibilidade e promoção
+# ---------------------------------------------------------------------------
+
+def _current_rank_schema(g: Graduation | None) -> CurrentRank | None:
+    if not g:
+        return None
+    return CurrentRank(rank_name=g.rank_name, rank_order=g.rank_order, degree=g.degree, graduated_on=g.graduated_on)
+
+
+@router.get("/students/{student_id}/history", response_model=GraduationHistory)
+def student_history(student_id: int, user: CurrentUser, session: SessionDep, modality: str = Query(...)):
+    _get_student(student_id, user.tenant_id, session)
+    rows = session.exec(
+        select(Graduation)
+        .where(
+            Graduation.student_id == student_id,
+            Graduation.tenant_id == user.tenant_id,
+            Graduation.modality == modality,
+        )
+        .order_by(Graduation.graduated_on.desc(), Graduation.id.desc())
+    ).all()
+    current = _current_graduation(student_id, user.tenant_id, modality, session)
+    return GraduationHistory(
+        student_id=student_id,
+        modality=modality,
+        current=_current_rank_schema(current),
+        history=[GraduationRead.model_validate(r) for r in rows],
+    )
+
+
+@router.get("/students/{student_id}/eligibility", response_model=Eligibility)
+def student_eligibility(student_id: int, user: CurrentUser, session: SessionDep, modality: str = Query(...)):
+    _get_student(student_id, user.tenant_id, session)
+    ladder = [r for r in _ladder(user.tenant_id, modality, session) if r.is_active]
+    current = _current_graduation(student_id, user.tenant_id, modality, session)
+
+    # Próximo rank = primeiro da escada com ordem > ordem atual (ou o primeiro, se nunca graduou).
+    current_order = current.rank_order if current else None
+    next_rank = next((r for r in ladder if current_order is None or r.order > current_order), None)
+
+    since = current.graduated_on if current else None
+    counted = _count_classes_since(student_id, user.tenant_id, modality, since, session)
+    months_in = _months_between(current.graduated_on, today_sp()) if current else None
+
+    min_classes = next_rank.min_classes if next_rank else None
+    min_months = next_rank.min_months if next_rank else None
+    classes_remaining = max((min_classes or 0) - counted, 0) if min_classes is not None else None
+    classes_ok = min_classes is None or counted >= min_classes
+    months_ok = min_months is None or (months_in is not None and months_in >= min_months)
+
+    return Eligibility(
+        student_id=student_id,
+        modality=modality,
+        current=_current_rank_schema(current),
+        next_rank_name=next_rank.name if next_rank else None,
+        classes_counted=counted,
+        min_classes=min_classes,
+        classes_remaining=classes_remaining,
+        months_in_current=months_in,
+        min_months=min_months,
+        quantitative_met=bool(next_rank) and classes_ok and months_ok,
+    )
+
+
+@router.post("/students/{student_id}/promote", response_model=GraduationRead, status_code=201)
+def promote(student_id: int, payload: PromoteRequest, user: CurrentUser, session: SessionDep):
+    _get_student(student_id, user.tenant_id, session)
+    rank = session.exec(
+        select(GraduationRank).where(
+            GraduationRank.id == payload.rank_id,
+            GraduationRank.tenant_id == user.tenant_id,
+            GraduationRank.modality == payload.modality.value,
+        )
+    ).first()
+    if not rank:
+        raise HTTPException(status_code=400, detail="Rank inválido para esta modalidade/escola.")
+    if payload.degree > rank.max_degrees:
+        raise HTTPException(status_code=400, detail=f"Grau {payload.degree} acima do máximo ({rank.max_degrees}) deste rank.")
+
+    grad = Graduation(
+        tenant_id=user.tenant_id,
+        student_id=student_id,
+        modality=payload.modality.value,
+        rank_name=rank.name,
+        rank_order=rank.order,
+        degree=payload.degree,
+        graduated_on=payload.graduated_on or today_sp(),
+        approved_by=user.id,
+        notes=payload.notes,
+    )
+    session.add(grad)
+    session.commit()
+    session.refresh(grad)
+    return grad

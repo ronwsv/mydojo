@@ -1,0 +1,208 @@
+"""
+Testes de integração — Graduação (Módulo 3, fatia 1).
+
+  GET/POST/PATCH/DELETE /api/v1/graduation/ranks
+  POST  /api/v1/graduation/students/{id}/promote
+  GET   /api/v1/graduation/students/{id}/history
+  GET   /api/v1/graduation/students/{id}/eligibility
+
+Roda com:
+  docker exec mydojo_backend python -m unittest tests.integration.test_graduation_integration -v
+"""
+
+import unittest
+from datetime import date
+
+from sqlmodel import Session
+
+from app.models.group_class import Attendance, GroupClass
+from app.models.tenant import SubscriptionStatus, Tenant
+from app.models.user import UserRole
+from tests.integration.conftest_helpers import (
+    TEST_SUBDOMAIN,
+    _make_engine,
+    auth_headers,
+    make_client,
+    patch_tenant,
+    seed_student,
+    seed_tenant,
+    seed_user,
+    teardown_client,
+)
+
+
+def _fake_tenant(tenant_id: int, subdomain: str = TEST_SUBDOMAIN) -> Tenant:
+    return Tenant(
+        id=tenant_id,
+        name="t",
+        subdomain=subdomain,
+        contact_email=f"x@{subdomain}.com",
+        is_active=True,
+        subscription_status=SubscriptionStatus.ACTIVE,
+    )
+
+
+class TestGraduation(unittest.TestCase):
+    def setUp(self):
+        self.engine = _make_engine()
+        self.client = make_client(self.engine)
+        with Session(self.engine) as s:
+            tenant = seed_tenant(s)
+            owner = seed_user(s, tenant.id, role=UserRole.OWNER, email="owner@t.com")
+            student = seed_student(s, tenant.id, email="a1@t.com")
+            self.tenant_id = tenant.id
+            self.owner_id = owner.id
+            self.student_id = student.id
+        patch_tenant(self, _fake_tenant(self.tenant_id))
+        self.headers = auth_headers(self.owner_id, self.tenant_id)
+
+    def tearDown(self):
+        teardown_client(self.engine)
+
+    def _ranks(self) -> list[dict]:
+        resp = self.client.get("/api/v1/graduation/ranks?modality=jiu_jitsu", headers=self.headers)
+        self.assertEqual(resp.status_code, 200, resp.text)
+        return resp.json()
+
+    def _seed_attendances(self, modality: str, dates: list[str]) -> None:
+        """Insere presenças direto no banco (present=True) para exercitar a contagem."""
+        with Session(self.engine) as s:
+            gc = GroupClass(tenant_id=self.tenant_id, name="T", modality=modality)
+            s.add(gc)
+            s.commit()
+            s.refresh(gc)
+            for d in dates:
+                s.add(Attendance(
+                    tenant_id=self.tenant_id, class_id=gc.id, student_id=self.student_id,
+                    class_date=date.fromisoformat(d), present=True, recorded_by=self.owner_id,
+                ))
+            s.commit()
+
+    # ---- escada ----
+
+    def test_lazy_seed_bjj_ladder(self):
+        ranks = self._ranks()
+        self.assertEqual([r["name"] for r in ranks],
+                         ["Faixa Branca", "Faixa Azul", "Faixa Roxa", "Faixa Marrom", "Faixa Preta"])
+        self.assertEqual(ranks[0]["order"], 0)
+
+    def test_create_rank_order_clash(self):
+        self._ranks()  # seed
+        resp = self.client.post(
+            "/api/v1/graduation/ranks",
+            json={"modality": "jiu_jitsu", "name": "Duplicata", "order": 0},
+            headers=self.headers,
+        )
+        self.assertEqual(resp.status_code, 409)
+
+    def test_create_rank_other_modality(self):
+        resp = self.client.post(
+            "/api/v1/graduation/ranks",
+            json={"modality": "judo", "name": "6º Kyu", "order": 0, "min_classes": 20},
+            headers=self.headers,
+        )
+        self.assertEqual(resp.status_code, 201, resp.text)
+        self.assertEqual(resp.json()["modality"], "judo")
+
+    # ---- promoção + histórico ----
+
+    def test_promote_and_history(self):
+        ranks = self._ranks()
+        branca = ranks[0]["id"]
+        resp = self.client.post(
+            f"/api/v1/graduation/students/{self.student_id}/promote",
+            json={"modality": "jiu_jitsu", "rank_id": branca, "degree": 1, "graduated_on": "2026-01-01"},
+            headers=self.headers,
+        )
+        self.assertEqual(resp.status_code, 201, resp.text)
+
+        resp = self.client.get(
+            f"/api/v1/graduation/students/{self.student_id}/history?modality=jiu_jitsu",
+            headers=self.headers,
+        )
+        body = resp.json()
+        self.assertEqual(body["current"]["rank_name"], "Faixa Branca")
+        self.assertEqual(body["current"]["degree"], 1)
+        self.assertEqual(len(body["history"]), 1)
+
+    def test_promote_degree_above_max_rejected(self):
+        ranks = self._ranks()
+        branca = ranks[0]["id"]  # max_degrees = 4
+        resp = self.client.post(
+            f"/api/v1/graduation/students/{self.student_id}/promote",
+            json={"modality": "jiu_jitsu", "rank_id": branca, "degree": 5},
+            headers=self.headers,
+        )
+        self.assertEqual(resp.status_code, 400)
+
+    def test_promote_invalid_rank_rejected(self):
+        resp = self.client.post(
+            f"/api/v1/graduation/students/{self.student_id}/promote",
+            json={"modality": "jiu_jitsu", "rank_id": 99999, "degree": 0},
+            headers=self.headers,
+        )
+        self.assertEqual(resp.status_code, 400)
+
+    # ---- elegibilidade (conta Attendance) ----
+
+    def test_eligibility_counts_attendance_since_last_graduation(self):
+        ranks = self._ranks()
+        branca, azul = ranks[0]["id"], ranks[1]["id"]
+
+        # Requisito quantitativo da Azul = 3 presenças.
+        resp = self.client.patch(
+            f"/api/v1/graduation/ranks/{azul}", json={"min_classes": 3}, headers=self.headers
+        )
+        self.assertEqual(resp.status_code, 200, resp.text)
+
+        # Graduação base: Branca em 2026-01-01.
+        self.client.post(
+            f"/api/v1/graduation/students/{self.student_id}/promote",
+            json={"modality": "jiu_jitsu", "rank_id": branca, "graduated_on": "2026-01-01"},
+            headers=self.headers,
+        )
+
+        # 2 presenças após a graduação → ainda não bate.
+        self._seed_attendances("jiu_jitsu", ["2026-02-01", "2026-02-08"])
+        elig = self.client.get(
+            f"/api/v1/graduation/students/{self.student_id}/eligibility?modality=jiu_jitsu",
+            headers=self.headers,
+        ).json()
+        self.assertEqual(elig["next_rank_name"], "Faixa Azul")
+        self.assertEqual(elig["classes_counted"], 2)
+        self.assertEqual(elig["classes_remaining"], 1)
+        self.assertFalse(elig["quantitative_met"])
+
+        # 3ª presença → requisito quantitativo batido (mas não promove sozinho).
+        self._seed_attendances("jiu_jitsu", ["2026-02-15"])
+        elig = self.client.get(
+            f"/api/v1/graduation/students/{self.student_id}/eligibility?modality=jiu_jitsu",
+            headers=self.headers,
+        ).json()
+        self.assertEqual(elig["classes_counted"], 3)
+        self.assertEqual(elig["classes_remaining"], 0)
+        self.assertTrue(elig["quantitative_met"])
+
+    def test_eligibility_excludes_other_modality_and_pre_graduation(self):
+        ranks = self._ranks()
+        branca, azul = ranks[0]["id"], ranks[1]["id"]
+        self.client.patch(
+            f"/api/v1/graduation/ranks/{azul}", json={"min_classes": 1}, headers=self.headers
+        )
+        self.client.post(
+            f"/api/v1/graduation/students/{self.student_id}/promote",
+            json={"modality": "jiu_jitsu", "rank_id": branca, "graduated_on": "2026-01-01"},
+            headers=self.headers,
+        )
+        # Presença de OUTRA modalidade e uma ANTES da graduação não contam.
+        self._seed_attendances("judo", ["2026-03-01"])
+        self._seed_attendances("jiu_jitsu", ["2025-12-01"])
+        elig = self.client.get(
+            f"/api/v1/graduation/students/{self.student_id}/eligibility?modality=jiu_jitsu",
+            headers=self.headers,
+        ).json()
+        self.assertEqual(elig["classes_counted"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

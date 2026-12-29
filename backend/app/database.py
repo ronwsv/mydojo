@@ -280,12 +280,48 @@ _ADD_TABLES = [
     "CREATE INDEX IF NOT EXISTS ix_attendances_student ON attendances(student_id)",
     "CREATE INDEX IF NOT EXISTS ix_attendances_date ON attendances(class_date)",
     "CREATE UNIQUE INDEX IF NOT EXISTS uq_attendance_class_student_date ON attendances(class_id, student_id, class_date)",
+    # Graduação: escada configurável por (escola, modalidade) + histórico de promoções.
+    # modality como TEXT (valor do enum Modality), igual a group_classes/certificates.
+    """
+    CREATE TABLE IF NOT EXISTS graduation_ranks (
+        id           SERIAL PRIMARY KEY,
+        tenant_id    INTEGER NOT NULL REFERENCES tenants(id),
+        modality     TEXT NOT NULL,
+        name         TEXT NOT NULL,
+        "order"      INTEGER NOT NULL,
+        max_degrees  INTEGER NOT NULL DEFAULT 0,
+        min_classes  INTEGER,
+        min_months   INTEGER,
+        is_active    BOOLEAN NOT NULL DEFAULT TRUE,
+        created_at   TIMESTAMP NOT NULL DEFAULT NOW(),
+        updated_at   TIMESTAMP NOT NULL DEFAULT NOW()
+    )
+    """,
+    "CREATE INDEX IF NOT EXISTS ix_graduation_ranks_tenant ON graduation_ranks(tenant_id)",
+    'CREATE UNIQUE INDEX IF NOT EXISTS uq_rank_tenant_modality_order ON graduation_ranks(tenant_id, modality, "order")',
+    """
+    CREATE TABLE IF NOT EXISTS graduations (
+        id           SERIAL PRIMARY KEY,
+        tenant_id    INTEGER NOT NULL REFERENCES tenants(id),
+        student_id   INTEGER NOT NULL REFERENCES students(id),
+        modality     TEXT NOT NULL,
+        rank_name    TEXT NOT NULL,
+        rank_order   INTEGER NOT NULL,
+        degree       INTEGER NOT NULL DEFAULT 0,
+        graduated_on DATE NOT NULL,
+        approved_by  INTEGER NOT NULL REFERENCES users(id),
+        notes        TEXT,
+        created_at   TIMESTAMP NOT NULL DEFAULT NOW()
+    )
+    """,
+    "CREATE INDEX IF NOT EXISTS ix_graduations_tenant ON graduations(tenant_id)",
+    "CREATE INDEX IF NOT EXISTS ix_graduations_student ON graduations(student_id)",
 ]
 
 
 def create_db_and_tables() -> None:
     """Cria todas as tabelas no banco (usado no startup da aplicação)."""
-    from app.models import tenant, user, student, financial, site, schedule, notification, contract, platform, support, certificate, group_class  # noqa: F401
+    from app.models import tenant, user, student, financial, site, schedule, notification, contract, platform, support, certificate, group_class, graduation  # noqa: F401
     SQLModel.metadata.create_all(migration_engine)
 
     with migration_engine.connect() as conn:
