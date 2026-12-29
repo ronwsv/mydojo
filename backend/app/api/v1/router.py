@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 
-from app.api.v1.endpoints import auth, tenants, students, financial, schedule, site_content, site_posts, dashboard, notifications, users, reports, student_portal, ai_feedback, tasks, contracts, public_signup, contract_modalities, admin, asaas_settings, controllership, platform_controllership, admin_notifications, crm, subscription, support, certificates, platform_blog, inbound_email, classes
+from app.api.v1.endpoints import auth, tenants, students, financial, schedule, site_content, site_posts, dashboard, notifications, users, reports, student_portal, ai_feedback, tasks, contracts, public_signup, contract_modalities, admin, asaas_settings, controllership, platform_controllership, admin_notifications, crm, subscription, support, certificates, platform_blog, inbound_email, classes, graduation
 
 from app.api.deps import require_role
 from app.models.user import UserRole
@@ -21,6 +21,9 @@ api_router.include_router(students.router, prefix="/students", tags=["Alunos"], 
 
 # Módulo 27: Turmas coletivas + chamada (frequência esportiva)
 api_router.include_router(classes.router, prefix="/classes", tags=["Turmas"], dependencies=_STAFF)
+
+# Módulo 28: Graduação (escada configurável + histórico + promoção + elegibilidade)
+api_router.include_router(graduation.router, prefix="/graduation", tags=["Graduação"], dependencies=_STAFF)
 
 # Módulo 3: Financeiro
 api_router.include_router(financial.router, prefix="/financial", tags=["Financeiro"])

@@ -62,6 +62,7 @@ def _make_engine():
     import app.models.user           # noqa: F401
     import app.models.contract_modality  # noqa: F401
     import app.models.group_class     # noqa: F401
+    import app.models.graduation      # noqa: F401
     SQLModel.metadata.create_all(engine)
 
     # Replica as tabelas criadas via SQL direto em database.py (não mapeadas pelo SQLModel)
