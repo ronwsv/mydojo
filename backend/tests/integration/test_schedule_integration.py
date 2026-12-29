@@ -190,13 +190,22 @@ class TestLessonCRUD(unittest.TestCase):
 
     def test_update_scheduled_lesson(self):
         headers = auth_headers(self.owner_id, self.tenant_id)
+        # Âncora determinística: amanhã ~meio-dia SP (15h UTC). Horário relativo a
+        # "agora" ficava flaky — perto da meia-noite SP a aula cruzava o dia e o gate
+        # de disponibilidade a rejeitava (_slot_covers não cobre aula que vira o dia).
+        base = (datetime.utcnow() + timedelta(days=1)).replace(hour=15, minute=0, second=0, microsecond=0)
         create_resp = self.client.post(
             "/api/v1/schedule/lessons/",
-            json=_lesson_payload(self.teacher_id, self.student_id),
+            json={
+                "teacher_id": self.teacher_id,
+                "student_id": self.student_id,
+                "scheduled_at": base.isoformat(),
+                "duration_minutes": 60,
+            },
             headers=headers,
         )
         lesson_id = create_resp.json()["lessons"][0]["id"]
-        new_time = (datetime.utcnow() + timedelta(hours=5)).isoformat()
+        new_time = base.replace(hour=17).isoformat()  # mesmo dia, 14h SP — seguro
         resp = self.client.patch(
             f"/api/v1/schedule/lessons/{lesson_id}",
             json={"scheduled_at": new_time},
