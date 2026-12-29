@@ -230,12 +230,62 @@ _ADD_TABLES = [
     """,
     "CREATE INDEX IF NOT EXISTS ix_certificates_tenant ON certificates(tenant_id)",
     "CREATE INDEX IF NOT EXISTS ix_certificates_student ON certificates(student_id)",
+    # Turmas coletivas + chamada (frequência esportiva). modality como TEXT (valor do
+    # enum Modality), igual a certificates.belt — sem depender do tipo enum do Postgres.
+    """
+    CREATE TABLE IF NOT EXISTS group_classes (
+        id          SERIAL PRIMARY KEY,
+        tenant_id   INTEGER NOT NULL REFERENCES tenants(id),
+        name        TEXT NOT NULL,
+        modality    TEXT NOT NULL,
+        teacher_id  INTEGER REFERENCES users(id),
+        weekday     INTEGER,
+        start_time  TIME,
+        is_active   BOOLEAN NOT NULL DEFAULT TRUE,
+        created_at  TIMESTAMP NOT NULL DEFAULT NOW(),
+        updated_at  TIMESTAMP NOT NULL DEFAULT NOW()
+    )
+    """,
+    "CREATE INDEX IF NOT EXISTS ix_group_classes_tenant ON group_classes(tenant_id)",
+    "CREATE INDEX IF NOT EXISTS ix_group_classes_teacher ON group_classes(teacher_id)",
+    "CREATE INDEX IF NOT EXISTS ix_group_classes_active ON group_classes(is_active)",
+    """
+    CREATE TABLE IF NOT EXISTS class_enrollments (
+        id          SERIAL PRIMARY KEY,
+        tenant_id   INTEGER NOT NULL REFERENCES tenants(id),
+        class_id    INTEGER NOT NULL REFERENCES group_classes(id),
+        student_id  INTEGER NOT NULL REFERENCES students(id),
+        created_at  TIMESTAMP NOT NULL DEFAULT NOW()
+    )
+    """,
+    "CREATE INDEX IF NOT EXISTS ix_class_enrollments_tenant ON class_enrollments(tenant_id)",
+    "CREATE INDEX IF NOT EXISTS ix_class_enrollments_class ON class_enrollments(class_id)",
+    "CREATE INDEX IF NOT EXISTS ix_class_enrollments_student ON class_enrollments(student_id)",
+    "CREATE UNIQUE INDEX IF NOT EXISTS uq_enrollment_class_student ON class_enrollments(class_id, student_id)",
+    """
+    CREATE TABLE IF NOT EXISTS attendances (
+        id          SERIAL PRIMARY KEY,
+        tenant_id   INTEGER NOT NULL REFERENCES tenants(id),
+        class_id    INTEGER NOT NULL REFERENCES group_classes(id),
+        student_id  INTEGER NOT NULL REFERENCES students(id),
+        class_date  DATE NOT NULL,
+        present     BOOLEAN NOT NULL DEFAULT TRUE,
+        recorded_by INTEGER NOT NULL REFERENCES users(id),
+        created_at  TIMESTAMP NOT NULL DEFAULT NOW(),
+        updated_at  TIMESTAMP NOT NULL DEFAULT NOW()
+    )
+    """,
+    "CREATE INDEX IF NOT EXISTS ix_attendances_tenant ON attendances(tenant_id)",
+    "CREATE INDEX IF NOT EXISTS ix_attendances_class ON attendances(class_id)",
+    "CREATE INDEX IF NOT EXISTS ix_attendances_student ON attendances(student_id)",
+    "CREATE INDEX IF NOT EXISTS ix_attendances_date ON attendances(class_date)",
+    "CREATE UNIQUE INDEX IF NOT EXISTS uq_attendance_class_student_date ON attendances(class_id, student_id, class_date)",
 ]
 
 
 def create_db_and_tables() -> None:
     """Cria todas as tabelas no banco (usado no startup da aplicação)."""
-    from app.models import tenant, user, student, financial, site, schedule, notification, contract, platform, support, certificate  # noqa: F401
+    from app.models import tenant, user, student, financial, site, schedule, notification, contract, platform, support, certificate, group_class  # noqa: F401
     SQLModel.metadata.create_all(migration_engine)
 
     with migration_engine.connect() as conn:
