@@ -16,6 +16,7 @@ from datetime import date
 from sqlmodel import Session
 
 from app.models.group_class import Attendance, GroupClass
+from app.models.student import Belt, Student
 from app.models.tenant import SubscriptionStatus, Tenant
 from app.models.user import UserRole
 from tests.integration.conftest_helpers import (
@@ -104,6 +105,17 @@ class TestGraduation(unittest.TestCase):
         self.assertEqual(resp.status_code, 201, resp.text)
         self.assertEqual(resp.json()["modality"], "judo")
 
+    def _student(self) -> Student:
+        with Session(self.engine) as s:
+            return s.get(Student, self.student_id)
+
+    def _promote(self, rank_id: int, modality: str = "jiu_jitsu", **extra) -> None:
+        body = {"modality": modality, "rank_id": rank_id, **extra}
+        resp = self.client.post(
+            f"/api/v1/graduation/students/{self.student_id}/promote", json=body, headers=self.headers
+        )
+        self.assertEqual(resp.status_code, 201, resp.text)
+
     # ---- promoção + histórico ----
 
     def test_promote_and_history(self):
@@ -142,6 +154,47 @@ class TestGraduation(unittest.TestCase):
             headers=self.headers,
         )
         self.assertEqual(resp.status_code, 400)
+
+    # ---- sync do belt legado (fatia 2) ----
+
+    def test_promote_syncs_primary_belt(self):
+        ranks = self._ranks()
+        self.assertEqual(self._student().belt, Belt.BRANCA)  # default
+        self._promote(ranks[1]["id"])  # Faixa Azul
+        s = self._student()
+        self.assertEqual(s.belt, Belt.AZUL)
+        self.assertIsNotNone(s.belt_updated_at)
+
+    def test_promote_other_modality_keeps_belt(self):
+        # Rank de judo (modalidade secundária do aluno, cujo principal é jiu_jitsu).
+        resp = self.client.post(
+            "/api/v1/graduation/ranks",
+            json={"modality": "judo", "name": "Faixa Azul", "order": 0},
+            headers=self.headers,
+        )
+        judo_azul = resp.json()["id"]
+        self._promote(judo_azul, modality="judo")
+        self.assertEqual(self._student().belt, Belt.BRANCA)  # intacto
+
+    def test_backfill_lower_rank_keeps_highest_belt(self):
+        ranks = self._ranks()
+        self._promote(ranks[2]["id"], graduated_on="2026-06-01")  # Roxa
+        self.assertEqual(self._student().belt, Belt.ROXA)
+        # Registrar graduação ANTIGA (Branca) não rebaixa o belt.
+        self._promote(ranks[0]["id"], graduated_on="2025-01-01")  # Branca
+        self.assertEqual(self._student().belt, Belt.ROXA)
+
+    def test_colorless_rank_name_keeps_belt(self):
+        ranks = self._ranks()
+        self._promote(ranks[1]["id"])  # Azul
+        # Rank de ordem maior, mas sem cor conhecida no nome → não apaga o belt.
+        resp = self.client.post(
+            "/api/v1/graduation/ranks",
+            json={"modality": "jiu_jitsu", "name": "Grau Técnico", "order": 9},
+            headers=self.headers,
+        )
+        self._promote(resp.json()["id"])
+        self.assertEqual(self._student().belt, Belt.AZUL)
 
     # ---- elegibilidade (conta Attendance) ----
 

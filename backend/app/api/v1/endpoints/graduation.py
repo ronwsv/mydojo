@@ -12,6 +12,7 @@ Graduação (Módulo 3) — fatia 1: escada configurável + histórico + promoç
 Gating no router (_STAFF: OWNER/ADMIN/TEACHER). Isolamento: toda query filtra tenant_id.
 Aditivo: não toca Student.belt — rank atual vem do histórico de Graduation.
 """
+import re
 from datetime import date, datetime
 
 from fastapi import APIRouter, HTTPException, Query
@@ -22,7 +23,7 @@ from app.api.deps import CurrentUser, SessionDep
 from app.core.timezone import today_sp
 from app.models.graduation import Graduation, GraduationRank
 from app.models.group_class import Attendance, GroupClass
-from app.models.student import Student
+from app.models.student import Belt, Student
 from app.schemas.graduation import (
     CurrentRank,
     Eligibility,
@@ -96,6 +97,15 @@ def _months_between(start: date, end: date) -> int:
     if end.day < start.day:
         m -= 1
     return max(m, 0)
+
+
+def _belt_from_rank_name(name: str) -> Belt | None:
+    """Deriva o enum Belt legado do nome do rank, casando a cor como palavra inteira
+    (ex.: 'Faixa Azul' → Belt.AZUL). Nome sem cor conhecida → None (não sincroniza).
+    shortcut: só cores do enum Belt; modalidades com faixas fora dessas cores (dan, kyu)
+    não sincronizam o belt legado — upgrade = graduação por modalidade no próprio Student."""
+    words = set(re.findall(r"[a-zá-ú]+", name.lower()))
+    return next((b for b in Belt if b.value in words), None)
 
 
 def _ladder(tenant_id: int, modality: str, session) -> list[GraduationRank]:
@@ -274,7 +284,7 @@ def student_eligibility(student_id: int, user: CurrentUser, session: SessionDep,
 
 @router.post("/students/{student_id}/promote", response_model=GraduationRead, status_code=201)
 def promote(student_id: int, payload: PromoteRequest, user: CurrentUser, session: SessionDep):
-    _get_student(student_id, user.tenant_id, session)
+    student = _get_student(student_id, user.tenant_id, session)
     rank = session.exec(
         select(GraduationRank).where(
             GraduationRank.id == payload.rank_id,
@@ -299,6 +309,19 @@ def promote(student_id: int, payload: PromoteRequest, user: CurrentUser, session
         notes=payload.notes,
     )
     session.add(grad)
+
+    # Sincroniza o belt legado (dashboard/certificado/portal) só da modalidade
+    # principal do aluno. Usa o rank ATUAL (maior ordem) p/ não rebaixar o belt ao
+    # registrar um histórico antigo; order igual (ex.: só sobe grau) usa o novo.
+    if student.modality.value == payload.modality.value:
+        prev = _current_graduation(student_id, user.tenant_id, payload.modality.value, session)
+        current_name = grad.rank_name if prev is None or grad.rank_order >= prev.rank_order else prev.rank_name
+        belt = _belt_from_rank_name(current_name)
+        if belt and student.belt != belt:
+            student.belt = belt
+            student.belt_updated_at = datetime.utcnow()
+            session.add(student)
+
     session.commit()
     session.refresh(grad)
     return grad
