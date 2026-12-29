@@ -236,6 +236,47 @@ class TestGraduation(unittest.TestCase):
         self.assertEqual(elig["classes_remaining"], 0)
         self.assertTrue(elig["quantitative_met"])
 
+    # ---- fila de elegíveis (workflow 'aluno elegível') ----
+
+    def _make_eligible_jiu_jitsu(self) -> None:
+        """Deixa o aluno (jiu_jitsu/branca) elegível à Azul: min_classes=1 + 1 presença."""
+        ranks = self._ranks()
+        self.client.patch(
+            f"/api/v1/graduation/ranks/{ranks[1]['id']}", json={"min_classes": 1}, headers=self.headers
+        )
+        self._promote(ranks[0]["id"], graduated_on="2026-01-01")  # Branca
+        self._seed_attendances("jiu_jitsu", ["2026-02-01"])
+
+    def test_eligible_list_includes_met_student(self):
+        self._make_eligible_jiu_jitsu()
+        body = self.client.get(
+            "/api/v1/graduation/eligible?modality=jiu_jitsu", headers=self.headers
+        ).json()
+        self.assertEqual(len(body), 1)
+        self.assertEqual(body[0]["student_id"], self.student_id)
+        self.assertEqual(body[0]["student_name"], "Aluno Teste")
+        self.assertEqual(body[0]["next_rank_name"], "Faixa Azul")
+        self.assertTrue(body[0]["quantitative_met"])
+
+    def test_eligible_list_excludes_not_met(self):
+        # Requisito na 1ª faixa (aluno nunca graduou) e nenhuma presença → fila vazia.
+        ranks = self._ranks()
+        self.client.patch(
+            f"/api/v1/graduation/ranks/{ranks[0]['id']}", json={"min_classes": 5}, headers=self.headers
+        )
+        body = self.client.get(
+            "/api/v1/graduation/eligible?modality=jiu_jitsu", headers=self.headers
+        ).json()
+        self.assertEqual(body, [])
+
+    def test_eligible_list_filters_by_primary_modality(self):
+        # Aluno elegível em jiu_jitsu não aparece na fila de judo (modalidade principal != judo).
+        self._make_eligible_jiu_jitsu()
+        body = self.client.get(
+            "/api/v1/graduation/eligible?modality=judo", headers=self.headers
+        ).json()
+        self.assertEqual(body, [])
+
     def test_eligibility_excludes_other_modality_and_pre_graduation(self):
         ranks = self._ranks()
         branca, azul = ranks[0]["id"], ranks[1]["id"]
