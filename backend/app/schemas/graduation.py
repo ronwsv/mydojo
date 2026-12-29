@@ -127,6 +127,7 @@ class PromoteRequest(BaseModel):
 class Eligibility(BaseModel):
     """Progresso QUANTITATIVO rumo ao próximo rank. Não decide a promoção."""
     student_id: int
+    student_name: Optional[str] = None
     modality: str
     current: Optional[CurrentRank] = None
     next_rank_name: Optional[str] = None

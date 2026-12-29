@@ -7,6 +7,7 @@ Graduação (Módulo 3) — fatia 1: escada configurável + histórico + promoç
   DELETE /graduation/ranks/{id}                  remove rank (histórico usa snapshot, fica intacto)
   GET    /graduation/students/{id}/history?modality=      timeline + rank atual
   GET    /graduation/students/{id}/eligibility?modality=  progresso quantitativo (não promove)
+  GET    /graduation/eligible?modality=                  fila: alunos que bateram o quantitativo
   POST   /graduation/students/{id}/promote               registra promoção (aprovação do mestre)
 
 Gating no router (_STAFF: OWNER/ADMIN/TEACHER). Isolamento: toda query filtra tenant_id.
@@ -248,18 +249,17 @@ def student_history(student_id: int, user: CurrentUser, session: SessionDep, mod
     )
 
 
-@router.get("/students/{student_id}/eligibility", response_model=Eligibility)
-def student_eligibility(student_id: int, user: CurrentUser, session: SessionDep, modality: str = Query(...)):
-    _get_student(student_id, user.tenant_id, session)
-    ladder = [r for r in _ladder(user.tenant_id, modality, session) if r.is_active]
-    current = _current_graduation(student_id, user.tenant_id, modality, session)
+def _compute_eligibility(student: Student, ladder: list[GraduationRank], tenant_id: int, modality: str, session) -> Eligibility:
+    """Progresso quantitativo de um aluno rumo ao próximo rank. `ladder` já filtrada
+    por is_active e passada pronta para que a listagem a carregue uma só vez."""
+    current = _current_graduation(student.id, tenant_id, modality, session)
 
     # Próximo rank = primeiro da escada com ordem > ordem atual (ou o primeiro, se nunca graduou).
     current_order = current.rank_order if current else None
     next_rank = next((r for r in ladder if current_order is None or r.order > current_order), None)
 
     since = current.graduated_on if current else None
-    counted = _count_classes_since(student_id, user.tenant_id, modality, since, session)
+    counted = _count_classes_since(student.id, tenant_id, modality, since, session)
     months_in = _months_between(current.graduated_on, today_sp()) if current else None
 
     min_classes = next_rank.min_classes if next_rank else None
@@ -269,7 +269,8 @@ def student_eligibility(student_id: int, user: CurrentUser, session: SessionDep,
     months_ok = min_months is None or (months_in is not None and months_in >= min_months)
 
     return Eligibility(
-        student_id=student_id,
+        student_id=student.id,
+        student_name=student.full_name,
         modality=modality,
         current=_current_rank_schema(current),
         next_rank_name=next_rank.name if next_rank else None,
@@ -280,6 +281,31 @@ def student_eligibility(student_id: int, user: CurrentUser, session: SessionDep,
         min_months=min_months,
         quantitative_met=bool(next_rank) and classes_ok and months_ok,
     )
+
+
+@router.get("/students/{student_id}/eligibility", response_model=Eligibility)
+def student_eligibility(student_id: int, user: CurrentUser, session: SessionDep, modality: str = Query(...)):
+    student = _get_student(student_id, user.tenant_id, session)
+    ladder = [r for r in _ladder(user.tenant_id, modality, session) if r.is_active]
+    return _compute_eligibility(student, ladder, user.tenant_id, modality, session)
+
+
+@router.get("/eligible", response_model=list[Eligibility])
+def eligible_students(user: CurrentUser, session: SessionDep, modality: str = Query(...)):
+    """Fila de promoção: alunos da modalidade que já bateram o requisito quantitativo.
+    Não promove — é o mestre quem revisa e aprova. Filtra pela modalidade principal
+    do aluno (Student.modality), coerente com o sync de belt da fatia 2.
+    shortcut: varre os alunos ativos em Python (dojo é pequeno); se um tenant passar de
+    milhares de alunos, trocar por agregação em SQL."""
+    ladder = [r for r in _ladder(user.tenant_id, modality, session) if r.is_active]
+    students = session.exec(
+        select(Student).where(Student.tenant_id == user.tenant_id, Student.is_active == True)  # noqa: E712
+    ).all()
+    out = [
+        _compute_eligibility(s, ladder, user.tenant_id, modality, session)
+        for s in students if s.modality.value == modality
+    ]
+    return [e for e in out if e.quantitative_met]
 
 
 @router.post("/students/{student_id}/promote", response_model=GraduationRead, status_code=201)
