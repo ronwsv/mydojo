@@ -27,6 +27,8 @@ _ADD_COLUMNS = [
     ("contracts", "docuseal_template_id", "INTEGER"),
     ("password_reset_tokens", "attempts", "INTEGER NOT NULL DEFAULT 0"),
     ("tenants", "onboarding_steps", "TEXT"),
+    # Graduação fatia 2: requisitos qualitativos (JSON TEXT) na escada já existente.
+    ("graduation_ranks", "requirements", "TEXT"),
     # Cancelamento/arquivamento (feature: encerrar vínculo do aluno) — todos opcionais.
     ("invoices",  "cancelled_at",            "TIMESTAMP"),
     ("invoices",  "cancel_reason_category",  "VARCHAR(40)"),
@@ -316,6 +318,20 @@ _ADD_TABLES = [
     """,
     "CREATE INDEX IF NOT EXISTS ix_graduations_tenant ON graduations(tenant_id)",
     "CREATE INDEX IF NOT EXISTS ix_graduations_student ON graduations(student_id)",
+    """
+    CREATE TABLE IF NOT EXISTS graduation_requirement_checks (
+        id          SERIAL PRIMARY KEY,
+        tenant_id   INTEGER NOT NULL REFERENCES tenants(id),
+        student_id  INTEGER NOT NULL REFERENCES students(id),
+        rank_id     INTEGER NOT NULL REFERENCES graduation_ranks(id),
+        label       TEXT NOT NULL,
+        checked_by  INTEGER NOT NULL REFERENCES users(id),
+        checked_at  TIMESTAMP NOT NULL DEFAULT NOW()
+    )
+    """,
+    "CREATE INDEX IF NOT EXISTS ix_reqcheck_tenant ON graduation_requirement_checks(tenant_id)",
+    "CREATE INDEX IF NOT EXISTS ix_reqcheck_student ON graduation_requirement_checks(student_id)",
+    'CREATE UNIQUE INDEX IF NOT EXISTS uq_reqcheck_student_rank_label ON graduation_requirement_checks(tenant_id, student_id, rank_id, label)',
 ]
 
 

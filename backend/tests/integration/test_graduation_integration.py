@@ -196,6 +196,89 @@ class TestGraduation(unittest.TestCase):
         self._promote(resp.json()["id"])
         self.assertEqual(self._student().belt, Belt.AZUL)
 
+    # ---- critérios qualitativos (checklist por rank) ----
+
+    def test_rank_requirements_roundtrip_clean(self):
+        resp = self.client.post(
+            "/api/v1/graduation/ranks",
+            json={"modality": "judo", "name": "6º Kyu", "order": 0,
+                  "requirements": ["  Ukemi ", "Ukemi", "", "O-goshi"]},
+            headers=self.headers,
+        )
+        self.assertEqual(resp.status_code, 201, resp.text)
+        # trim + dedup + descarta vazios, preservando ordem
+        self.assertEqual(resp.json()["requirements"], ["Ukemi", "O-goshi"])
+
+    def test_eligibility_qualitative_checkoff(self):
+        ranks = self._ranks()
+        branca = ranks[0]["id"]  # aluno nunca graduou → próximo rank = Branca
+        self.client.patch(
+            f"/api/v1/graduation/ranks/{branca}",
+            json={"requirements": ["Armbar", "Triângulo"]}, headers=self.headers,
+        )
+
+        def elig():
+            return self.client.get(
+                f"/api/v1/graduation/students/{self.student_id}/eligibility?modality=jiu_jitsu",
+                headers=self.headers,
+            ).json()
+
+        e = elig()
+        self.assertEqual([r["label"] for r in e["requirements"]], ["Armbar", "Triângulo"])
+        self.assertFalse(e["qualitative_met"])
+
+        # marca um → ainda incompleto
+        r1 = self.client.post(
+            f"/api/v1/graduation/students/{self.student_id}/requirements",
+            json={"rank_id": branca, "label": "Armbar"}, headers=self.headers,
+        )
+        self.assertEqual(r1.status_code, 204)
+        self.assertFalse(elig()["qualitative_met"])
+
+        # marca o segundo (idempotente no primeiro) → completo
+        self.client.post(
+            f"/api/v1/graduation/students/{self.student_id}/requirements",
+            json={"rank_id": branca, "label": "Armbar"}, headers=self.headers,
+        )  # repetido, não duplica
+        self.client.post(
+            f"/api/v1/graduation/students/{self.student_id}/requirements",
+            json={"rank_id": branca, "label": "Triângulo"}, headers=self.headers,
+        )
+        e = elig()
+        self.assertTrue(e["qualitative_met"])
+        self.assertTrue(all(r["done"] for r in e["requirements"]))
+
+        # desmarca um → volta a incompleto
+        d = self.client.request(
+            "DELETE", f"/api/v1/graduation/students/{self.student_id}/requirements",
+            json={"rank_id": branca, "label": "Armbar"}, headers=self.headers,
+        )
+        self.assertEqual(d.status_code, 204)
+        self.assertFalse(elig()["qualitative_met"])
+
+    def test_check_requirement_rejects_unknown_label(self):
+        ranks = self._ranks()
+        branca = ranks[0]["id"]
+        self.client.patch(
+            f"/api/v1/graduation/ranks/{branca}",
+            json={"requirements": ["Armbar"]}, headers=self.headers,
+        )
+        resp = self.client.post(
+            f"/api/v1/graduation/students/{self.student_id}/requirements",
+            json={"rank_id": branca, "label": "Kimura"}, headers=self.headers,
+        )
+        self.assertEqual(resp.status_code, 400)
+
+    def test_eligibility_no_requirements_is_qualitative_met(self):
+        # Sem requisitos configurados, qualitative_met é True (não bloqueia).
+        self._ranks()
+        e = self.client.get(
+            f"/api/v1/graduation/students/{self.student_id}/eligibility?modality=jiu_jitsu",
+            headers=self.headers,
+        ).json()
+        self.assertEqual(e["requirements"], [])
+        self.assertTrue(e["qualitative_met"])
+
     # ---- elegibilidade (conta Attendance) ----
 
     def test_eligibility_counts_attendance_since_last_graduation(self):

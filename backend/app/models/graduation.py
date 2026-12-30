@@ -31,6 +31,10 @@ class GraduationRank(SQLModel, table=True):
     min_classes: Optional[int] = None               # presenças mínimas
     min_months: Optional[int] = None                # tempo mínimo no rank anterior
 
+    # Requisitos QUALITATIVOS: lista de rótulos (técnicas exigidas, exame) em JSON TEXT,
+    # mesmo padrão de SupportTicket.image_urls — evita migração JSONB. (De)serializa no endpoint.
+    requirements: Optional[str] = None
+
     is_active: bool = Field(default=True)
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
@@ -60,3 +64,26 @@ class Graduation(SQLModel, table=True):
     notes: Optional[str] = None
 
     created_at: datetime = Field(default_factory=datetime.utcnow)
+
+
+class GraduationRequirementCheck(SQLModel, table=True):
+    """
+    Marca que um aluno cumpriu um requisito qualitativo (um rótulo da lista do rank)
+    rumo a determinado rank. A elegibilidade qualitativa é "todos os rótulos marcados".
+    Chaveado pelo rótulo (texto), não por id de requisito — renomear o rótulo no rank
+    órfã o check.
+    shortcut: aceitável na 1ª fatia qualitativa; upgrade = requisitos com id estável.
+    """
+
+    __tablename__ = "graduation_requirement_checks"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "student_id", "rank_id", "label", name="uq_reqcheck_student_rank_label"),
+    )
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    tenant_id: int = Field(foreign_key="tenants.id", index=True)
+    student_id: int = Field(foreign_key="students.id", index=True)
+    rank_id: int = Field(foreign_key="graduation_ranks.id", index=True)
+    label: str
+    checked_by: int = Field(foreign_key="users.id")    # quem marcou (mestre/instrutor)
+    checked_at: datetime = Field(default_factory=datetime.utcnow)

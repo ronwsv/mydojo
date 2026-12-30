@@ -6,13 +6,16 @@ Graduação (Módulo 3) — fatia 1: escada configurável + histórico + promoç
   PATCH  /graduation/ranks/{id}                  edita rank
   DELETE /graduation/ranks/{id}                  remove rank (histórico usa snapshot, fica intacto)
   GET    /graduation/students/{id}/history?modality=      timeline + rank atual
-  GET    /graduation/students/{id}/eligibility?modality=  progresso quantitativo (não promove)
+  GET    /graduation/students/{id}/eligibility?modality=  progresso quant. + qualitativo (não promove)
   GET    /graduation/eligible?modality=                  fila: alunos que bateram o quantitativo
   POST   /graduation/students/{id}/promote               registra promoção (aprovação do mestre)
+  POST   /graduation/students/{id}/requirements          marca requisito qualitativo cumprido
+  DELETE /graduation/students/{id}/requirements          desmarca requisito qualitativo
 
 Gating no router (_STAFF: OWNER/ADMIN/TEACHER). Isolamento: toda query filtra tenant_id.
-Aditivo: não toca Student.belt — rank atual vem do histórico de Graduation.
+A promoção da modalidade principal sincroniza o Student.belt legado (fatia 2).
 """
+import json
 import re
 from datetime import date, datetime
 
@@ -22,7 +25,7 @@ from sqlmodel import select
 
 from app.api.deps import CurrentUser, SessionDep
 from app.core.timezone import today_sp
-from app.models.graduation import Graduation, GraduationRank
+from app.models.graduation import Graduation, GraduationRank, GraduationRequirementCheck
 from app.models.group_class import Attendance, GroupClass
 from app.models.student import Belt, Student
 from app.schemas.graduation import (
@@ -34,6 +37,8 @@ from app.schemas.graduation import (
     RankCreate,
     RankRead,
     RankUpdate,
+    RequirementCheckRequest,
+    RequirementStatus,
 )
 
 router = APIRouter()
@@ -164,6 +169,7 @@ def create_rank(payload: RankCreate, user: CurrentUser, session: SessionDep):
         max_degrees=payload.max_degrees,
         min_classes=payload.min_classes,
         min_months=payload.min_months,
+        requirements=json.dumps(payload.requirements) if payload.requirements else None,
         is_active=payload.is_active,
     )
     session.add(row)
@@ -197,6 +203,8 @@ def update_rank(rank_id: int, payload: RankUpdate, user: CurrentUser, session: S
         val = getattr(payload, field)
         if val is not None:
             setattr(row, field, val)
+    if payload.requirements is not None:        # [] limpa a lista; omitido mantém
+        row.requirements = json.dumps(payload.requirements) if payload.requirements else None
     row.updated_at = datetime.utcnow()
     session.add(row)
     session.commit()
@@ -268,6 +276,12 @@ def _compute_eligibility(student: Student, ladder: list[GraduationRank], tenant_
     classes_ok = min_classes is None or counted >= min_classes
     months_ok = min_months is None or (months_in is not None and months_in >= min_months)
 
+    # Qualitativo: rótulos exigidos pelo próximo rank x o que o aluno já cumpriu (checks).
+    labels = json.loads(next_rank.requirements) if (next_rank and next_rank.requirements) else []
+    done = _checked_labels(student.id, tenant_id, next_rank.id, session) if (next_rank and labels) else set()
+    req_status = [RequirementStatus(label=l, done=l in done) for l in labels]
+    qualitative_met = all(r.done for r in req_status)       # True quando não há requisitos
+
     return Eligibility(
         student_id=student.id,
         student_name=student.full_name,
@@ -280,7 +294,20 @@ def _compute_eligibility(student: Student, ladder: list[GraduationRank], tenant_
         months_in_current=months_in,
         min_months=min_months,
         quantitative_met=bool(next_rank) and classes_ok and months_ok,
+        requirements=req_status,
+        qualitative_met=qualitative_met,
     )
+
+
+def _checked_labels(student_id: int, tenant_id: int, rank_id: int, session) -> set[str]:
+    rows = session.exec(
+        select(GraduationRequirementCheck.label).where(
+            GraduationRequirementCheck.tenant_id == tenant_id,
+            GraduationRequirementCheck.student_id == student_id,
+            GraduationRequirementCheck.rank_id == rank_id,
+        )
+    ).all()
+    return set(rows)
 
 
 @router.get("/students/{student_id}/eligibility", response_model=Eligibility)
@@ -351,3 +378,56 @@ def promote(student_id: int, payload: PromoteRequest, user: CurrentUser, session
     session.commit()
     session.refresh(grad)
     return grad
+
+
+def _rank_for_requirement(payload: RequirementCheckRequest, tenant_id: int, session) -> GraduationRank:
+    rank = session.exec(
+        select(GraduationRank).where(
+            GraduationRank.id == payload.rank_id, GraduationRank.tenant_id == tenant_id
+        )
+    ).first()
+    if not rank:
+        raise HTTPException(status_code=404, detail="Rank não encontrado.")
+    labels = json.loads(rank.requirements) if rank.requirements else []
+    if payload.label not in labels:
+        raise HTTPException(status_code=400, detail="Requisito não pertence a este rank.")
+    return rank
+
+
+@router.post("/students/{student_id}/requirements", status_code=204)
+def check_requirement(student_id: int, payload: RequirementCheckRequest, user: CurrentUser, session: SessionDep):
+    """Marca um requisito qualitativo como cumprido. Idempotente."""
+    _get_student(student_id, user.tenant_id, session)
+    _rank_for_requirement(payload, user.tenant_id, session)
+    exists = session.exec(
+        select(GraduationRequirementCheck).where(
+            GraduationRequirementCheck.tenant_id == user.tenant_id,
+            GraduationRequirementCheck.student_id == student_id,
+            GraduationRequirementCheck.rank_id == payload.rank_id,
+            GraduationRequirementCheck.label == payload.label,
+        )
+    ).first()
+    if exists:
+        return
+    session.add(GraduationRequirementCheck(
+        tenant_id=user.tenant_id, student_id=student_id, rank_id=payload.rank_id,
+        label=payload.label, checked_by=user.id,
+    ))
+    session.commit()
+
+
+@router.delete("/students/{student_id}/requirements", status_code=204)
+def uncheck_requirement(student_id: int, payload: RequirementCheckRequest, user: CurrentUser, session: SessionDep):
+    """Desmarca um requisito qualitativo. Idempotente (ausente → nada a fazer)."""
+    _get_student(student_id, user.tenant_id, session)
+    row = session.exec(
+        select(GraduationRequirementCheck).where(
+            GraduationRequirementCheck.tenant_id == user.tenant_id,
+            GraduationRequirementCheck.student_id == student_id,
+            GraduationRequirementCheck.rank_id == payload.rank_id,
+            GraduationRequirementCheck.label == payload.label,
+        )
+    ).first()
+    if row:
+        session.delete(row)
+        session.commit()

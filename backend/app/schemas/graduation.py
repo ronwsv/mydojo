@@ -1,3 +1,4 @@
+import json
 from datetime import date, datetime
 from typing import List, Optional
 
@@ -10,6 +11,18 @@ from app.models.student import Modality
 # Escada de graduação (ranks)
 # ---------------------------------------------------------------------------
 
+def _clean_labels(v: Optional[List[str]]) -> Optional[List[str]]:
+    """Normaliza a lista de requisitos qualitativos: trim, descarta vazios, dedup preservando ordem."""
+    if v is None:
+        return None
+    out: list[str] = []
+    for label in v:
+        label = (label or "").strip()
+        if label and label not in out:
+            out.append(label)
+    return out
+
+
 class RankCreate(BaseModel):
     modality: Modality
     name: str
@@ -17,6 +30,7 @@ class RankCreate(BaseModel):
     max_degrees: int = 0
     min_classes: Optional[int] = None
     min_months: Optional[int] = None
+    requirements: Optional[List[str]] = None        # rótulos qualitativos (técnicas, exame)
     is_active: bool = True
 
     @field_validator("name")
@@ -26,6 +40,11 @@ class RankCreate(BaseModel):
         if not v:
             raise ValueError("name não pode ser vazio.")
         return v
+
+    @field_validator("requirements")
+    @classmethod
+    def clean_requirements(cls, v: Optional[List[str]]) -> Optional[List[str]]:
+        return _clean_labels(v)
 
     @field_validator("order", "max_degrees")
     @classmethod
@@ -48,6 +67,7 @@ class RankUpdate(BaseModel):
     max_degrees: Optional[int] = None
     min_classes: Optional[int] = None
     min_months: Optional[int] = None
+    requirements: Optional[List[str]] = None        # substitui a lista inteira quando enviado
     is_active: Optional[bool] = None
 
     @field_validator("name")
@@ -59,6 +79,11 @@ class RankUpdate(BaseModel):
                 raise ValueError("name não pode ser vazio.")
         return v
 
+    @field_validator("requirements")
+    @classmethod
+    def clean_requirements(cls, v: Optional[List[str]]) -> Optional[List[str]]:
+        return _clean_labels(v)
+
 
 class RankRead(BaseModel):
     id: int
@@ -69,11 +94,20 @@ class RankRead(BaseModel):
     max_degrees: int
     min_classes: Optional[int]
     min_months: Optional[int]
+    requirements: List[str] = []
     is_active: bool
     created_at: datetime
     updated_at: datetime
 
     model_config = {"from_attributes": True}
+
+    @field_validator("requirements", mode="before")
+    @classmethod
+    def parse_requirements(cls, v):
+        # Vem do ORM como JSON em TEXT (ou None); da API como lista.
+        if v is None or v == "":
+            return []
+        return json.loads(v) if isinstance(v, str) else v
 
 
 # ---------------------------------------------------------------------------
@@ -124,8 +158,14 @@ class PromoteRequest(BaseModel):
         return v
 
 
+class RequirementStatus(BaseModel):
+    """Um requisito qualitativo do próximo rank e se o aluno já o cumpriu."""
+    label: str
+    done: bool
+
+
 class Eligibility(BaseModel):
-    """Progresso QUANTITATIVO rumo ao próximo rank. Não decide a promoção."""
+    """Progresso rumo ao próximo rank (quantitativo + qualitativo). Não decide a promoção."""
     student_id: int
     student_name: Optional[str] = None
     modality: str
@@ -137,4 +177,19 @@ class Eligibility(BaseModel):
     months_in_current: Optional[int] = None
     min_months: Optional[int] = None
     quantitative_met: bool = False                  # requisitos quantitativos batidos
-    note: str = "Requisito quantitativo não promove automaticamente — a aprovação do mestre é final."
+    requirements: List[RequirementStatus] = []      # checklist qualitativo do próximo rank
+    qualitative_met: bool = True                    # todos os requisitos qualitativos marcados (True se não há)
+    note: str = "Requisitos não promovem automaticamente — a aprovação do mestre é final."
+
+
+class RequirementCheckRequest(BaseModel):
+    rank_id: int                                    # rank ao qual o requisito pertence
+    label: str                                      # rótulo exato da lista de requirements do rank
+
+    @field_validator("label")
+    @classmethod
+    def label_not_empty(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("label não pode ser vazio.")
+        return v
